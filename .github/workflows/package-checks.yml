@@ -1,0 +1,37 @@
+name: Package check
+on:
+  pull_request:
+    branches:
+      - review/3-apache-source
+      - main
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    env:
+      SOURCE_DATE_EPOCH: '1704067200'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Verify the source snapshot and rebuild the wheel
+        run: |
+          python -m pip install --only-binary=:all: setuptools==84.2.1 wheel==0.48.0
+          python -c 'import setuptools.build_meta as b; b.build_sdist("dist"); b.build_wheel("dist")'
+          python -m pip wheel --no-index --no-build-isolation --no-deps --no-cache-dir -w rebuilt dist/*.tar.gz
+          cmp dist/*.whl rebuilt/*.whl
+          python -I .github/verify_dist.py
+      - name: Check the independent ambient installation
+        if: github.event.repository.name == 'StructDesignPy'
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.18.1
+          python -m pip install --no-index dist/*.whl
+          python -m pip check
+          python -I -c "from structdesignpy.fiber import ForceBasedFiberFrame2D"

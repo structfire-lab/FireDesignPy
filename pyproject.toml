@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+name = "firedesignpy"
+version = "0.1.0rc1"
+requires-python = ">=3.12"
+classifiers = ["Development Status :: 4 - Beta"]
+readme = "README.md"
+description = "Fire modeling, heat transfer, structural fire analysis and field exchange"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.17,<2", "structdesignpy==0.1.0rc7"]
+
+[project.optional-dependencies]
+thermal = []
+ambient = []
+ambient-adapters = []
+section-history = ["shapely>=2.1,<2.2"]
+cavity-geometry = ["shapely>=2.1,<2.2"]
+reference = ["scipy==1.18.1"]
+test = ["pytest>=8", "jsonschema>=4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["firedesign", "firedesign.*", "fireexchange", "fireexchange.*", "firethermalpy", "firethermalpy.*", "firestructpy", "firestructpy.*"]

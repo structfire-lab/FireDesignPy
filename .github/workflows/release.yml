@@ -1,0 +1,118 @@
+name: Publish a verified release candidate
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Package index
+        type: choice
+        required: true
+        options:
+          - testpypi
+          - pypi
+      source:
+        description: Full reviewed main commit SHA
+        type: string
+        required: true
+      test_run:
+        description: Successful TestPyPI run ID for promotion only
+        type: string
+        required: false
+
+permissions: {}
+concurrency:
+  group: package-release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      github.repository == 'structfire-lab/FireDesignPy' &&
+      github.actor == 'structfire-lab' &&
+      github.triggering_actor == 'structfire-lab' &&
+      github.sha == inputs.source &&
+      (inputs.target == 'testpypi' || inputs.target == 'pypi')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    env:
+      SOURCE_DATE_EPOCH: '1704067200'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Build both archives
+        if: inputs.target == 'testpypi'
+        run: |
+          python -m pip install --only-binary=:all: setuptools==84.2.1 wheel==0.48.0
+          python -c 'import setuptools.build_meta as b; b.build_sdist("dist"); b.build_wheel("dist")'
+          python -m pip wheel --no-index --no-deps --no-build-isolation --no-cache-dir -w rebuilt dist/*.tar.gz
+          cmp dist/*.whl rebuilt/*.whl
+      - name: Require a successful TestPyPI run on this exact commit
+        if: inputs.target == 'pypi'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS: ${{ inputs.test_run }}
+        run: |
+          [[ "$PREVIOUS" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREVIOUS" | jq -e '
+            .head_sha == env.GITHUB_SHA and .head_branch == "main" and
+            .path == ".github/workflows/release.yml" and
+            .conclusion == "success" and .event == "workflow_dispatch"'
+      - name: Retrieve the exact archives submitted to TestPyPI
+        if: inputs.target == 'pypi'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: checked-testpypi
+          path: dist
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.test_run }}
+      - name: Check source, metadata, dependencies and license
+        run: python -I .github/verify_dist.py
+      - name: Check the two published TestPyPI digests
+        if: inputs.target == 'pypi'
+        run: |
+          python -I - <<'PY'
+          import hashlib, json, tomllib, urllib.request
+          from pathlib import Path
+          p = tomllib.loads(Path("pyproject.toml").read_text())["project"]
+          url = f"https://test.pypi.org/pypi/{p['name']}/{p['version']}/json"
+          with urllib.request.urlopen(url, timeout=20) as response:
+              files = json.load(response)["urls"]
+          actual = {x.name: hashlib.sha256(x.read_bytes()).hexdigest() for x in Path("dist").iterdir()}
+          expected = {x["filename"]: x["digests"]["sha256"] for x in files if not x["yanked"]}
+          if actual != expected or len(files) != 2:
+              raise SystemExit("TestPyPI archive mismatch")
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: checked-${{ inputs.target }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    environment: ${{ inputs.target }}
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: checked-${{ inputs.target }}
+          path: dist
+      - name: Publish to TestPyPI
+        if: inputs.target == 'testpypi'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          repository-url: https://test.pypi.org/legacy/
+      - name: Publish the tested files to PyPI
+        if: inputs.target == 'pypi'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
