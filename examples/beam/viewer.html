@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FDPy Viewer | Steel beam</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1230px;font:15px/1.45 "Segoe UI",Arial,sans-serif;color:#1b3042;font-variant-numeric:tabular-nums}
+header,.controls{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px 22px}
+header{background:#203448;color:white;border-bottom:3px solid #7ea1b9;justify-content:space-between;font-size:13px}
+header b{font-size:18px}.controls{background:#edf2f5;border-bottom:1px solid #bac9d5}
+h1{font-size:22px;margin:16px 22px 2px}p{margin:5px 0 12px}
+.intro,footer{margin:5px 22px 14px;color:#4b6174}
+h2{font-size:16px;border-bottom:1px solid #b4c5d3;margin:0 0 8px;padding-bottom:6px}
+input{accent-color:#154e95;vertical-align:middle}input[type=range]{flex:1;min-width:130px}
+output{font-weight:bold;width:55px}main{display:grid;grid-template-columns:1.65fr 1fr;margin:16px 22px;gap:22px}
+aside{background:#f4f7f9;padding:16px;border:1px solid #c1ced9}section,aside{min-width:0}
+svg{width:100%;display:block}table{width:100%;font-size:14px;border-collapse:collapse;margin-bottom:18px}
+th,td{text-align:right;padding:6px 3px;border-bottom:1px solid #d1dce3}th:first-child,td:first-child{text-align:left}
+.orange{color:#a03823}.blue{color:#154e95}small,footer{color:#485e71;font-size:13px}
+footer{border-top:1px solid #adbfcd;padding-top:10px}
+@media(max-width:850px){main{grid-template-columns:1fr;margin:12px}.controls{gap:8px}table{font-size:13px}}
+</style></head><body>
+<header><b>FDPy Viewer</b><span>THERMOELASTIC BEAM &nbsp; / &nbsp; SYNTHETIC</span></header>
+<h1>Axial restraint during heating</h1>
+<p class="intro">4.5 m span · 10 kN at midspan · Top surface insulated · Both end rotations free</p>
+<div class="controls"><label for="step">Exposure time</label><input id="step" type="range" min="0" step="1"><output id="time" for="step"></output>
+<label><input type="checkbox" id="relative"> Subtract initial deflection</label></div>
+<main><section>
+<h2>Midspan displacement · mm</h2>
+<small>Upward positive. The roller and restrained curves coincide in this first-order model.</small>
+<svg id="uy" viewBox="0 0 660 215" role="img" aria-label="Midspan displacement vs time"></svg>
+<h2>Axial force · kN</h2>
+<small><b class="blue">Roller</b> &nbsp; / &nbsp; <b class="orange">Axially restrained</b> &nbsp; · &nbsp; Compression is negative</small>
+<svg id="force" viewBox="0 0 660 215" role="img" aria-label="Axial force vs time"></svg>
+</section>
+<aside>
+<h2>Selected response</h2>
+<table><thead><tr><th>Quantity</th><th class="blue">Roller</th><th class="orange">Restrained</th></tr></thead><tbody id="values"></tbody></table>
+<h2>Exposure and steel · °C</h2>
+<table><tbody id="temp"></tbody></table>
+<h2>Support conditions</h2>
+<p>A is a pin on the left. B is free to slide horizontally for the roller case and fixed in translation for the restrained case.</p>
+<small>The two cases use the same temperature field and constant elastic properties. Axial force does not amplify bending in this model. No yielding, instability or fire resistance rating is evaluated.</small>
+</aside></main>
+<footer id="source"></footer>
+<script type="application/json" id="data">__BEAM__</script>
+<script>
+const el = id => document.getElementById(id);
+const data = JSON.parse(el("data").textContent), rows = data.samples;
+const cases = ["roller","restrained"], colors = ["#154e95","#a03823"];
+const step = el("step");
+step.value = step.max = rows.length-1;
+function value(row, support, key) {
+  const subtract = key==="mid_uy_m" && el("relative").checked;
+  const scale = key.endsWith("_m") ? 1000 : .001;
+  return scale*(row[support][key]-(subtract ? rows[0][support][key] : 0));
+}
+function plot(id,key,index) {
+  const curves=cases.map(s=>rows.map(r=>value(r,s,key)));
+  const lo=Math.floor(Math.min(...curves.flat(),-1)*1.08);
+  const x=i=>76+551*rows[i].time_s/rows.at(-1).time_s, y=v=>16+150*v/lo;
+  let g='<g font-size="13" fill="#43596e" text-anchor="middle">';
+  for(let j=0;j<=4;j++){
+    const v=j*lo/4,h=y(v),i=Math.round((rows.length-1)*j/4);
+    g+='<path stroke="#d2dde5" d="M76 '+h+'H627"/><text x="65" text-anchor="end" y="'+(h+5)+'">'+Number(v.toFixed(2))+'</text>';
+    g+='<text x="'+x(i)+'" y="188">'+rows[i].time_s+'</text>';
+  }
+  g+='<text x="352" y="210">Time (s)</text></g><path stroke="#43596e" stroke-dasharray="4 3" d="M'+x(index)+' 10V170"/>';
+  curves.forEach((series,k)=>{
+    if(id==="uy" && k===1)return;
+    g+='<polyline fill="none" stroke="'+colors[k]+'" stroke-width="2.4" points="'+series.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+    g+='<circle cx="'+x(index)+'" cy="'+y(series[index])+'" r="4.8" stroke="white" fill="'+colors[k]+'"/>';
+  });
+  el(id).innerHTML=g;
+}
+const format=n=> (Math.abs(n)<.0005?0:n).toFixed(3);
+function draw(){
+  const i=+step.value, r=rows[i];
+  el("time").textContent=r.time_s+" s";
+  plot("uy","mid_uy_m",i);plot("force","axial_N",i);
+  el("values").innerHTML=[
+    ["mid_uy_m",el("relative").checked?"ΔUY (mm)":"UY (mm)"],["right_ux_m","B UX (mm)"],
+    ["axial_N","Axial (kN)"],["left_x_N","A Rx (kN)"],["left_y_N","A Ry (kN)"],
+    ["right_x_N","B Rx (kN)"],["right_y_N","B Ry (kN)"]
+  ].map(([k,title])=>"<tr><td>"+title+"</td>"+cases.map(s=>"<td>"+format(value(r,s,k))+"</td>").join("")+"</tr>").join("");
+  el("temp").innerHTML=[["Gas",r.gas_C],["Top surface center",r.top_center_C],["Bottom surface center",r.bottom_center_C]].map(([k,v])=>"<tr><td>"+k+"</td><td>"+v.toFixed(2)+"</td></tr>").join("");
+}
+step.oninput=el("relative").onchange=draw;
+el("source").textContent="FireDesignPy "+data.versions.firedesignpy+" · StructDesignPy "+data.versions.structdesignpy+" · "+data.triangles+" TRI3 elements · "+data.fibers+" fibers · "+rows.length+" snapshots";
+draw();
+</script></body></html>

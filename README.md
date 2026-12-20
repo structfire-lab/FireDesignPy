@@ -66,6 +66,22 @@ mesh and steel fiber temperatures. The case uses fictional inputs. See the
 [offline guide](docs/index.html) in a browser for expected results and limits,
 or read the [verification notes](verification/README.md) on GitHub.
 
+## Compare a sliding support with an axial restraint
+
+Run the same steel beam at room temperature with StructDesignPy, then use
+FireDesignPy to transfer a transient temperature field to its section.
+
+```console
+python -m examples.beam.ambient
+python -m examples.beam solve beam-results
+python -m examples.beam verify beam-results DIGEST
+```
+
+Replace `DIGEST` with the value printed by the solve command. Open
+`beam-results/beam.html` locally. The [beam guide](docs/beam.html) explains
+why the supports produce different axial forces and identical deflections
+in this first-order model. Both examples use synthetic inputs.
+
 ## Material models and references
 
 FireDesignPy implements the following models in Python. The references identify

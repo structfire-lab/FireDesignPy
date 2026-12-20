@@ -18,6 +18,17 @@ python -m unittest discover -s verification -v
 
 The 61 samples include the initial state. The matching triangle test covers coincident source and target geometry. It does not establish accuracy on unrelated meshes. The example has no time-dependent structural loads or fire resistance rating.
 
+## Heated beam
+
+The [beam example](../examples/beam/model.py) uses 25 snapshots. The 20 °C
+FDPy and SDPy midspan displacements agree with −PL³/(48EI). Uniform heating
+and both signs of a linear gradient check the sign of expansion and bending.
+For the transient field, [the tests](test_beam.py) integrate temperature
+and its first moment directly from triangle nodes. This bypasses the
+structural fiber mapping. It checks the transfer and mechanical response
+using the same thermal field. The transient heat solution still requires
+independent spatial and time refinement before quantitative application.
+
 ## Experimental validation
 
 **NOT_ASSIGNED.** The example uses synthetic inputs. No material calibration, furnace test or external solver result is included. Experimental comparisons require a specimen identifier, measurement location, units, time origin, treatment of missing samples, model version and a documented right to redistribute the data. Keep numerical comparisons and laboratory observations in separate series. No experimental acceptance threshold is defined here.
