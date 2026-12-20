@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 name = "firedesignpy"
-version = "0.1.0rc1+pair.local"
+version = "0.1.0rc1"
 requires-python = ">=3.12"
 classifiers = ["Private :: Do Not Upload"]
 readme = "README.md"
@@ -25,3 +25,6 @@ test = ["pytest>=8", "jsonschema>=4"]
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["firedesign", "firedesign.*", "fireexchange", "fireexchange.*", "firethermalpy", "firethermalpy.*", "firestructpy", "firestructpy.*"]
+
+[project.urls]
+Repository = "https://github.com/structfire-lab/FireDesignPy"

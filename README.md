@@ -17,6 +17,28 @@ The companion [StructDesignPy](https://github.com/structfire-lab/StructDesignPy)
 
 Use `importlib.metadata.version("firedesignpy")` to identify an installed combined distribution. The historical `firestructpy.__version__` value belongs to the protected engine snapshot.
 
+## Installation checks
+
+This candidate requires the matching `structdesignpy==0.1.0rc7` distribution.
+Use a new Python 3.12 environment with the reviewed wheels and their dependencies.
+Check the installed versions with `python -m pip check` and the following imports.
+
+```python
+from importlib.metadata import version
+
+import firedesign
+import fireexchange
+import firestructpy
+import firethermalpy
+
+assert version("firedesignpy") == "0.1.0rc1"
+assert version("structdesignpy") == "0.1.0rc7"
+```
+
+The thermal material functions have individual temperature ranges and modeling
+assumptions. A successful import provides no evidence of structural fire resistance.
+Review the material model, exposure, constraints, mesh and convergence for each use.
+
 ## Source and review status
 
 The proposed license for the engine source in this private review is
