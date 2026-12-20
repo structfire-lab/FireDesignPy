@@ -1,10 +1,10 @@
 # FireDesignPy
 
-FireDesignPy connects building fire exposure, sectional heat transfer and structural response. This repository is a private staging area for a reviewed release.
+FireDesignPy connects building fire exposure, sectional heat transfer and structural response.
 
-## Python distribution candidate
+## Python distribution
 
-The proposed distribution name is `firedesignpy`. One installation provides these imports.
+The distribution name is `firedesignpy`. One installation provides these imports.
 
 | Python import | Responsibility |
 | --- | --- |
@@ -13,15 +13,23 @@ The proposed distribution name is `firedesignpy`. One installation provides thes
 | `firethermalpy` | Sectional heat transfer and thermal properties |
 | `firestructpy` | Structural fire analysis |
 
-The companion [StructDesignPy](https://github.com/structfire-lab/StructDesignPy) distribution provides the structural engine. Use a clean environment for the combined package. Older component distributions own some of the same Python paths.
+The companion StructDesignPy distribution provides the structural engine. Use a clean environment for the combined package. Older component distributions own some of the same Python paths.
 
 Use `importlib.metadata.version("firedesignpy")` to identify an installed combined distribution. The historical `firestructpy.__version__` value belongs to the protected engine snapshot.
+
+## Installation
+
+Use a clean environment with Python 3.12 or later.
+
+```console
+python -m pip install "firedesignpy==0.1.0rc1"
+python -m pip check
+```
 
 ## Installation checks
 
 This candidate requires the matching `structdesignpy==0.1.0rc7` distribution.
-Use a new Python 3.12 environment with the reviewed wheels and their dependencies.
-Check the installed versions with `python -m pip check` and the following imports.
+Check the installed versions with the following imports.
 
 ```python
 from importlib.metadata import version
@@ -39,15 +47,14 @@ The thermal material functions have individual temperature ranges and modeling
 assumptions. A successful import provides no evidence of structural fire resistance.
 Review the material model, exposure, constraints, mesh and convergence for each use.
 
-## Source and review status
+## License and scope
 
-The proposed license for the engine source in this private review is
-[Apache License 2.0](LICENSE). The license text and distribution metadata are
-staged for review. Confirm ownership, third-party permissions and applicable
-notices before merging or publishing this candidate. The review excludes
-experimental datasets, private validation records and external solver outputs.
+The original engine code is licensed under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+The full text is included in the distribution. Dependencies retain their own licenses.
+This license does not grant rights to third-party standards, publications, or
+experimental datasets. Private validation records and external solver outputs
+are excluded.
 
-Python 3.12 or later is required. The package carries a private classifier.
-No release has been published from this candidate. Experimental validation
+This release candidate is intended for research and evaluation. Formal validation
 is unassigned and production use is on hold. Independent engineering review is
 required before any design use.
