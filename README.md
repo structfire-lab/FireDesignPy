@@ -47,6 +47,25 @@ The thermal material functions have individual temperature ranges and modeling
 assumptions. A successful import provides no evidence of structural fire resistance.
 Review the material model, exposure, constraints, mesh and convergence for each use.
 
+## Run the examples
+
+Download the [repository snapshot](https://github.com/structfire-lab/FireDesignPy/archive/refs/heads/main.zip)
+and run these commands from its root after installing the package. The examples
+are distributed with the repository. The rc1 wheel provides the engine.
+
+```console
+python -m examples.materials
+python -m examples.protected_tube review --preview input.html
+python -m examples.protected_tube solve tube-results
+python -m unittest discover -s verification -v
+```
+
+Open `input.html` before solving. Use a new output directory and keep the
+printed digest separately. Open `tube-results/field.html` to examine the field,
+mesh and steel fiber temperatures. The case uses fictional inputs. See the
+[offline guide](docs/index.html) in a browser for expected results and limits,
+or read the [verification notes](verification/README.md) on GitHub.
+
 ## Material models and references
 
 FireDesignPy implements the following models in Python. The references identify

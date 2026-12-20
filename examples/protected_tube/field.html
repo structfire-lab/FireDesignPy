@@ -1,0 +1,136 @@
+<div class="fieldLayout" style="margin-bottom:18px">
+<section>
+<label><input type="checkbox" id="triangles"> Mesh</label>
+<h2>Temperature field · °C</h2>
+<canvas id="sectionField" width="640" height="640" style="width:100%;display:block" aria-label="Temperature on the mirrored section, local y right and z up"></canvas>
+</section>
+<article>
+<h2>Thermal history</h2>
+<div><span>Time</span><b id="time"></b></div>
+<input aria-label="Snapshot" type="range" id="frame" min="0" style="width:100%">
+<div style="background:linear-gradient(to right,#0000ff,cyan,lime,yellow,red);height:12px;margin-top:20px"></div>
+<div id="scale"></div>
+<small>Fixed scale across snapshots · °C</small>
+<h2 style="margin-top:22px">Steel probe temperatures</h2>
+<div><span>+z face</span><b id="topValue"></b></div>
+<div><span>+y face</span><b id="sideValue"></b></div>
+<div><span>Corner</span><b id="cornerValue"></b></div>
+<section id="transfer" hidden style="padding:12px 0 0">
+<h2>Section transfer · +y, +z quarter</h2>
+<div><span>Structural fiber</span><select aria-label="Structural fiber" id="fiber"></select></div>
+<div><span>TRI3 nodes</span><b id="donors"></b></div>
+<div><span>Centroid y, z (mm)</span><b id="center"></b></div>
+<div><span>Area mean</span><b id="mean"></b></div>
+<div><span>Fiber temperature</span><b id="fiberTemp"></b></div>
+<small>Click a structural triangle in any quadrant to inspect its source. The ring marks its positive-quarter centroid.</small>
+</section>
+<p style="margin-top:20px">Dark lines trace material boundaries. Colors interpolate nodal temperatures inside each triangle.</p>
+<small>Mirrored quarter model · +y right · +z up<br>Analysis snapshots only · No measured field</small>
+</article>
+</div>
+<script>
+(() => {
+  const [xy, cells, borders, probes, frames, transfer] = __DATA__;
+  const el = id => document.getElementById(id);
+  const slider = el("frame"), mesh = el("triangles");
+  const ctx = el("sectionField").getContext("2d");
+  const n = ctx.canvas.width/2;
+  const tile = document.createElement("canvas");
+  tile.width = tile.height = n;
+  const painter = tile.getContext("2d");
+  const scale = n / Math.max(...xy.map(p => p[0]));
+  const points = xy.map(([y,z]) => [y*scale,z*scale]);
+  if(transfer){
+    el("transfer").hidden=false;
+    transfer.fibers.forEach((f,i)=>el("fiber").add(new Option((f.material===0?"Steel ":"Concrete ")+f.id,i)));
+    el("fiber").onchange=draw;
+    ctx.canvas.style.cursor="crosshair";
+    ctx.canvas.onclick=e=>{
+      const r=ctx.canvas.getBoundingClientRect();
+      const y=Math.abs((e.clientX-r.left)*2*n/r.width-n),z=Math.abs((e.clientY-r.top)*2*n/r.height-n);
+      const hit=transfer.fibers.findIndex(f=>{
+        const signs=f.nodes.map((id,j)=>{
+          const [a,b]=points[id],[c,d]=points[f.nodes[(j+1)%3]];
+          return (c-a)*(z-b)-(d-b)*(y-a);
+        });
+        return signs.every(v=>v>=0)||signs.every(v=>v<=0);
+      });
+      if(hit>=0){el("fiber").selectedIndex=hit;draw();}
+    };
+  }
+  const grid = cells.flatMap(([i,j,k]) => [[i,j],[j,k],[k,i]]);
+  let lo = Infinity, hi = -Infinity;
+  for (const [,row] of frames) for (const t of row) {
+    lo = Math.min(lo,t);
+    hi = Math.max(hi,t);
+  }
+  for (const frac of [0,.25,.5,.75,1]) {
+    const mark = document.createElement("span");
+    mark.textContent = (lo+(hi-lo)*frac).toFixed(1);
+    el("scale").append(mark);
+  }
+  if (hi === lo) el("scale").previousElementSibling.style.background = "blue";
+  function lines(edges, color, width) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    for (const [a,b] of edges) {
+      ctx.moveTo(...points[a]);
+      ctx.lineTo(...points[b]);
+    }
+    ctx.stroke();
+  }
+  function draw() {
+    const [sec,values] = frames[+slider.value];
+    el("time").textContent = sec+" s · "+(sec/60).toFixed(2)+" min";
+    ["topValue","sideValue","cornerValue"].forEach((key,i) => {
+      el(key).textContent = values[probes[i]].toFixed(2)+" °C";
+    });
+    const img = painter.createImageData(n,n);
+    for (const [i,j,k] of cells) {
+      const [a,b] = points[i], [c,d] = points[j], [e,f] = points[k];
+      const det = (c-a)*(f-b)-(d-b)*(e-a);
+      for (let y=Math.floor(Math.min(b,d,f)); y<Math.max(b,d,f) && y<n; y++) {
+        for (let x=Math.floor(Math.min(a,c,e)); x<Math.max(a,c,e) && x<n; x++) {
+          const u = ((x+.5-a)*(f-b)-(y+.5-b)*(e-a))/det;
+          const v = ((y+.5-b)*(c-a)-(x+.5-a)*(d-b))/det;
+          if (Math.min(u,v,1-u-v)<-1e-10) continue;
+          const temp = values[i]*(1-u-v)+values[j]*u+values[k]*v;
+          const t = 4*(temp-lo)/(hi-lo || 1);
+          const p = 4*(y*n+x);
+          img.data[p] = 255*(t-2);
+          img.data[p+1] = 255*Math.min(t,4-t);
+          img.data[p+2] = 255*(2-t);
+          img.data[p+3] = 255;
+        }
+      }
+    }
+    painter.putImageData(img,0,0);
+    ctx.clearRect(0,0,2*n,2*n);
+    for (const sx of [-1,1]) for (const sy of [-1,1]) {
+      ctx.save();
+      ctx.translate(n,n);
+      ctx.scale(sx,sy);
+      ctx.drawImage(tile,0,0);
+      if (mesh.checked) lines(grid,"rgba(14,34,54,.42)",.55);
+      lines(borders,"#12283c",1.6);
+      ctx.restore();
+    }
+    if(transfer){
+      const ix=el("fiber").selectedIndex,f=transfer.fibers[ix];
+      el("donors").textContent=f.nodes.join(", ");
+      el("center").textContent=f.centroid_m.map(v=>(1000*v).toFixed(3)).join(", ");
+      el("mean").textContent=(f.nodes.reduce((a,i)=>a+values[i],0)/3).toFixed(5)+" °C";
+      el("fiberTemp").textContent=transfer.temperature_C[+slider.value][ix].toFixed(5)+" °C";
+      const [y,z]=f.centroid_m;
+      ctx.beginPath();ctx.arc(n+scale*y,n-scale*z,6,0,2*Math.PI);
+      ctx.strokeStyle="white";ctx.lineWidth=5;ctx.stroke();
+      ctx.strokeStyle="#192531";ctx.lineWidth=2;ctx.stroke();
+    }
+  }
+  slider.max = slider.value = frames.length-1;
+  slider.value = slider.max;
+  slider.oninput = mesh.onchange = draw;
+  draw();
+})();
+</script>

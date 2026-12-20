@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FireDesignPy | Protected steel tube</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Segoe UI",Arial,sans-serif;color:#182937;background:#fff}
+header{background:#203448;color:white;border-bottom:4px solid #7ea1b9}
+header div,.layout{max-width:1200px;margin:auto;display:flex}
+header div{align-items:baseline;justify-content:space-between;padding:12px 24px;font-size:14px}
+header b{font-size:20px}a{color:#18588a;text-underline-offset:3px}
+nav{background:#f2f5f7;border-right:1px solid #c5cfd6;flex:0 0 236px;padding:24px 20px}
+nav a{display:block;text-decoration:none;padding:6px 0;font-size:14px}
+a:hover{text-decoration:underline}nav b{display:block;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#4b6579;margin:8px 0}
+nav hr{margin:20px 0;border:none;border-top:1px solid #c4ced6}
+main{padding:24px 42px 55px;min-width:0;max-width:945px}
+h1{font-size:30px;line-height:1.16;margin:8px 0 12px}
+h2{border-bottom:1px solid #9cabb5;margin:26px 0 12px;font-size:21px;color:#203448}
+p{margin:10px 0}pre,code{font:14px/1.6 Consolas,monospace}
+pre{overflow:auto;background:#f3f6f8;border-left:3px solid #497697;padding:11px 15px}
+code{overflow-wrap:anywhere}small,figcaption{color:#486171;font-size:13px}
+figure{margin:10px 0 16px 28px;float:right;width:210px;text-align:center}
+svg{display:block;width:100%;margin:auto}section{display:flow-root}
+table{font-size:14px;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:7px 9px;border-bottom:1px solid #c8d3db;text-align:right}
+th{background:#e8eef2}td:first-child,th:first-child{text-align:left}
+@media(max-width:820px){.layout{display:block}nav{padding:10px 18px}nav a{display:inline-block;margin-right:15px}nav hr,nav b{display:none}main{padding:16px}figure{float:none;margin:10px auto}header div{flex-wrap:wrap;gap:6px}}
+@media print{nav{display:none}main{padding:0}pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<header><div><b>FireDesignPy</b><span>Example manual &nbsp; / &nbsp; 0.1.0rc1</span></div></header>
+<div class="layout">
+<nav aria-label="Contents">
+<b>Thermal analysis</b>
+<a href="#setup">1 &nbsp; Installation</a>
+<a href="#review">2 &nbsp; Input review</a>
+<a href="#run">3 &nbsp; Thermal solution</a>
+<a href="#field">4 &nbsp; Field and fibers</a>
+<a href="#checks">5 &nbsp; Verification</a>
+<hr>
+<b>Example files</b>
+<a href="../examples/materials.py">Material properties</a>
+<a href="../examples/protected_tube/PROMPT.md">AI drafting exercise</a>
+<a href="../examples/protected_tube/schema.json">JSON Schema</a>
+<a href="../examples/protected_tube/draft.json">Reference draft</a>
+<a href="../verification/README.md">Scope and limitations</a>
+</nav>
+<main>
+<small>Examples &nbsp; / &nbsp; Section heat transfer &nbsp; / &nbsp; SHS</small>
+<h1>Heating a protected steel tube</h1>
+<section>
+<figure>
+<svg viewBox="0 0 210 184" role="img" aria-label="Four heated faces around a hollow square tube. Two midface probes and one corner probe.">
+<defs><path id="flux" d="M105 2v14m-4 -5 4 5 4 -5" fill="none" stroke="#bb5024" stroke-width="2"/></defs>
+<rect x="36" y="23" width="138" height="138" fill="#ffd292" stroke="#876344"/>
+<rect x="45" y="32" width="120" height="120" fill="#284865"/>
+<rect x="49" y="36" width="112" height="112" fill="white"/>
+<g fill="#087469" stroke="white" stroke-width="1.4"><circle cx="105" cy="34" r="4.3"/><circle cx="163" cy="94" r="4.3"/><circle cx="163" cy="34" r="4.3"/></g>
+<use href="#flux"/><use href="#flux" transform="rotate(90 105 92)"/><use href="#flux" transform="rotate(180 105 92)"/><use href="#flux" transform="rotate(270 105 92)"/>
+<g text-anchor="middle" fill="#234154" font-size="12"><text x="105" y="86">Empty bore</text><text x="105" y="105">+y → &nbsp; +z ↑</text></g>
+</svg>
+<figcaption>Steel in blue, coating in orange.<br>Probe symbols are schematic.</figcaption>
+</figure>
+<p>Follow a five-minute heating ramp from a JSON draft to a temperature field. Inspect the two face probes, the corner and the steel fibers in an offline viewer.</p>
+<p>The square tube measures 240 mm across the steel faces. It has an 8 mm wall and 18 mm of sprayed protection on each face. Four sides receive the same exposure. The model uses quarter symmetry and an adiabatic bore.</p>
+<p><strong>Scope.</strong> The material tables and gas history are fictional. This exercise provides no fire resistance rating.</p>
+</section>
+<h2 id="setup">1 &nbsp; Installation</h2>
+<p>Use a clean Python 3.12 environment. From the repository root, run the following commands.</p>
+<pre>python -m pip install "firedesignpy==0.1.0rc1"
+python -m pip check
+python -m examples.materials</pre>
+<p>At 600 °C, the material example returns a steel yield strength of 166.85 MPa and a concrete compressive strength of 13.5 MPa. The tube example uses separate synthetic tables.</p>
+<h2 id="review">2 &nbsp; Input review</h2>
+<pre>python -m examples.protected_tube review --preview input.html</pre>
+<p>Open <code>input.html</code>. Check the local axes, four exposed faces, mesh and gas curve. The gas rises from 20 °C to 100 °C at 120 s and 250 °C at 300 s. This command only checks inputs.</p>
+<p>For an AI draft, supply the <a href="../examples/protected_tube/PROMPT.md">prompt</a> and <a href="../examples/protected_tube/schema.json">schema</a>. Save the JSON response as <code>proposal.json</code>. Keep the fixture files and trusted digest unchanged.</p>
+<pre>python -m examples.protected_tube review --draft proposal.json</pre>
+<p>The checker also compares the draft against the pinned record. A plausible 19 mm coating will fail this exercise. Resolve the discrepancy with the reviewer before running a model.</p>
+<h2 id="run">3 &nbsp; Thermal solution</h2>
+<p>Choose an unused directory. This command runs the supplied example. To use a reviewed proposal, append <code>--draft proposal.json</code>.</p>
+<pre>python -m examples.protected_tube solve tube-results</pre>
+<p>Keep the printed SHA-256 separately. Replace <code>DIGEST</code> below with that value. Only open the result after a successful check.</p>
+<pre>python -m examples.protected_tube verify tube-results DIGEST</pre>
+<h2 id="field">4 &nbsp; Field and fibers</h2>
+<p>Open <code>tube-results/field.html</code>. Drag the time slider or use the arrow keys. Toggle Mesh to see the triangles. Select a steel triangle to compare its three-node mean with the fiber temperature. The ring marks the corresponding point in the positive quarter.</p>
+<table><thead><tr><th>Time (s)</th><th>+z face (°C)</th><th>+y face (°C)</th><th>Corner (°C)</th></tr></thead>
+<tbody><tr><td>0</td><td>20.000000</td><td>20.000000</td><td>20.000000</td></tr>
+<tr><td>300</td><td>21.265111</td><td>21.265111</td><td>21.651876</td></tr></tbody></table>
+<p><code>history.json</code> records the three probes at 61 times. <code>fibers.json</code> contains the 210 steel targets, their source nodes and projected temperatures. The coating has no structural fibers.</p>
+<h2 id="checks">5 &nbsp; Verification</h2>
+<pre>python -m unittest discover -s verification -v</pre>
+<p>The checks cover material points, input rejection, temperature symmetry, area, transfer and file integrity. Review the <a href="../verification/README.md">verification scope</a> before drawing conclusions. No structural analysis runs in this example.</p>
+</main></div></body></html>

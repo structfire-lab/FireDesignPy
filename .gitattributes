@@ -3,3 +3,6 @@ LICENSE -text
 *.md text eol=lf
 *.toml text eol=lf
 .gitattributes text eol=lf
+examples/** text eol=lf
+verification/** text eol=lf
+docs/** text eol=lf
