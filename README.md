@@ -47,6 +47,25 @@ The thermal material functions have individual temperature ranges and modeling
 assumptions. A successful import provides no evidence of structural fire resistance.
 Review the material model, exposure, constraints, mesh and convergence for each use.
 
+## Material models and references
+
+FireDesignPy implements the following models in Python. The references identify
+the sources of the equations and parameters. They do not imply certification,
+endorsement, or compliance with every provision of a particular edition.
+
+| Implementation | Source and scope |
+| --- | --- |
+| `firestructpy.materials.steel` | EN 1993-1-2:2005, Table 3.1 for strength and stiffness reduction factors. BS EN 1993-1-2:2024, Eqs. (5.7)–(5.9) for free thermal strain. |
+| `firestructpy.materials.concrete` | BS EN 1994-1-2:2026, Table 5.5 and Figure 5.7 for siliceous concrete. The EC4 compression envelope covers 20–1100 °C. |
+| `ETC_EXACT` and `ETC_N2` in the concrete module | [Gernay and Franssen (2012), Fire Safety Journal 51, 1–9](https://doi.org/10.1016/j.firesaf.2012.02.001), Section 4.1, Table 1 and Eqs. (11) and (14). The authors trace the minimum peak strains to the 1995 Eurocode 2 fire design prestandard. |
+| `firethermalpy.materials.steel_eurocode` | BS EN 1993-1-2:2024, Sections 5.2.1.2–5.2.1.4 for steel thermal properties. |
+| `firethermalpy.materials.concrete_eurocode` | See BS EN 1994-1-2:2026, Section 5 for comparison. The available conductivity, density and moisture options retain earlier modeling assumptions, including different transition rules. |
+
+The ETC point models take instantaneous strain as input. They do not update
+creep history or model cooling. The exact inverse covers 20–800 °C and the
+quadratic approximation covers 100–800 °C. Check the source comments for
+interpolation rules, sign conventions and the applicable strain limits.
+
 ## License and scope
 
 The original engine code is licensed under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
