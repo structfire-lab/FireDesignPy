@@ -1,0 +1,141 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "const": "sfrm-review-draft/0.1"
+    },
+    "intent": {
+      "const": "review_only"
+    },
+    "units": {
+      "const": [
+        "m",
+        "s",
+        "degC",
+        "W/(m K)",
+        "kg/m3",
+        "J/(kg K)"
+      ]
+    },
+    "section": {
+      "type": "object",
+      "properties": {
+        "shape": {
+          "const": "square_tube"
+        },
+        "side_m": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 2
+        },
+        "wall_m": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.1
+        },
+        "coating_m": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.1
+        },
+        "core": {
+          "enum": [
+            "empty",
+            "concrete"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "shape",
+        "side_m",
+        "wall_m",
+        "coating_m",
+        "core"
+      ]
+    },
+    "local_basis": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "minItems": 3,
+        "maxItems": 3
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "exposed_faces": {
+      "const": [
+        "+y",
+        "-y",
+        "+z",
+        "-z"
+      ]
+    },
+    "thermal": {
+      "type": "object",
+      "properties": {
+        "initial_degC": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "step_s": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "duration_s": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400
+        },
+        "gas_series_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "coating_table_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "range_policy": {
+          "const": "stop_outside_table"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "initial_degC",
+        "step_s",
+        "duration_s",
+        "gas_series_sha256",
+        "coating_table_sha256",
+        "range_policy"
+      ]
+    },
+    "outputs": {
+      "const": [
+        "steel_face_degC",
+        "steel_corner_degC"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "intent",
+    "units",
+    "section",
+    "local_basis",
+    "exposed_faces",
+    "thermal",
+    "outputs"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
