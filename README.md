@@ -49,6 +49,10 @@ Review the material model, exposure, constraints, mesh and convergence for each 
 
 ## Run the examples
 
+Read the example manual online for the [protected steel tube](https://structfire-lab.github.io/FireDesignPy/)
+and the [heated beam](https://structfire-lab.github.io/FireDesignPy/beam.html).
+The same pages are available offline in the `docs` directory.
+
 Download the [repository snapshot](https://github.com/structfire-lab/FireDesignPy/archive/refs/heads/main.zip)
 and run these commands from its root after installing the package. The examples
 are distributed with the repository. The rc1 wheel provides the engine.
