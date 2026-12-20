@@ -1,0 +1,70 @@
+name: Private package check
+on:
+  pull_request:
+    branches:
+      - review/3-apache-source
+      - main
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    env:
+      SOURCE_DATE_EPOCH: '1704067200'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify the private source snapshot and rebuild the wheel
+        run: |
+          python -m pip install --only-binary=:all: setuptools==84.2.1 wheel==0.48.0
+          python - <<'PY'
+          from setuptools import build_meta
+          build_meta.build_sdist("sdist")
+          build_meta.build_wheel("wheels")
+          PY
+          python -m pip wheel --no-index --no-build-isolation --no-deps --no-cache-dir -w rebuilt sdist/*.tar.gz
+          cmp wheels/*.whl rebuilt/*.whl
+          python - <<'PY'
+          import hashlib
+          import os
+          import tomllib
+          import zipfile
+          from email.parser import BytesParser
+          from pathlib import Path
+
+          project = tomllib.loads(Path("pyproject.toml").read_text())["project"]
+          name = project["name"]
+          assert name == os.environ["GITHUB_REPOSITORY"].split("/")[-1].lower()
+          assert "+" not in project["version"]
+          license_data = Path("LICENSE").read_bytes()
+          assert hashlib.sha256(license_data).hexdigest() == "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+          files = {p.relative_to("src").as_posix(): p.read_bytes() for p in Path("src").rglob("*.py")}
+          assert len(files) == {"structdesignpy": 114, "firedesignpy": 336}[name]
+          wheel, = Path("wheels").glob("*.whl")
+          info = name + "-" + project["version"] + ".dist-info/"
+          with zipfile.ZipFile(wheel) as z:
+              allowed = set(files) | {info + f for f in ("METADATA", "WHEEL", "RECORD", "licenses/LICENSE", "top_level.txt")}
+              assert len(z.namelist()) == len(allowed) and set(z.namelist()) == allowed
+              assert z.read(info + "licenses/LICENSE") == license_data
+              meta = BytesParser().parsebytes(z.read(info + "METADATA"))
+              assert meta.get_all("Classifier") == ["Private :: Do Not Upload"]
+              assert meta.get_all("License-Expression") == ["Apache-2.0"]
+              assert meta.get_all("License-File") == ["LICENSE"]
+              assert (meta["Name"], meta["Version"]) == (name, project["version"])
+              assert all(z.read(k) == v for k, v in files.items())
+          print(name, len(files), "verified", hashlib.sha256(wheel.read_bytes()).hexdigest())
+          PY
+      - name: Check the independent ambient installation
+        if: github.event.repository.name == 'StructDesignPy'
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.18.1
+          python -m pip install --no-index wheels/*.whl
+          python -m pip check
+          python -I -c "from structdesignpy.fiber import ForceBasedFiberFrame2D"
