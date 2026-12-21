@@ -87,6 +87,16 @@ Additional midspan UY  αSL²/(8I)</pre>
 <p>The command runs two independent synthetic checks. The first heats a steel triangle from 10 °C for two seconds. The optional polynomial extension below 20 °C is a research assumption. Keep the printed history digest separately to check the recorded boundary samples and settings later.</p>
 <p>The second check projects prescribed section values along a 4 m beam with nodal loads. The midpoint values are 10 kN in tension, 2 kN in shear and 6 kN·m in sagging. Shear is the derivative of the moment along the current chord. At a concentrated load, read each adjacent member end separately.</p>
 <p>See the <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/docs/SECTION_CHECKS.md">equations and API limits</a> for the distinction between original section responses and equilibrium forces.</p>
+<h3 id="heated-cantilever">Transfer the field to a preloaded cantilever</h3>
+<pre>python -m examples.results.heated_cantilever</pre>
+<p>This separate example starts at 20 °C. A 2 m cantilever carries a downward 1 kN tip load. Only the bottom face exchanges heat with the gas. Match the three nodal temperatures of each triangle to its fiber by ID, then compare their mean with the accepted material temperature at three stations.</p>
+<div class="table" role="region" aria-label="Cantilever response" tabindex="0"><table><thead><tr><th>Time (s)</th><th>Fiber range (°C)</th><th>Tip UY (mm)</th></tr></thead>
+<tbody><tr><td>0</td><td>20.000–20.000</td><td>−0.468750</td></tr>
+<tr><td>30</td><td>20.035–21.751</td><td>−0.094089</td></tr>
+<tr><td>60</td><td>20.131–23.236</td><td>+0.219419</td></tr>
+<tr><td>90</td><td>20.283–24.555</td><td>+0.486537</td></tr>
+<tr><td>120</td><td>20.489–25.755</td><td>+0.715995</td></tr></tbody></table></div>
+<p>Positive UY points up. The hotter bottom expands more than the top. The eight centroid fibers overpredict the initial deflection magnitude by 20% compared with the continuous rectangle. See the <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/docs/HEATED_CANTILEVER.md">section inertia and force checks</a> before using a finer mesh.</p>
 </article>
 <footer><a href="#top">Back to top</a><a href="index.html">Previous &nbsp; &lsaquo; &nbsp; Protected steel tube</a></footer>
 </main>

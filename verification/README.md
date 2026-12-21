@@ -13,11 +13,17 @@ constant to the enthalpy table must leave that increment unchanged.
 ```console
 python -m pytest -q verification
 python -m examples.results.section_checks
+python -m examples.results.heated_cantilever
 ```
 
 The full suite uses pytest to include both unittest cases and parameterized checks. See [section checks](../docs/SECTION_CHECKS.md) for the two independent synthetic examples.
 
 ## Checks in this repository
+
+The [cantilever check](../docs/HEATED_CANTILEVER.md) pairs each thermal cell
+with a material point at each station by ID, tests the ambient tip displacement
+and verifies the reaction moment on the deformed chord. It also exercises
+rejected histories and stale or foreign accepted states.
 
 | Check | Independent expectation or comparison |
 | --- | --- |

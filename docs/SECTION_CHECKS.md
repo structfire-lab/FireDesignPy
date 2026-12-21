@@ -4,6 +4,10 @@ Use the current development sources and run `python -m examples.results.section_
 The example contains two independent calculations. It does not transfer the coupon
 temperatures to the beam.
 
+For a linked calculation, run `python -m examples.results.heated_cantilever`.
+The [heated cantilever](HEATED_CANTILEVER.md) uses a separate 20 °C start,
+transfers the nodal field to steel fibers and checks the accepted reactions.
+
 ## Direct thermal history
 
 Use `firethermalpy.section.history.solve_history` with a direct ThermalSolver, a
