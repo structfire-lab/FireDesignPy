@@ -110,9 +110,15 @@ class _FacetFactoryAdmission:
 class ThermalSolver:
     """Backward-Euler enthalpy solver with Newton iterations and backtracking line search."""
 
+    _relative_conduction = False
+
     def __init__(self, mesh: ThermalMesh, materials: dict[int, MaterialTable],
-                 boundary: RobinRadiation, limits_C=None):
+                 boundary: RobinRadiation, limits_C=None, *, relative_conduction: bool = False):
+        """Opt into pairwise TRI3 temperature differences on direct section solves."""
+        if type(relative_conduction) is not bool:
+            raise TypeError("relative_conduction requires a boolean")
         self._initialize(mesh, materials, boundary, limits_C, facet_admission=None)
+        self._relative_conduction = relative_conduction
 
     @staticmethod
     def _from_facet_preparation(mesh, materials, boundary, *, admission=None):
@@ -257,8 +263,25 @@ class ThermalSolver:
                 enthalpy_change[rows] = table.trial_enthalpy_change(old, new)
 
         lumped_capacity = mesh.tri_area_m2 / (3.0 * dt_s)
-        conduction_flux = np.einsum(
-            "eij,ej->ei", mesh.tri_conduction_geometry, temperature_new_elem)
+        geometry = mesh.tri_conduction_geometry
+        if self._relative_conduction:
+            # Fourier weak form, G = area * B.T @ B (elements.tri3.tri3_geometry).
+            # Partition of unity gives G @ 1 = 0. Evaluate each Gij*(Tj-Ti)
+            # once, with opposite signs at its ends. k times this term is W/m.
+            t0, t1, t2 = temperature_new_elem.T
+            g01, g02, g12 = geometry[:, 0, 1], geometry[:, 0, 2], geometry[:, 1, 2]
+            f01 = g01 * (t1 - t0)
+            f02 = g02 * (t2 - t0)
+            f12 = g12 * (t2 - t1)
+            conduction_flux = np.column_stack((f01 + f02, f12 - f01, -f02 - f12))
+            if with_tangent:
+                # Differentiate the same differences. Never mutate shared geometry.
+                geometry = geometry.copy()
+                geometry[:, 0, 0] = -g01 - g02
+                geometry[:, 1, 1] = -g01 - g12
+                geometry[:, 2, 2] = -g02 - g12
+        else:
+            conduction_flux = np.einsum("eij,ej->ei", geometry, temperature_new_elem)
         step_temperature_change = temperature_new_elem - temperature_old_elem
         element_residual = (
             lumped_capacity[:, None] * secant_capacity[:, None] * step_temperature_change
@@ -316,7 +339,7 @@ class ThermalSolver:
             + conductivity_slope[:, None] * conduction_flux
         )
         element_tangent = (
-            conductivity[:, None, None] * mesh.tri_conduction_geometry
+            conductivity[:, None, None] * geometry
             + np.eye(3)[None, :, :] * (lumped_capacity * secant_capacity)[:, None, None]
             + mean_row_term[:, :, None] / 3.0
         )

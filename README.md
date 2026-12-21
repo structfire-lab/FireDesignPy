@@ -19,12 +19,16 @@ Use `importlib.metadata.version("firedesignpy")` to identify an installed combin
 
 ## Installation
 
-Use a clean environment with Python 3.12 or later.
+From this checkout, use a clean environment with Python 3.12 or later.
 
 ```console
-python -m pip install "firedesignpy==0.1.0rc2"
+python -m pip install ".[test]"
 python -m pip check
 ```
+
+## Section histories and cuts
+
+See [section checks](docs/SECTION_CHECKS.md) for the direct thermal history, equilibrium cut forces and their limits. Run the [verification suite](verification/README.md) from the matching checkout.
 
 ## Installation checks
 
@@ -39,7 +43,7 @@ import fireexchange
 import firestructpy
 import firethermalpy
 
-assert version("firedesignpy") == "0.1.0rc2"
+assert version("firedesignpy") == "0.1.0rc3"
 assert version("structdesignpy") == "0.1.0rc7"
 ```
 
@@ -53,15 +57,15 @@ Read the example manual online for the [protected steel tube](https://structfire
 and the [heated beam](https://structfire-lab.github.io/FireDesignPy/beam.html).
 The same pages are available offline in the `docs` directory.
 
-Download the [rc2 example snapshot](https://github.com/structfire-lab/FireDesignPy/archive/e698b20337e165c3c420580cefcc1e0d0a3766a5.zip)
-and run these commands from its root after installing the package. The examples
-are distributed with the repository. The rc2 wheel provides the engine.
+Use the examples in the same checkout as the installed candidate. Run the
+commands below from its root with the test dependencies installed. The wheel
+contains the engine. Examples and verification files live in the repository.
 
 ```console
 python -m examples.materials
 python -m examples.protected_tube review --preview input.html
 python -m examples.protected_tube solve tube-results
-python -m unittest discover -s verification -v
+python -m pytest -q verification
 ```
 
 Open `input.html` before solving. Use a new output directory and keep the

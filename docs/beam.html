@@ -9,7 +9,7 @@
 <body id="top">
 <a class="skip" href="#main">Skip to topic</a>
 <header><a class="brand" href="index.html">FireDesignPy</a>
-<span>Example Manual</span><span class="version">0.1.0rc2</span>
+<span>Example Manual</span><span class="version">0.1.0rc3</span>
 <a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a></header>
 <div class="layout">
 <nav aria-label="Manual contents">
@@ -18,7 +18,7 @@
 <div class="caption">Contents</div>
 <div id="topics">
 <details><summary>Section heat transfer</summary><a class="topic" href="index.html">Protected steel tube</a><ol><li><a href="index.html#setup">1 &nbsp; Installation</a></li><li><a href="index.html#review">2 &nbsp; Input review</a></li><li><a href="index.html#run">3 &nbsp; Thermal solution</a></li><li><a href="index.html#field">4 &nbsp; Field and fibers</a></li><li><a href="index.html#checks">5 &nbsp; Verification</a></li></ol></details>
-<details open><summary>Thermoelastic response</summary><a class="topic" aria-current="page" href="beam.html">Heated steel beam</a><ol><li><a href="#cold">1 &nbsp; Check the beam at room temperature</a></li><li><a href="#heat">2 &nbsp; Transfer temperatures to the beam</a></li><li><a href="#review">3 &nbsp; Inspect the response</a></li><li><a href="#check">4 &nbsp; Verify the transfer</a></li><li><a href="#files">5 &nbsp; Read the result files</a></li></ol></details>
+<details open><summary>Thermoelastic response</summary><a class="topic" aria-current="page" href="beam.html">Heated steel beam</a><ol><li><a href="#cold">1 &nbsp; Check the beam at room temperature</a></li><li><a href="#heat">2 &nbsp; Transfer temperatures to the beam</a></li><li><a href="#review">3 &nbsp; Inspect the response</a></li><li><a href="#check">4 &nbsp; Verify the transfer</a></li><li><a href="#files">5 &nbsp; Read the result files</a></li><li><a href="#section-checks">6 &nbsp; Check a direct thermal history and section forces</a></li></ol></details>
 
 <div class="references"><b>Source files</b>
 <a href="https://github.com/structfire-lab/FireDesignPy/tree/main/examples/beam">Beam example</a>
@@ -48,7 +48,7 @@ Both ends rotate freely. Compare the two supports under exactly the same heating
 </section>
 <h2 id="cold">1 &nbsp; Check the beam at room temperature</h2>
 <p>Extract the <a href="https://github.com/structfire-lab/FireDesignPy/archive/refs/heads/main.zip">repository snapshot</a>. Use a fresh Python 3.12 environment and run the commands from its root.</p>
-<pre>python -m pip install "firedesignpy==0.1.0rc2"
+<pre>python -m pip install ".[test]"
 python -m pip check
 python -m examples.beam.ambient</pre>
 <p>The installation includes StructDesignPy 0.1.0rc7. Its two elastic frame elements give a midspan displacement of −2.148453 mm and a vertical reaction of +5 kN at each support. The displacement agrees with −PL³/(48EI) for a simply supported beam.</p>
@@ -73,8 +73,8 @@ python -m examples.beam verify beam-results DIGEST</pre>
 <pre>Roller extension       αLQ/A
 Restrained axial force −EαQ
 Additional midspan UY  αSL²/(8I)</pre>
-<pre>python -m unittest discover -s verification -v</pre>
-<p>These transfer checks cover all 25 snapshots. To run the complete verification suite, install the matching checkout in a clean environment with <code>python -m pip install .</code> before running the command above. Version 0.1.0rc2 includes the tabulated storage fix.</p>
+<pre>python -m pytest -q verification</pre>
+<p>These transfer checks cover all 25 snapshots. To run the complete verification suite, install the matching checkout in a clean environment with <code>python -m pip install ".[test]"</code> before running the command above. The complete suite also checks thermal records and planar section forces.</p>
 <h3>Separate heat transfer error from section integration error</h3>
 <p>Keep the time step fixed and split each triangle into four by joining edge midpoints. Split each exposed edge in two and keep the top face insulated. Then keep the mesh fixed and halve the time step. Compare the area average, the first moment S, and the restrained force and displacement at the same time.</p>
 <p>For this synthetic example, at 120 s and a 1 s step, refining from 800 to 3,200 triangles changes midspan UY by 0.00132 mm in magnitude. On the 3,200-triangle mesh, changing from a 2 s step to a 1 s step changes UY by 0.01544 mm. The transfer identities hold on both meshes. They do not establish convergence of the temperature field or agreement with a furnace test.</p>
@@ -82,6 +82,11 @@ Additional midspan UY  αSL²/(8I)</pre>
 <p>The tube and beam examples share a file manifest. Keep its SHA-256 with the run record. The verifier checks file integrity. It cannot assess physical assumptions.</p>
 <p><code>beam.json</code> uses <code>fdpy.elastic-beam/1</code>. It records package versions, section properties, the ambient solution and time samples. Each sample pairs <code>roller</code> and <code>restrained</code> results. <code>history.csv</code> contains one row per time and support case. Join on both <code>time_s</code> and <code>support</code>.</p>
 <p>Lengths use meters, forces use newtons and temperatures use degrees Celsius. Positive X points from A to B. Positive Y points up. Negative axial force means compression. The viewer converts responses to millimeters and kilonewtons.</p>
+<h2 id="section-checks">6 &nbsp; Check a direct thermal history and section forces</h2>
+<pre>python -m examples.results.section_checks</pre>
+<p>The command runs two independent synthetic checks. The first heats a steel triangle from 10 °C for two seconds. The optional polynomial extension below 20 °C is a research assumption. Keep the printed history digest separately to check the recorded boundary samples and settings later.</p>
+<p>The second check projects prescribed section values along a 4 m beam with nodal loads. The midpoint values are 10 kN in tension, 2 kN in shear and 6 kN·m in sagging. Shear is the derivative of the moment along the current chord. At a concentrated load, read each adjacent member end separately.</p>
+<p>See the <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/docs/SECTION_CHECKS.md">equations and API limits</a> for the distinction between original section responses and equilibrium forces.</p>
 </article>
 <footer><a href="#top">Back to top</a><a href="index.html">Previous &nbsp; &lsaquo; &nbsp; Protected steel tube</a></footer>
 </main>
