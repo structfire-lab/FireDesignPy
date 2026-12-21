@@ -239,27 +239,22 @@ class ThermalSolver:
         temperature_mean_old_C = temperature_old_elem.mean(axis=1)
         temperature_mean_new_C = temperature_new_elem.mean(axis=1)
         delta_temperature_mean_K = temperature_mean_new_C - temperature_mean_old_C
-        conductivity, capacity, enthalpy_new, conductivity_slope, capacity_new = (
+        conductivity, _, _, conductivity_slope, capacity_new = (
             self.element_properties(temperature_mean_new_C)
         )
-        enthalpy_old = self.element_properties(temperature_mean_old_C)[2]
-        enthalpy_change = enthalpy_new - enthalpy_old
-        use_secant = np.abs(delta_temperature_mean_K) > 1e-8
-        secant_capacity = np.divide(
-            enthalpy_change, delta_temperature_mean_K, out=capacity.copy(), where=use_secant
-        )
-
-        # Kernel-backed tables use local trial increments for every nonzero temperature change.
-        # The accepted-path gate is checked only after convergence; line-search trials stay pure.
+        use_secant = delta_temperature_mean_K != 0.0
+        secant_capacity = np.empty_like(delta_temperature_mean_K)
+        enthalpy_change = np.empty_like(delta_temperature_mean_K)
+        # The nodal residual and the energy check must use the same H(T).
+        # Keep compiled material laws on their native incremental path.
         for rows, table in self.material_rows:
+            old = temperature_mean_old_C[rows]
+            new = temperature_mean_new_C[rows]
+            secant_capacity[rows] = table.trial_secant_capacity(old, new)
             if table.kernel is None:
-                continue
-            local_delta = delta_temperature_mean_K[rows]
-            use_secant[rows] = local_delta != 0.0
-            enthalpy_change[rows] = table.trial_enthalpy_change(
-                temperature_mean_old_C[rows], temperature_mean_new_C[rows])
-            secant_capacity[rows] = table.trial_secant_capacity(
-                temperature_mean_old_C[rows], temperature_mean_new_C[rows])
+                enthalpy_change[rows] = secant_capacity[rows] * delta_temperature_mean_K[rows]
+            else:
+                enthalpy_change[rows] = table.trial_enthalpy_change(old, new)
 
         lumped_capacity = mesh.tri_area_m2 / (3.0 * dt_s)
         conduction_flux = np.einsum(

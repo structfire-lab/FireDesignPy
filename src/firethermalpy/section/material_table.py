@@ -156,11 +156,8 @@ class MaterialTable:
     def trial_enthalpy_change(self, accepted_temperature_C, trial_temperature_C):
         """Return local trial increments; never subtract two reference-prefix enthalpies."""
         if self._kernel is None:
-            trial_enthalpy = np.interp(
-                trial_temperature_C, self.temperature_C, self.enthalpy_J_m3)
-            accepted_enthalpy = np.interp(
-                accepted_temperature_C, self.temperature_C, self.enthalpy_J_m3)
-            return trial_enthalpy - accepted_enthalpy
+            delta = np.subtract(trial_temperature_C, accepted_temperature_C, dtype=float)
+            return self.trial_secant_capacity(accepted_temperature_C, trial_temperature_C) * delta
         accepted = np.asarray(accepted_temperature_C, dtype=float)
         trial = np.asarray(trial_temperature_C, dtype=float)
         if accepted.shape != trial.shape:
@@ -173,12 +170,29 @@ class MaterialTable:
     def trial_secant_capacity(self, accepted_temperature_C, trial_temperature_C):
         """Return the consistent secant capacity for trial states, including exact zero branch."""
         if self._kernel is None:
-            accepted = np.asarray(accepted_temperature_C, dtype=float)
-            trial = np.asarray(trial_temperature_C, dtype=float)
-            delta = trial - accepted
-            change = self.trial_enthalpy_change(accepted, trial)
-            differential = np.asarray(self.at(trial)[1]).copy()
-            return np.divide(change, delta, out=differential, where=delta != 0.0)
+            # For linear H between knots, integrate its segment slopes over
+            # the temperature interval. This cancels any common enthalpy datum
+            # before multiplying by delta T. At zero use at(T)'s one-sided slope.
+            a, b = np.broadcast_arrays(
+                np.asarray(accepted_temperature_C, dtype=float),
+                np.asarray(trial_temperature_C, dtype=float),
+            )
+            knots = self.temperature_C
+            if not (np.all(np.isfinite(a)) and np.all(np.isfinite(b))):
+                raise ValueError("nonfinite temperature")
+            if np.any((np.minimum(a, b) < knots[0]) | (np.maximum(a, b) > knots[-1])):
+                raise ValueError("material temperature outside table range")
+            slopes = np.diff(self.enthalpy_J_m3) / np.diff(knots)
+            lo = np.minimum(a, b)
+            hi = np.maximum(a, b)
+            first = np.minimum(np.searchsorted(knots, lo, side="right") - 1, slopes.size - 1)
+            last = np.searchsorted(knots, hi, side="left") - 1
+            result = np.array(slopes[first], copy=True)
+            for i in np.flatnonzero(first < last):
+                start, stop = first.flat[i], last.flat[i]
+                widths = np.diff(np.r_[lo.flat[i], knots[start + 1:stop + 1], hi.flat[i]])
+                result.flat[i] = widths @ slopes[start:stop + 1] / (hi.flat[i] - lo.flat[i])
+            return result
         accepted = np.asarray(accepted_temperature_C, dtype=float)
         trial = np.asarray(trial_temperature_C, dtype=float)
         if accepted.shape != trial.shape:
