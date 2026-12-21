@@ -74,7 +74,10 @@ python -m examples.beam verify beam-results DIGEST</pre>
 Restrained axial force −EαQ
 Additional midspan UY  αSL²/(8I)</pre>
 <pre>python -m unittest discover -s verification -v</pre>
-<p>These checks cover all 25 snapshots. Thermal mesh convergence and comparison with furnace measurements require separate studies.</p>
+<p>These transfer checks cover all 25 snapshots. To run the complete verification suite, install the matching checkout in a clean environment with <code>python -m pip install .</code> before running the command above. The published 0.1.0rc1 wheel predates the tabulated storage checks.</p>
+<h3>Separate heat transfer error from section integration error</h3>
+<p>Keep the time step fixed and split each triangle into four by joining edge midpoints. Split each exposed edge in two and keep the top face insulated. Then keep the mesh fixed and halve the time step. Compare the area average, the first moment S, and the restrained force and displacement at the same time.</p>
+<p>For this synthetic example, at 120 s and a 1 s step, refining from 800 to 3,200 triangles changes midspan UY by 0.00132 mm in magnitude. On the 3,200-triangle mesh, changing from a 2 s step to a 1 s step changes UY by 0.01544 mm. The transfer identities hold on both meshes. They do not establish convergence of the temperature field or agreement with a furnace test.</p>
 <h2 id="files">5 &nbsp; Read the result files</h2>
 <p>The tube and beam examples share a file manifest. Keep its SHA-256 with the run record. The verifier checks file integrity. It cannot assess physical assumptions.</p>
 <p><code>beam.json</code> uses <code>fdpy.elastic-beam/1</code>. It records package versions, section properties, the ambient solution and time samples. Each sample pairs <code>roller</code> and <code>restrained</code> results. <code>history.csv</code> contains one row per time and support case. Join on both <code>time_s</code> and <code>support</code>.</p>
