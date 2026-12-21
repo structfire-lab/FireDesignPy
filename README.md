@@ -53,9 +53,9 @@ Read the example manual online for the [protected steel tube](https://structfire
 and the [heated beam](https://structfire-lab.github.io/FireDesignPy/beam.html).
 The same pages are available offline in the `docs` directory.
 
-Download the [repository snapshot](https://github.com/structfire-lab/FireDesignPy/archive/refs/heads/main.zip)
+Download the [rc2 example snapshot](https://github.com/structfire-lab/FireDesignPy/archive/e698b20337e165c3c420580cefcc1e0d0a3766a5.zip)
 and run these commands from its root after installing the package. The examples
-are distributed with the repository. The rc1 wheel provides the engine.
+are distributed with the repository. The rc2 wheel provides the engine.
 
 ```console
 python -m examples.materials
