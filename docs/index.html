@@ -6,29 +6,31 @@
 <title>FireDesignPy | Protected steel tube</title>
 <link rel="stylesheet" href="manual.css">
 </head>
-<body>
-<header><div><b>FireDesignPy</b><span>Example manual &nbsp; / &nbsp; 0.1.0rc1</span></div></header>
+<body id="top">
+<a class="skip" href="#main">Skip to topic</a>
+<header><a class="brand" href="index.html">FireDesignPy</a>
+<span>Example Manual</span><span class="version">0.1.0rc1</span>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a></header>
 <div class="layout">
-<nav aria-label="Contents">
-<b>Structural analysis</b>
-<a href="beam.html">Heated steel beam</a>
-<hr>
-<b>Thermal analysis</b>
-<a href="#setup">1 &nbsp; Installation</a>
-<a href="#review">2 &nbsp; Input review</a>
-<a href="#run">3 &nbsp; Thermal solution</a>
-<a href="#field">4 &nbsp; Field and fibers</a>
-<a href="#checks">5 &nbsp; Verification</a>
-<hr>
-<b>Example files</b>
+<nav aria-label="Manual contents">
+<input type="checkbox" id="show-contents" aria-controls="topics">
+<label for="show-contents">Contents</label>
+<div class="caption">Contents</div>
+<div id="topics">
+<details open><summary>Section heat transfer</summary><a class="topic" aria-current="page" href="index.html">Protected steel tube</a><ol><li><a href="#setup">1 &nbsp; Installation</a></li><li><a href="#review">2 &nbsp; Input review</a></li><li><a href="#run">3 &nbsp; Thermal solution</a></li><li><a href="#field">4 &nbsp; Field and fibers</a></li><li><a href="#checks">5 &nbsp; Verification</a></li></ol></details>
+<details><summary>Thermoelastic response</summary><a class="topic" href="beam.html">Heated steel beam</a><ol><li><a href="beam.html#cold">1 &nbsp; Check the beam at room temperature</a></li><li><a href="beam.html#heat">2 &nbsp; Transfer temperatures to the beam</a></li><li><a href="beam.html#review">3 &nbsp; Inspect the response</a></li><li><a href="beam.html#check">4 &nbsp; Verify the transfer</a></li><li><a href="beam.html#files">5 &nbsp; Read the result files</a></li></ol></details>
+
+<div class="references"><b>Example files</b>
 <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/examples/materials.py">Material properties</a>
 <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/examples/protected_tube/PROMPT.md">AI drafting exercise</a>
 <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/examples/protected_tube/schema.json">JSON Schema</a>
 <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/examples/protected_tube/draft.json">Reference draft</a>
-<a href="https://github.com/structfire-lab/FireDesignPy/blob/main/verification/README.md">Scope and limitations</a>
+<a href="https://github.com/structfire-lab/FireDesignPy/blob/main/verification/README.md">Scope and limitations</a></div>
+</div>
 </nav>
-<main>
-<small>Examples &nbsp; / &nbsp; Section heat transfer &nbsp; / &nbsp; SHS</small>
+<main id="main">
+<div class="trail"><div class="crumb"><a href="index.html">Examples</a> &nbsp; / &nbsp; Section heat transfer &nbsp; / &nbsp; Protected steel tube</div><a href="beam.html">Next &nbsp; &rsaquo; &nbsp; Heated steel beam</a></div>
+<article>
 <h1>Heating a protected steel tube</h1>
 <section>
 <figure>
@@ -45,7 +47,7 @@
 </figure>
 <p>Follow a five-minute heating ramp from a JSON draft to a temperature field. Inspect the two face probes, the corner and the steel fibers in an offline viewer.</p>
 <p>The square tube measures 240 mm across the steel faces. It has an 8 mm wall and 18 mm of sprayed protection on each face. Four sides receive the same exposure. The model uses quarter symmetry and an adiabatic bore.</p>
-<p><strong>Scope.</strong> The material tables and gas history are fictional. This exercise provides no fire resistance rating.</p>
+<p class="scope"><strong>Scope.</strong> The material tables and gas history are fictional. This exercise provides no fire resistance rating.</p>
 </section>
 <h2 id="setup">1 &nbsp; Installation</h2>
 <p>Download and extract the <a href="https://github.com/structfire-lab/FireDesignPy/archive/refs/heads/main.zip">example repository</a>. Use a clean Python 3.12 environment. From the repository root, run the following commands.</p>
@@ -66,11 +68,16 @@ python -m examples.materials</pre>
 <pre>python -m examples.protected_tube verify tube-results DIGEST</pre>
 <h2 id="field">4 &nbsp; Field and fibers</h2>
 <p>Open <code>tube-results/field.html</code>. Drag the time slider or use the arrow keys. Toggle Mesh to see the triangles. Select a steel triangle to compare its three-node mean with the fiber temperature. The ring marks the corresponding point in the positive quarter.</p>
-<table><thead><tr><th>Time (s)</th><th>+z face (°C)</th><th>+y face (°C)</th><th>Corner (°C)</th></tr></thead>
+<div class="table" role="region" aria-label="Reference results" tabindex="0"><table><thead><tr><th>Time (s)</th><th>+z face (°C)</th><th>+y face (°C)</th><th>Corner (°C)</th></tr></thead>
 <tbody><tr><td>0</td><td>20.000000</td><td>20.000000</td><td>20.000000</td></tr>
-<tr><td>300</td><td>21.265111</td><td>21.265111</td><td>21.651876</td></tr></tbody></table>
+<tr><td>300</td><td>21.265111</td><td>21.265111</td><td>21.651876</td></tr></tbody></table></div>
 <p><code>history.json</code> records the three probes at 61 times. <code>fibers.json</code> contains the 210 steel targets, their source nodes and projected temperatures. The coating has no structural fibers.</p>
 <h2 id="checks">5 &nbsp; Verification</h2>
 <pre>python -m unittest discover -s verification -v</pre>
 <p>The checks cover material points, input rejection, temperature symmetry, area, transfer and file integrity. Review the <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/verification/README.md">verification scope</a> before drawing conclusions. No structural analysis runs in this example.</p>
-</main></div></body></html>
+</article>
+<footer><a href="#top">Back to top</a><a href="beam.html">Next &nbsp; &rsaquo; &nbsp; Heated steel beam</a></footer>
+</main>
+</div>
+</body>
+</html>

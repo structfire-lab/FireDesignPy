@@ -6,27 +6,29 @@
 <title>FireDesignPy | Axial restraint during heating</title>
 <link rel="stylesheet" href="manual.css">
 </head>
-<body>
-<header><div><b>FireDesignPy</b><span>Example manual &nbsp; / &nbsp; 0.1.0rc1</span></div></header>
+<body id="top">
+<a class="skip" href="#main">Skip to topic</a>
+<header><a class="brand" href="index.html">FireDesignPy</a>
+<span>Example Manual</span><span class="version">0.1.0rc1</span>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a></header>
 <div class="layout">
-<nav aria-label="Contents">
-<b>Thermal analysis</b>
-<a href="index.html">Protected steel tube</a>
-<hr>
-<b>Structural analysis</b>
-<a href="#cold">1 &nbsp; Room temperature</a>
-<a href="#heat">2 &nbsp; Heat transfer</a>
-<a href="#review">3 &nbsp; Inspect results</a>
-<a href="#check">4 &nbsp; Independent checks</a>
-<a href="#files">5 &nbsp; Data format</a>
-<hr>
-<b>Source files</b>
+<nav aria-label="Manual contents">
+<input type="checkbox" id="show-contents" aria-controls="topics">
+<label for="show-contents">Contents</label>
+<div class="caption">Contents</div>
+<div id="topics">
+<details><summary>Section heat transfer</summary><a class="topic" href="index.html">Protected steel tube</a><ol><li><a href="index.html#setup">1 &nbsp; Installation</a></li><li><a href="index.html#review">2 &nbsp; Input review</a></li><li><a href="index.html#run">3 &nbsp; Thermal solution</a></li><li><a href="index.html#field">4 &nbsp; Field and fibers</a></li><li><a href="index.html#checks">5 &nbsp; Verification</a></li></ol></details>
+<details open><summary>Thermoelastic response</summary><a class="topic" aria-current="page" href="beam.html">Heated steel beam</a><ol><li><a href="#cold">1 &nbsp; Check the beam at room temperature</a></li><li><a href="#heat">2 &nbsp; Transfer temperatures to the beam</a></li><li><a href="#review">3 &nbsp; Inspect the response</a></li><li><a href="#check">4 &nbsp; Verify the transfer</a></li><li><a href="#files">5 &nbsp; Read the result files</a></li></ol></details>
+
+<div class="references"><b>Source files</b>
 <a href="https://github.com/structfire-lab/FireDesignPy/tree/main/examples/beam">Beam example</a>
 <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/verification/test_beam.py">Verification tests</a>
-<a href="https://github.com/structfire-lab/StructDesignPy">StructDesignPy</a>
+<a href="https://github.com/structfire-lab/StructDesignPy">StructDesignPy</a></div>
+</div>
 </nav>
-<main>
-<small>Examples &nbsp; / &nbsp; Thermoelastic response &nbsp; / &nbsp; I-section</small>
+<main id="main">
+<div class="trail"><div class="crumb"><a href="index.html">Examples</a> &nbsp; / &nbsp; Thermoelastic response &nbsp; / &nbsp; Heated steel beam</div><a href="index.html">Previous &nbsp; &lsaquo; &nbsp; Protected steel tube</a></div>
+<article>
 <h1>Axial restraint during heating</h1>
 <section>
 <figure>
@@ -42,7 +44,7 @@
 Support A is pinned. Support B can either roll horizontally or stay fixed in translation.
 Both ends rotate freely. Compare the two supports under exactly the same heating history.</p>
 <p>The idealized section is 240 mm deep and 120 mm wide. Its web is 8 mm thick and each flange is 12 mm thick. The model omits fillets and self-weight.</p>
-<p><strong>Scope.</strong> This example checks an elastic calculation. The 120 s endpoint is the prescribed duration. No fire resistance rating is calculated.</p>
+<p class="scope"><strong>Scope.</strong> This example checks an elastic calculation. The 120 s endpoint is the prescribed duration. No fire resistance rating is calculated.</p>
 </section>
 <h2 id="cold">1 &nbsp; Check the beam at room temperature</h2>
 <p>Extract the <a href="https://github.com/structfire-lab/FireDesignPy/archive/refs/heads/main.zip">repository snapshot</a>. Use a fresh Python 3.12 environment and run the commands from its root.</p>
@@ -59,12 +61,12 @@ python -m examples.beam verify beam-results DIGEST</pre>
 <p>Choose a new directory. Save the digest printed by the first command separately and substitute it for <code>DIGEST</code> in the second.</p>
 <h2 id="review">3 &nbsp; Inspect the response</h2>
 <p>Open <code>beam-results/beam.html</code> after verification. At time zero the load is already present. Move the time slider to 120 s. Gas temperature is about 444.5 °C. The bottom and top surface centers reach 90.23 and 63.73 °C, respectively.</p>
-<table><thead><tr><th>At 120 s</th><th>Roller</th><th>Restrained</th></tr></thead>
+<div class="table" role="region" aria-label="Reference results" tabindex="0"><table><thead><tr><th>At 120 s</th><th>Roller</th><th>Restrained</th></tr></thead>
 <tbody><tr><td>Midspan UY (mm)</td><td>−5.522</td><td>−5.522</td></tr>
 <tr><td>Right UX (mm)</td><td>+3.678</td><td>0</td></tr>
 <tr><td>Axial force (kN)</td><td>0</td><td>−753.193</td></tr>
 <tr><td>Left horizontal reaction (kN)</td><td>0</td><td>+753.193</td></tr>
-<tr><td>Right horizontal reaction (kN)</td><td>0</td><td>−753.193</td></tr></tbody></table>
+<tr><td>Right horizontal reaction (kN)</td><td>0</td><td>−753.193</td></tr></tbody></table></div>
 <p>Select <strong>Subtract initial deflection</strong> to measure the additional downward movement of 3.373 mm from the loaded starting position. The model is first order with constant stiffness. Blocking axial expansion generates compression, but axial force does not amplify bending here. Yielding, buckling and history effects are outside this example.</p>
 <h2 id="check">4 &nbsp; Verify the transfer</h2>
 <p>Let Q = ∫(T − 20) dA and S = ∫y(T − 20) dA, with y positive upward from the centroid. The tests integrate Q and S directly from the thermal nodes. With area A, second moment I and expansion coefficient α, the independent expectations are</p>
@@ -77,4 +79,9 @@ Additional midspan UY  αSL²/(8I)</pre>
 <p>The tube and beam examples share a file manifest. Keep its SHA-256 with the run record. The verifier checks file integrity. It cannot assess physical assumptions.</p>
 <p><code>beam.json</code> uses <code>fdpy.elastic-beam/1</code>. It records package versions, section properties, the ambient solution and time samples. Each sample pairs <code>roller</code> and <code>restrained</code> results. <code>history.csv</code> contains one row per time and support case. Join on both <code>time_s</code> and <code>support</code>.</p>
 <p>Lengths use meters, forces use newtons and temperatures use degrees Celsius. Positive X points from A to B. Positive Y points up. Negative axial force means compression. The viewer converts responses to millimeters and kilonewtons.</p>
-</main></div></body></html>
+</article>
+<footer><a href="#top">Back to top</a><a href="index.html">Previous &nbsp; &lsaquo; &nbsp; Protected steel tube</a></footer>
+</main>
+</div>
+</body>
+</html>
