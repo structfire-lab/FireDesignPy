@@ -2,8 +2,8 @@
 
 Use a clean Python 3.12 environment with StructDesignPy 0.1.0rc7. Install the
 current checkout with `python -m pip install .` from the repository root before
-running the tests. Record the commit SHA. The published 0.1.0rc1 wheel predates
-the tabulated storage fix and fails the three new checks.
+running the tests. Record the commit SHA. Version 0.1.0rc2 includes the tabulated
+storage fix covered by the three regression checks.
 
 The storage tests cover zero increments at knots, heating and cooling across
 a knot, and a common shift of the enthalpy reference. For a linear segment

@@ -22,7 +22,7 @@ Use `importlib.metadata.version("firedesignpy")` to identify an installed combin
 Use a clean environment with Python 3.12 or later.
 
 ```console
-python -m pip install "firedesignpy==0.1.0rc1"
+python -m pip install "firedesignpy==0.1.0rc2"
 python -m pip check
 ```
 
@@ -39,7 +39,7 @@ import fireexchange
 import firestructpy
 import firethermalpy
 
-assert version("firedesignpy") == "0.1.0rc1"
+assert version("firedesignpy") == "0.1.0rc2"
 assert version("structdesignpy") == "0.1.0rc7"
 ```
 
