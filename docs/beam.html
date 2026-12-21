@@ -48,7 +48,7 @@ Both ends rotate freely. Compare the two supports under exactly the same heating
 </section>
 <h2 id="cold">1 &nbsp; Check the beam at room temperature</h2>
 <p>Extract the <a href="https://github.com/structfire-lab/FireDesignPy/archive/refs/heads/main.zip">repository snapshot</a>. Use a fresh Python 3.12 environment and run the commands from its root.</p>
-<pre>python -m pip install "firedesignpy==0.1.0rc3"
+<pre>python -m pip install ".[test]"
 python -m pip check
 python -m examples.beam.ambient</pre>
 <p>The installation includes StructDesignPy 0.1.0rc7. Its two elastic frame elements give a midspan displacement of −2.148453 mm and a vertical reaction of +5 kN at each support. The displacement agrees with −PL³/(48EI) for a simply supported beam.</p>
@@ -73,8 +73,8 @@ python -m examples.beam verify beam-results DIGEST</pre>
 <pre>Roller extension       αLQ/A
 Restrained axial force −EαQ
 Additional midspan UY  αSL²/(8I)</pre>
-<pre>python -m unittest discover -s verification -v</pre>
-<p>These transfer checks cover all 25 snapshots. To run the complete verification suite, install the matching checkout in a clean environment with <code>python -m pip install .</code> before running the command above. Version 0.1.0rc3 includes the tabulated storage fix.</p>
+<pre>python -m pytest -q verification</pre>
+<p>These transfer checks cover all 25 snapshots. To run the complete verification suite, install the matching checkout in a clean environment with <code>python -m pip install ".[test]"</code> before running the command above. The complete suite also checks thermal records and planar section forces.</p>
 <h3>Separate heat transfer error from section integration error</h3>
 <p>Keep the time step fixed and split each triangle into four by joining edge midpoints. Split each exposed edge in two and keep the top face insulated. Then keep the mesh fixed and halve the time step. Compare the area average, the first moment S, and the restrained force and displacement at the same time.</p>
 <p>For this synthetic example, at 120 s and a 1 s step, refining from 800 to 3,200 triangles changes midspan UY by 0.00132 mm in magnitude. On the 3,200-triangle mesh, changing from a 2 s step to a 1 s step changes UY by 0.01544 mm. The transfer identities hold on both meshes. They do not establish convergence of the temperature field or agreement with a furnace test.</p>

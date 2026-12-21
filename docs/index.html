@@ -51,7 +51,7 @@
 </section>
 <h2 id="setup">1 &nbsp; Installation</h2>
 <p>Download and extract the <a href="https://github.com/structfire-lab/FireDesignPy/archive/refs/heads/main.zip">example repository</a>. Use a clean Python 3.12 environment. From the repository root, run the following commands.</p>
-<pre>python -m pip install "firedesignpy==0.1.0rc3"
+<pre>python -m pip install ".[test]"
 python -m pip check
 python -m examples.materials</pre>
 <p>At 600 °C, the material example returns a steel yield strength of 166.85 MPa and a concrete compressive strength of 13.5 MPa. The tube example uses separate synthetic tables.</p>
@@ -73,7 +73,7 @@ python -m examples.materials</pre>
 <tr><td>300</td><td>21.265111</td><td>21.265111</td><td>21.651876</td></tr></tbody></table></div>
 <p><code>history.json</code> records the three probes at 61 times. <code>fibers.json</code> contains the 210 steel targets, their source nodes and projected temperatures. The coating has no structural fibers.</p>
 <h2 id="checks">5 &nbsp; Verification</h2>
-<pre>python -m unittest discover -s verification -v</pre>
+<pre>python -m pytest -q verification</pre>
 <p>The checks cover material points, input rejection, temperature symmetry, area, transfer and file integrity. Review the <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/verification/README.md">verification scope</a> before drawing conclusions. No structural analysis runs in this example.</p>
 </article>
 <footer><a href="#top">Back to top</a><a href="beam.html">Next &nbsp; &rsaquo; &nbsp; Heated steel beam</a></footer>
