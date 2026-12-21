@@ -14,7 +14,6 @@ from ..core.numbers import (
     validate_array,
     validate_bool,
     validate_finite,
-    validate_ids,
     validate_temperature,
 )
 from ..materials.contracts import (
@@ -372,6 +371,48 @@ class FiberSection:
             )
         )
 
+    def verify_steel_response(
+        self, saved: SectionState, result: SectionResult, temperature_C: NDArray[np.float64]
+    ) -> None:
+        """Check a captured station against its accepted blocks without evolving history."""
+        self._validate_state(saved)
+        self._validate_state(result.base_state)
+        if result.trial_state is not saved or not all(
+            isinstance(law, SteelHistoryMaterial) for law in self.materials
+        ):
+            raise ValueError("expected the accepted steel station")
+        partitions = self._indices()
+        size = len(self.layout.fiber_id)
+        if temperature_C.shape != (size,) or result.strain_total.shape != (size,):
+            raise ValueError("inconsistent steel fiber observation size")
+        for ids, parent, block, response in zip(
+            partitions,
+            result.base_state.blocks,
+            saved.blocks,
+            result.material_response,
+            strict=True,
+        ):
+            if (
+                response.base_state is not parent
+                or response.trial_state is not block
+                or response.tangent_Pa is None
+                or not np.array_equal(block.temperature_C, temperature_C[ids])
+                or not np.array_equal(block.field("strain_total"), result.strain_total[ids])
+                or not np.array_equal(block.field("stress_Pa"), response.stress_Pa)
+            ):
+                raise ValueError("inconsistent steel fiber observation or material history")
+        # Use the same B = [1, -y] integration and ordering as the accepted calculation.
+        b = np.frombuffer(self._kinematics, dtype=np.float64).reshape(size, 2)
+        check = self._integrate(
+            result.strain_total, result.base_state, result.material_response, partitions, b, True
+        )
+        if (
+            result._fiber_stress != check._fiber_stress
+            or result._force != check._force
+            or result._tangent != check._tangent
+        ):
+            raise ValueError("inconsistent steel fiber observation or section result")
+
     def _integrate(self, total, committed_state, results, partitions, b, has_tangent):
         size = total.size
         stress = np.empty(size, dtype=np.float64)
@@ -404,9 +445,9 @@ class FiberSection:
 
 
 __all__ = [
-    "SectionMaterial",
     "FiberLayout",
-    "SectionState",
-    "SectionResult",
     "FiberSection",
+    "SectionMaterial",
+    "SectionResult",
+    "SectionState",
 ]

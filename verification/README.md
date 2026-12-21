@@ -11,8 +11,12 @@ with slope c, the energy increment per unit length is A c ΔT. Adding a
 constant to the enthalpy table must leave that increment unchanged.
 
 ```console
-python -m unittest discover -s verification -v
+python -m pip install ".[test]"
+python -m pytest -q verification
+python -m examples.results.section_checks
 ```
+
+The full suite uses pytest to include both unittest cases and parameterized checks. See [section checks](../docs/SECTION_CHECKS.md) for the two independent synthetic examples.
 
 ## Checks in this repository
 

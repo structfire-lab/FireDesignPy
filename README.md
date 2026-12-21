@@ -22,9 +22,13 @@ Use `importlib.metadata.version("firedesignpy")` to identify an installed combin
 Use a clean environment with Python 3.12 or later.
 
 ```console
-python -m pip install "firedesignpy==0.1.0rc2"
+python -m pip install "firedesignpy==0.1.0rc3"
 python -m pip check
 ```
+
+## Section histories and cuts
+
+See [section checks](docs/SECTION_CHECKS.md) for the direct thermal history, equilibrium cut forces and their limits. Run the [verification suite](verification/README.md) from the matching checkout.
 
 ## Installation checks
 
@@ -39,7 +43,7 @@ import fireexchange
 import firestructpy
 import firethermalpy
 
-assert version("firedesignpy") == "0.1.0rc2"
+assert version("firedesignpy") == "0.1.0rc3"
 assert version("structdesignpy") == "0.1.0rc7"
 ```
 

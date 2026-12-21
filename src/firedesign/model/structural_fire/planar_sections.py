@@ -42,7 +42,8 @@ def capture_steel_sections(transfer: PlanarTransfer, step: NonlinearStep) -> Ste
         for element in actions.elements:
             key = element.element
             receipt = transfer.binding.receipts[key]
-            section = step.state.members[key].section
+            member = step.state.members[key]
+            section = member.section
             if not all(isinstance(m, SteelHistoryMaterial) for m in section.materials):
                 raise ValueError("steel history sections required")
             results = step.assembled.member_responses[key].station_results
@@ -50,6 +51,7 @@ def capture_steel_sections(transfer: PlanarTransfer, step: NonlinearStep) -> Ste
                 tangent = result.tangent_basic
                 if tangent is None:
                     raise ValueError("missing section tangent")
+                section.verify_steel_response(member.committed[i], result, member.temperature_C[i])
                 blocks = result.trial_state.blocks
                 stations.append(
                     SteelStation(
