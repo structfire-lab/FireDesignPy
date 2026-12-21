@@ -18,7 +18,7 @@
 <div class="caption">Contents</div>
 <div id="topics">
 <details><summary>Section heat transfer</summary><a class="topic" href="index.html">Protected steel tube</a><ol><li><a href="index.html#setup">1 &nbsp; Installation</a></li><li><a href="index.html#review">2 &nbsp; Input review</a></li><li><a href="index.html#run">3 &nbsp; Thermal solution</a></li><li><a href="index.html#field">4 &nbsp; Field and fibers</a></li><li><a href="index.html#checks">5 &nbsp; Verification</a></li></ol></details>
-<details open><summary>Thermoelastic response</summary><a class="topic" aria-current="page" href="beam.html">Heated steel beam</a><ol><li><a href="#cold">1 &nbsp; Check the beam at room temperature</a></li><li><a href="#heat">2 &nbsp; Transfer temperatures to the beam</a></li><li><a href="#review">3 &nbsp; Inspect the response</a></li><li><a href="#check">4 &nbsp; Verify the transfer</a></li><li><a href="#files">5 &nbsp; Read the result files</a></li></ol></details>
+<details open><summary>Thermoelastic response</summary><a class="topic" aria-current="page" href="beam.html">Heated steel beam</a><ol><li><a href="#cold">1 &nbsp; Check the beam at room temperature</a></li><li><a href="#heat">2 &nbsp; Transfer temperatures to the beam</a></li><li><a href="#review">3 &nbsp; Inspect the response</a></li><li><a href="#check">4 &nbsp; Verify the transfer</a></li><li><a href="#files">5 &nbsp; Read the result files</a></li><li><a href="#section-checks">6 &nbsp; Check a direct thermal history and section forces</a></li></ol></details>
 
 <div class="references"><b>Source files</b>
 <a href="https://github.com/structfire-lab/FireDesignPy/tree/main/examples/beam">Beam example</a>
@@ -82,6 +82,11 @@ Additional midspan UY  αSL²/(8I)</pre>
 <p>The tube and beam examples share a file manifest. Keep its SHA-256 with the run record. The verifier checks file integrity. It cannot assess physical assumptions.</p>
 <p><code>beam.json</code> uses <code>fdpy.elastic-beam/1</code>. It records package versions, section properties, the ambient solution and time samples. Each sample pairs <code>roller</code> and <code>restrained</code> results. <code>history.csv</code> contains one row per time and support case. Join on both <code>time_s</code> and <code>support</code>.</p>
 <p>Lengths use meters, forces use newtons and temperatures use degrees Celsius. Positive X points from A to B. Positive Y points up. Negative axial force means compression. The viewer converts responses to millimeters and kilonewtons.</p>
+<h2 id="section-checks">6 &nbsp; Check a direct thermal history and section forces</h2>
+<pre>python -m examples.results.section_checks</pre>
+<p>The command runs two independent synthetic checks. The first heats a steel triangle from 10 °C for two seconds. The optional polynomial extension below 20 °C is a research assumption. Keep the printed history digest separately to check the recorded boundary samples and settings later.</p>
+<p>The second check projects prescribed section values along a 4 m beam with nodal loads. The midpoint values are 10 kN in tension, 2 kN in shear and 6 kN·m in sagging. Shear is the derivative of the moment along the current chord. At a concentrated load, read each adjacent member end separately.</p>
+<p>See the <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/docs/SECTION_CHECKS.md">equations and API limits</a> for the distinction between original section responses and equilibrium forces.</p>
 </article>
 <footer><a href="#top">Back to top</a><a href="index.html">Previous &nbsp; &lsaquo; &nbsp; Protected steel tube</a></footer>
 </main>

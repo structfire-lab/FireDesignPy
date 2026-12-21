@@ -18,9 +18,10 @@
 <div class="caption">Contents</div>
 <div id="topics">
 <details open><summary>Section heat transfer</summary><a class="topic" aria-current="page" href="index.html">Protected steel tube</a><ol><li><a href="#setup">1 &nbsp; Installation</a></li><li><a href="#review">2 &nbsp; Input review</a></li><li><a href="#run">3 &nbsp; Thermal solution</a></li><li><a href="#field">4 &nbsp; Field and fibers</a></li><li><a href="#checks">5 &nbsp; Verification</a></li></ol></details>
-<details><summary>Thermoelastic response</summary><a class="topic" href="beam.html">Heated steel beam</a><ol><li><a href="beam.html#cold">1 &nbsp; Check the beam at room temperature</a></li><li><a href="beam.html#heat">2 &nbsp; Transfer temperatures to the beam</a></li><li><a href="beam.html#review">3 &nbsp; Inspect the response</a></li><li><a href="beam.html#check">4 &nbsp; Verify the transfer</a></li><li><a href="beam.html#files">5 &nbsp; Read the result files</a></li></ol></details>
+<details><summary>Thermoelastic response</summary><a class="topic" href="beam.html">Heated steel beam</a><ol><li><a href="beam.html#cold">1 &nbsp; Check the beam at room temperature</a></li><li><a href="beam.html#heat">2 &nbsp; Transfer temperatures to the beam</a></li><li><a href="beam.html#review">3 &nbsp; Inspect the response</a></li><li><a href="beam.html#check">4 &nbsp; Verify the transfer</a></li><li><a href="beam.html#files">5 &nbsp; Read the result files</a></li><li><a href="beam.html#section-checks">6 &nbsp; Check a direct thermal history and section forces</a></li></ol></details>
 
 <div class="references"><b>Example files</b>
+<a href="beam.html#section-checks">Thermal history and section cuts</a>
 <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/examples/materials.py">Material properties</a>
 <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/examples/protected_tube/PROMPT.md">AI drafting exercise</a>
 <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/examples/protected_tube/schema.json">JSON Schema</a>
@@ -74,6 +75,7 @@ python -m examples.materials</pre>
 <p><code>history.json</code> records the three probes at 61 times. <code>fibers.json</code> contains the 210 steel targets, their source nodes and projected temperatures. The coating has no structural fibers.</p>
 <h2 id="checks">5 &nbsp; Verification</h2>
 <pre>python -m pytest -q verification</pre>
+<p>To check a direct thermal history and recover forces along a beam, run the <a href="beam.html#section-checks">two independent section examples</a>.</p>
 <p>The checks cover material points, input rejection, temperature symmetry, area, transfer and file integrity. Review the <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/verification/README.md">verification scope</a> before drawing conclusions. No structural analysis runs in this example.</p>
 </article>
 <footer><a href="#top">Back to top</a><a href="beam.html">Next &nbsp; &rsaquo; &nbsp; Heated steel beam</a></footer>
