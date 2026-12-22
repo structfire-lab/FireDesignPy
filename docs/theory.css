@@ -30,3 +30,12 @@ ol.refs{list-style:decimal outside;padding-left:2em}
 .refs li:target{background:#fff3d2;outline:1px solid #b99851}
 .backlinks{display:block;font-size:12px;color:#465c6e}
 [id]{scroll-margin-top:65px}
+article p.basis{margin-bottom:5px}
+details.symbols{clear:both;margin:0 0 1.25em;padding:0 10px;border-block:1px solid #ccd5da;break-inside:avoid}
+.symbols summary{font:600 12px/1.6 Arial,sans-serif;color:#34566e}
+.symbols dl{display:grid;grid-template-columns:minmax(7.5em,23%) 1fr;margin:0 0 6px;font-size:13px;line-height:1.5;gap:0 10px}
+.symbols dt,.symbols dd{margin:0;padding:3px 0;overflow-wrap:anywhere}
+.symbols dt{font:16px/1.35 "Cambria Math",Cambria,Georgia,serif;color:#213e50}
+.symbols dt sub,.symbols dt sup{font-size:72%;line-height:0}
+@media(max-width:610px){.symbols dl{grid-template-columns:1fr}.symbols dd{padding-top:0}.symbols dt{padding-bottom:0}}
+@media print{details.symbols::details-content{content-visibility:visible;display:block}.symbols summary{list-style:none}}

@@ -2,51 +2,79 @@
   "theory.html": {
     "python": "731a6fb699d220162adf1446e977e4afd868a706f39940da00c125855622bb4e",
     "references": "9347965bab0685539218ec458db0b30af0203d0d1eb93a7d70058a4cda468a05",
+    "notation": "bd1aba6388cd1a66887d2143244d1044b9078dc82bcc7b2a47988a17bedaccaf",
     "equations": 6
   },
   "transfer.html": {
     "python": "1ecbafc2d1d5822ddcf6900d7ae82ab642576346959c593cf257181e67edbdab",
     "references": "be86403dc7e0e72963e024bd58a5b27f587ce8216aba8d4349ece118be89a427",
+    "notation": "c133aea79d606bcf0137706f2d211779853dec199a0ebb8dadc4ef0b9475e2ff",
     "equations": 3
   },
   "concrete.html": {
     "python": "1f2d709983c428c111b01cdb9915f9b0924cfab62b6bff43c6d31f0d9d5ed693",
     "references": "26d72d1bad4f39d2038be8770851b84b7533555f438df996e11a8e89c89862c8",
+    "notation": "f628f18075e7379816ca0894fc7ba84a4b787362b14c0dd0159c38ff47f08e3a",
     "equations": 3
   },
   "axial.html": {
     "python": "e64d8f7e4147430f7a743254ef2bb5d34759d69505b7f5f655af9f36ae47af79",
     "references": "a275efba650695b6ae3857579b0adf0ad5a7ba16b83ae19bc50ffa443d4e1d98",
+    "notation": "31755c5d50e432273ad3320cfeb8115343ded4e7a519b20014f6a6ce094b80cf",
     "equations": 3
   },
   "cavity.html": {
     "python": "ba9ab0807b3fff441162be68bd18c92fd502f7347bad08971f262aebe105378a",
     "references": "4153e512a92104b4bae8868eab321a1c0d22e56a68ceee500c5fa4656a3a6032",
+    "notation": "908d64fa71669b11082deef3f731ec334c9383f437e28cd597ee49b2bc46382b",
     "equations": 7
   },
   "heated-steel.html": {
     "python": "5c0f437a73c9f7ac65437a497942890819caa364fb081067ade2fdb6020ade32",
     "references": "a3ca4b95cdbbb75a4dc5454b875b318da2bcae683be179ff2ccca2e3485edab1",
+    "notation": "d6823abacaf9b6bd0c8d67de2adbae5ca98123a32113bb88e3fae32c002d5908",
     "equations": 7
   },
   "opening.html": {
     "python": "0a12dc5460eb87d80889289d557e2e06137e49a06efea62aeddad9e45c2b4961",
     "references": "a5c74aac73f8c3a5a689a44ca2feea148da10c1ed4205ef00a04eb02a9fb02db",
+    "notation": "816c1473c22ce1deea959cc665b767345d96d7569ccf6bf77a5e41870c2d7650",
     "equations": 3
   },
   "heated-section.html": {
     "python": "5954d7449203908caa0d019fbb6ee9fb33b99db98478417ad19d52d6553c8787",
     "references": "1ac828a6c3dc99be9844dd80ba142ab89770184e1a504ee18fe9ca2e4a906da8",
+    "notation": "fdb2aa0e6b536d4588488c897e201b25c6e88832a2763d2847e9abba0aa26990",
     "equations": 5
   },
   "history.html": {
     "python": "bea37c3008e6c32e6582f393752bb854d25f268d9c97aea1b16734848f461927",
     "references": "c0b94e98ccefe4571f9605ec07dd5f5acbf22346f9af5f68d18ea14daa9ea9de",
+    "notation": "6a9d64f8a1e45ab579651d55bc76a87499994549e5d0aa6c4f008ef72e2a8c07",
     "equations": 7
   },
   "equilibrium.html": {
     "python": "60f653092834692352a9f763114ec1baccae9e7f6869254325f4419e91b2990d",
     "references": "36eeec5afc8531143155e537f7ad8fb3a5dd3beca4f8dae37390dafc28d41773",
+    "notation": "6caa39b1d23c65d04cfc33f51604918faaa3d9bfb2ba370dc3d8d00a6415ee4c",
     "equations": 4
+  },
+  "restraint.html": {
+    "python": "60937627ada010779e236f505128e293a3fa3971be1f533f065c3bc68cc9fb39",
+    "references": "22484dbfd1231f0ea02e5348a7998d873363edad734d8d981534a800296b858b",
+    "notation": "7e7679174b29d5c56ea612d7a2c87608e2b11cca3839ece87a1bb256b72fcb8c",
+    "equations": 3
+  },
+  "gradient.html": {
+    "python": "769dc0c990414458787a907d644d6e141fe79514511a38acc569ec6d5a3a18c7",
+    "references": "4678908813156236467276c90d881c6382e87a9ddf392b3f2e35106ed5ea5a53",
+    "notation": "650ce8668868c81d4cbf2a65de9d727119c967c69bbce9a57ce9461f1ac8803f",
+    "equations": 4
+  },
+  "subframe.html": {
+    "python": "09c4ea51d3718e3ee59cd3b917cc3c89222df42d338b3ca3c55f4495bf8a597f",
+    "references": "6cae28c7239a37a64ed4b80943572f424889b39d96de5204bb7c455d69696409",
+    "notation": "85dc22bf91ea05636e6475e958149c88898687429ef23e7ded9dcb8e295ff62f",
+    "equations": 6
   }
 }

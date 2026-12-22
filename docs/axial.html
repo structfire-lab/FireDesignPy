@@ -81,8 +81,27 @@
 <li><a href="equilibrium.html#check">Run the linked example</a></li>
 <li><a href="equilibrium.html#sources">References</a></li>
 </ol></details>
+<details><summary>11 &nbsp; Free expansion and axial restraint</summary>
+<a class="topic" href="restraint.html">Overview</a><ol><li><a href="restraint.html#bar">Prescribe the thermal strain</a></li>
+<li><a href="restraint.html#balance">Check both limits</a></li>
+<li><a href="restraint.html#check">Verify with the installed wheel</a></li>
+<li><a href="restraint.html#sources">References</a></li>
+</ol></details>
+<details><summary>12 &nbsp; Thermal curvature and restrained bending</summary>
+<a class="topic" href="gradient.html">Overview</a><ol><li><a href="gradient.html#field">Match the free strain at both fibers</a></li>
+<li><a href="gradient.html#bend">Release or restrain bending</a></li>
+<li><a href="gradient.html#check">Verify with the installed wheel</a></li>
+<li><a href="gradient.html#sources">References</a></li>
+</ol></details>
+<details><summary>13 &nbsp; Thermal restraint in a beam–column subframe</summary>
+<a class="topic" href="subframe.html">Overview</a><ol><li><a href="subframe.html#model">Isolate the joint</a></li>
+<li><a href="subframe.html#reduce">Eliminate the vertical motion and rotation</a></li>
+<li><a href="subframe.html#work">Compare reactions and energy</a></li>
+<li><a href="subframe.html#check">Verify with the installed wheel</a></li>
+<li><a href="subframe.html#sources">References</a></li>
+</ol></details>
 
-<div class="references"><b>Example Manual</b><a href="index.html">Protected steel tube</a><a href="beam.html">Heated steel beam</a><b>Appendix</b>
+<div class="references"><b>Example Manual</b><a href="index.html">Protected steel tube</a><a href="beam.html">Heated steel beam</a><b>Verification</b><a href="verification.html#ch-4">Checks for this chapter</a><b>Appendix</b>
 <a href="implementation.html#chapter-4">Source code and versions</a></div>
 </div></nav>
 <main id="main"><div class="trail"><div><a href="theory.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 4</div><a href="cavity.html">Next topic ›</a></div>
@@ -94,9 +113,9 @@
 <g stroke="#34566e" stroke-width="1.6" fill="none"><path d="M20 106 H227 M20 106 V14"/>
 <path stroke="#a24823" stroke-width="2.3" d="M20 106 Q122 -54 224 106"/>
 <path stroke-dasharray="4 3" d="M122 106 V26"/><g font-size="12" fill="#2d485d" stroke="none"><text x="10" y="122">0</text><text x="108" y="122">½</text><text x="219" y="122">1</text><text x="128" y="46">b</text><text x="26" y="18">u</text><text x="232" y="109">r</text></g></g></svg>
-<figcaption>Figure 4. Amplitude b is relative to the chord midpoint.</figcaption></figure><p>Take r = X/L in reference length L. A local amplitude b in meters adds displacement uᵇ to the linear axial interpolation. Its derivative adds g b to the axial strain.</p><div class="eq" id="eq-4.1"><span>uᵇ = 4r(1 − r)b, &nbsp; g = 4(1 − 2r)/L</span><a href="#eq-4.1" aria-label="Equation 4.1">(4.1)</a></div><p class="basis" data-for="4.1">Midpoint interpolation in chord coordinates &nbsp;<a href="#ref-1">[1]</a></p><p>The end displacements stay fixed. No new global nodal degree of freedom is needed.</p></section>
+<figcaption>Figure 4. Amplitude b is relative to the chord midpoint.</figcaption></figure><p>Take r = X/L in reference length L. A local amplitude b in meters adds displacement uᵇ to the linear axial interpolation. Its derivative adds g b to the axial strain.</p><div class="eq" id="eq-4.1"><span>uᵇ = 4r(1 − r)b, &nbsp; g = 4(1 − 2r)/L</span><a href="#eq-4.1" aria-label="Equation 4.1">(4.1)</a></div><p class="basis" data-for="4.1">Midpoint interpolation in chord coordinates &nbsp;<a href="#ref-1">[1]</a></p><details class="symbols" data-eq="4.1" open><summary>Symbols and units (4.1)</summary><dl><dt>uᵇ, b</dt><dd>Interior axial displacement and midpoint amplitude (m).</dd><dt>r, L, g</dt><dd>Reference position X/L, member length (m) and shape derivative (m⁻¹).</dd></dl></details><p>The end displacements stay fixed. No new global nodal degree of freedom is needed.</p></section>
 <section><h2 id="work">2 &nbsp; Local equilibrium and condensation</h2>
-<p>At station i let wᵢ be a length weight, Nᵢ the section axial force and Dᵢ its strain derivative. Enforce stationary internal work with respect to b and eliminate the local update from the basic tangent.</p><div class="eq" id="eq-4.2"><span>R<sub>b</sub> = ∑ wᵢ gᵢ Nᵢ = 0, &nbsp; K<sub>bb</sub> = ∑ wᵢ gᵢ² Dᵢ</span><a href="#eq-4.2" aria-label="Equation 4.2">(4.2)</a></div><p class="basis" data-for="4.2">Derived by varying b at fixed retained coordinates &nbsp;<a href="#ref-1">[1]</a></p><div class="eq" id="eq-4.3"><span>K<sub>cond</sub> = K<sub>qq</sub> − K<sub>qb</sub> K<sub>bb</sub>⁻¹ K<sub>bq</sub></span><a href="#eq-4.3" aria-label="Equation 4.3">(4.3)</a></div><p class="basis" data-for="4.3">Derived Schur complement at the current state &nbsp;<a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p><p>Both coupling blocks are evaluated independently. Trials start from the same accepted history. Nonpositive local stiffness or a failed local solve causes rejection. One weighted condition does not prove pointwise axial equilibrium.</p></section>
+<p>At station i let wᵢ be a length weight, Nᵢ the section axial force and Dᵢ its strain derivative. Enforce stationary internal work with respect to b and eliminate the local update from the basic tangent.</p><div class="eq" id="eq-4.2"><span>R<sub>b</sub> = ∑ wᵢ gᵢ Nᵢ = 0, &nbsp; K<sub>bb</sub> = ∑ wᵢ gᵢ² Dᵢ</span><a href="#eq-4.2" aria-label="Equation 4.2">(4.2)</a></div><p class="basis" data-for="4.2">Derived by varying b at fixed retained coordinates &nbsp;<a href="#ref-1">[1]</a></p><details class="symbols" data-eq="4.2" open><summary>Symbols and units (4.2)</summary><dl><dt>R<sub>b</sub>, K<sub>bb</sub></dt><dd>Internal mode residual (N) and axial mode stiffness (N/m).</dd><dt>wᵢ, gᵢ</dt><dd>Length weight (m) and shape derivative (m⁻¹) at station i.</dd><dt>Nᵢ, Dᵢ</dt><dd>Section axial force and derivative with respect to axial strain (N).</dd></dl></details><div class="eq" id="eq-4.3"><span>K<sub>cond</sub> = K<sub>qq</sub> − K<sub>qb</sub> K<sub>bb</sub>⁻¹ K<sub>bq</sub></span><a href="#eq-4.3" aria-label="Equation 4.3">(4.3)</a></div><p class="basis" data-for="4.3">Derived Schur complement at the current state &nbsp;<a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p><details class="symbols" data-eq="4.3" open><summary>Symbols and units (4.3)</summary><dl><dt>q, b</dt><dd>Retained basic deformations and internal axial amplitude (m).</dd><dt>K<sub>qq</sub>, K<sub>qb</sub>, K<sub>bq</sub>, K<sub>bb</sub></dt><dd>Tangent blocks indexed by force row and deformation column. Superscript −1 denotes an inverse.</dd><dt>K<sub>cond</sub></dt><dd>Reduced tangent mapping basic displacements and rotations to forces and moments.</dd></dl></details><p>Both coupling blocks are evaluated independently. Trials start from the same accepted history. Nonpositive local stiffness or a failed local solve causes rejection. One weighted condition does not prove pointwise axial equilibrium.</p></section>
 <section><h2 id="check">3 &nbsp; Check the constant-stiffness limit</h2>
 <p>For uncoupled axial behavior with constant EA and uniform free strain, N is constant at b = 0. Since ∫g dX = 0, b = 0 solves (4.2). Integration gives K<sub>bb</sub> = 16EA/(3L) &gt; 0. Two Gauss points suffice for this quadratic integrand.</p><pre><code class="python">import numpy as np
 from firestructpy.elements.axial_bubble2d import axial_gradient

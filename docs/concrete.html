@@ -81,8 +81,27 @@
 <li><a href="equilibrium.html#check">Run the linked example</a></li>
 <li><a href="equilibrium.html#sources">References</a></li>
 </ol></details>
+<details><summary>11 &nbsp; Free expansion and axial restraint</summary>
+<a class="topic" href="restraint.html">Overview</a><ol><li><a href="restraint.html#bar">Prescribe the thermal strain</a></li>
+<li><a href="restraint.html#balance">Check both limits</a></li>
+<li><a href="restraint.html#check">Verify with the installed wheel</a></li>
+<li><a href="restraint.html#sources">References</a></li>
+</ol></details>
+<details><summary>12 &nbsp; Thermal curvature and restrained bending</summary>
+<a class="topic" href="gradient.html">Overview</a><ol><li><a href="gradient.html#field">Match the free strain at both fibers</a></li>
+<li><a href="gradient.html#bend">Release or restrain bending</a></li>
+<li><a href="gradient.html#check">Verify with the installed wheel</a></li>
+<li><a href="gradient.html#sources">References</a></li>
+</ol></details>
+<details><summary>13 &nbsp; Thermal restraint in a beam–column subframe</summary>
+<a class="topic" href="subframe.html">Overview</a><ol><li><a href="subframe.html#model">Isolate the joint</a></li>
+<li><a href="subframe.html#reduce">Eliminate the vertical motion and rotation</a></li>
+<li><a href="subframe.html#work">Compare reactions and energy</a></li>
+<li><a href="subframe.html#check">Verify with the installed wheel</a></li>
+<li><a href="subframe.html#sources">References</a></li>
+</ol></details>
 
-<div class="references"><b>Example Manual</b><a href="index.html">Protected steel tube</a><a href="beam.html">Heated steel beam</a><b>Appendix</b>
+<div class="references"><b>Example Manual</b><a href="index.html">Protected steel tube</a><a href="beam.html">Heated steel beam</a><b>Verification</b><a href="verification.html#ch-3">Checks for this chapter</a><b>Appendix</b>
 <a href="implementation.html#chapter-3">Source code and versions</a></div>
 </div></nav>
 <main id="main"><div class="trail"><div><a href="theory.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 3</div><a href="axial.html">Next topic ›</a></div>
@@ -97,7 +116,7 @@
 <tr><td>ETC_N2</td><td>100–800 °C</td><td>Instantaneous strain through the peak. Direct approximation.</td></tr></tbody></table></div>
 <p>All three omit tensile resistance here. This envelope alone does not subtract free thermal strain or update transient creep history. Cooling requires separate treatment.</p></section>
 <section><h2 id="rise">2 &nbsp; Ascending stress and initial tangent</h2>
-<p>Write p for the implicit peak strain and m for the minimum peak parameter of the explicit split. For EC4 take z = x/p. For ETC_EXACT find z on [0, 1] from (3.2). Both use (3.1).</p><div class="eq" id="eq-3.1"><span>s/F = 3z / (2 + z³)</span><a href="#eq-3.1" aria-label="Equation 3.1">(3.1)</a></div><p class="basis" data-for="3.1">Range I compression envelope &nbsp;<a href="#ref-1">[1]</a></p><div class="eq" id="eq-3.2"><span>x/p = z (2m/p + z³) / (2 + z³)</span><a href="#eq-3.2" aria-label="Equation 3.2">(3.2)</a></div><p class="basis" data-for="3.2">Derived by eliminating stress from the strain split &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><p>Differentiating at zero gives initial slopes 3F/(2p) and 3F/(2m), respectively. At 20 °C the two parameters coincide. For the direct approximation use a = (p + 2m)/3, r = x/a and the following relation.</p><div class="eq" id="eq-3.3"><span>s/F = 2r / (1 + r²), &nbsp; E₀ = 2F/a</span><a href="#eq-3.3" aria-label="Equation 3.3">(3.3)</a></div><p class="basis" data-for="3.3">Specialization at n = 2 and derived tangent &nbsp;<a href="#ref-2">[2]</a></p><p>The two explicit forms reach the same peak magnitude at x = a. Equal peak stress does not imply equal stiffness. Do not extend (3.3) to 20 °C in this implementation.</p></section>
+<p>Write p for the implicit peak strain and m for the minimum peak parameter of the explicit split. For EC4 take z = x/p. For ETC_EXACT find z on [0, 1] from (3.2). Both use (3.1).</p><div class="eq" id="eq-3.1"><span>s/F = 3z / (2 + z³)</span><a href="#eq-3.1" aria-label="Equation 3.1">(3.1)</a></div><p class="basis" data-for="3.1">Range I compression envelope &nbsp;<a href="#ref-1">[1]</a></p><details class="symbols" data-eq="3.1" open><summary>Symbols and units (3.1)</summary><dl><dt>s, F</dt><dd>Compressive stress and current strength, both positive magnitudes (Pa).</dd><dt>z</dt><dd>Dimensionless envelope coordinate, x/p for the implicit law or the root of (3.2) for the explicit split.</dd></dl></details><div class="eq" id="eq-3.2"><span>x/p = z (2m/p + z³) / (2 + z³)</span><a href="#eq-3.2" aria-label="Equation 3.2">(3.2)</a></div><p class="basis" data-for="3.2">Derived by eliminating stress from the strain split &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><details class="symbols" data-eq="3.2" open><summary>Symbols and units (3.2)</summary><dl><dt>x, p, m</dt><dd>Compressive strain magnitude, implicit peak strain and minimum peak parameter (dimensionless).</dd><dt>z</dt><dd>Explicit envelope coordinate on the ascending branch, from 0 to 1.</dd></dl></details><p>Differentiating at zero gives initial slopes 3F/(2p) and 3F/(2m), respectively. At 20 °C the two parameters coincide. For the direct approximation use a = (p + 2m)/3, r = x/a and the following relation.</p><div class="eq" id="eq-3.3"><span>s/F = 2r / (1 + r²), &nbsp; E₀ = 2F/a</span><a href="#eq-3.3" aria-label="Equation 3.3">(3.3)</a></div><p class="basis" data-for="3.3">Specialization at n = 2 and derived tangent &nbsp;<a href="#ref-2">[2]</a></p><details class="symbols" data-eq="3.3" open><summary>Symbols and units (3.3)</summary><dl><dt>s, F, E₀</dt><dd>Stress magnitude, compressive strength and initial tangent (Pa).</dd><dt>r, a</dt><dd>Strain ratio x/a and approximate peak strain (p + 2m)/3, both dimensionless.</dd></dl></details><p>The two explicit forms reach the same peak magnitude at x = a. Equal peak stress does not imply equal stiffness. Do not extend (3.3) to 20 °C in this implementation.</p></section>
 <section><h2 id="check">3 &nbsp; Check a shared temperature</h2>
 <pre><code class="python">from math import isclose
 from firestructpy.materials.concrete import ConcreteEnvelope

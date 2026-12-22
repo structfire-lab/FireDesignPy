@@ -81,8 +81,27 @@
 <li><a href="equilibrium.html#check">Run the linked example</a></li>
 <li><a href="equilibrium.html#sources">References</a></li>
 </ol></details>
+<details><summary>11 &nbsp; Free expansion and axial restraint</summary>
+<a class="topic" href="restraint.html">Overview</a><ol><li><a href="restraint.html#bar">Prescribe the thermal strain</a></li>
+<li><a href="restraint.html#balance">Check both limits</a></li>
+<li><a href="restraint.html#check">Verify with the installed wheel</a></li>
+<li><a href="restraint.html#sources">References</a></li>
+</ol></details>
+<details><summary>12 &nbsp; Thermal curvature and restrained bending</summary>
+<a class="topic" href="gradient.html">Overview</a><ol><li><a href="gradient.html#field">Match the free strain at both fibers</a></li>
+<li><a href="gradient.html#bend">Release or restrain bending</a></li>
+<li><a href="gradient.html#check">Verify with the installed wheel</a></li>
+<li><a href="gradient.html#sources">References</a></li>
+</ol></details>
+<details><summary>13 &nbsp; Thermal restraint in a beam–column subframe</summary>
+<a class="topic" href="subframe.html">Overview</a><ol><li><a href="subframe.html#model">Isolate the joint</a></li>
+<li><a href="subframe.html#reduce">Eliminate the vertical motion and rotation</a></li>
+<li><a href="subframe.html#work">Compare reactions and energy</a></li>
+<li><a href="subframe.html#check">Verify with the installed wheel</a></li>
+<li><a href="subframe.html#sources">References</a></li>
+</ol></details>
 
-<div class="references"><b>Example Manual</b><a href="index.html">Protected steel tube</a><a href="beam.html">Heated steel beam</a><b>Appendix</b>
+<div class="references"><b>Example Manual</b><a href="index.html">Protected steel tube</a><a href="beam.html">Heated steel beam</a><b>Verification</b><a href="verification.html#ch-2">Checks for this chapter</a><b>Appendix</b>
 <a href="implementation.html#chapter-2">Source code and versions</a></div>
 </div></nav>
 <main id="main"><div class="trail"><div><a href="theory.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 2</div><a href="concrete.html">Next topic ›</a></div>
@@ -90,9 +109,9 @@
 <h1>From nodal temperatures to steel fibers</h1>
 <p>Temperature transfer and sectional stiffness use different integration rules. A temperature check can pass even when a coarse section overpredicts the tip displacement.</p>
 <section><h2 id="mean">1 &nbsp; A matching triangular fiber</h2>
-<p>For a linear field on a triangle, the integral of each shape function is one third of the area. For one fiber covering exactly the same triangle, the area mean is</p><div class="eq" id="eq-2.1"><span>T<sub>fiber</sub> = (1/A) ∫<sub>A</sub> T dA = (T₁ + T₂ + T₃) / 3</span><a href="#eq-2.1" aria-label="Equation 2.1">(2.1)</a></div><p class="basis" data-for="2.1">Derived triangle mean &nbsp;<a href="#ref-1">[1]</a></p><p>Match the material, physical coordinates, station, time and source fiber ID. The example maps section coordinates (y, z) to (z, −y) and reverses the storage order. A general overlapping mesh requires area weighting over the correct material. Averaging three nearby nodes is insufficient.</p></section>
+<p>For a linear field on a triangle, the integral of each shape function is one third of the area. For one fiber covering exactly the same triangle, the area mean is</p><div class="eq" id="eq-2.1"><span>T<sub>fiber</sub> = (1/A) ∫<sub>A</sub> T dA = (T₁ + T₂ + T₃) / 3</span><a href="#eq-2.1" aria-label="Equation 2.1">(2.1)</a></div><p class="basis" data-for="2.1">Derived triangle mean &nbsp;<a href="#ref-1">[1]</a></p><details class="symbols" data-eq="2.1" open><summary>Symbols and units (2.1)</summary><dl><dt>T<sub>fiber</sub>, T</dt><dd>Fiber mean and local temperature (°C).</dd><dt>A, dA</dt><dd>Triangular footprint area and area increment (m²).</dd><dt>T₁…T₃</dt><dd>Temperatures at its three vertices (°C).</dd></dl></details><p>Match the material, physical coordinates, station, time and source fiber ID. The example maps section coordinates (y, z) to (z, −y) and reverses the storage order. A general overlapping mesh requires area weighting over the correct material. Averaging three nearby nodes is insufficient.</p></section>
 <section><h2 id="inertia">2 &nbsp; Why a correct mean can give a softer beam</h2>
-<p>Let zᵢ be the distance from a triangle centroid to the neutral axis and Iᶜᵢ the second moment about its own parallel axis. With constant elastic modulus E the centroid rule omits the local second moments.</p><div class="eq" id="eq-2.2"><span>I<sub>fiber</sub> = ∑ Aᵢ zᵢ², &nbsp; I<sub>solid</sub> = I<sub>fiber</sub> + ∑ Iᶜᵢ</span><a href="#eq-2.2" aria-label="Equation 2.2">(2.2)</a></div><p class="basis" data-for="2.2">Derived centroid approximation &nbsp;<a href="#ref-2">[2]</a></p><div class="eq" id="eq-2.3"><span>u<sub>tip</sub> = −P L³ / (3 E I)</span><a href="#eq-2.3" aria-label="Equation 2.3">(2.3)</a></div><p class="basis" data-for="2.3">Derived end-load check &nbsp;<a href="#ref-3">[3]</a></p><p>For the ambient end load, upward displacement is positive. In the eight-fiber example the centroid rule gives 20% more downward displacement in magnitude. The formula assumes constant stiffness, small deflections and an ideal fixed end.</p></section>
+<p>Let zᵢ be the distance from a triangle centroid to the neutral axis and Iᶜᵢ the second moment about its own parallel axis. With constant elastic modulus E the centroid rule omits the local second moments.</p><div class="eq" id="eq-2.2"><span>I<sub>fiber</sub> = ∑ Aᵢ zᵢ², &nbsp; I<sub>solid</sub> = I<sub>fiber</sub> + ∑ Iᶜᵢ</span><a href="#eq-2.2" aria-label="Equation 2.2">(2.2)</a></div><p class="basis" data-for="2.2">Derived centroid approximation &nbsp;<a href="#ref-2">[2]</a></p><details class="symbols" data-eq="2.2" open><summary>Symbols and units (2.2)</summary><dl><dt>I<sub>fiber</sub>, I<sub>solid</sub></dt><dd>Centroid approximation and solid second moment about the same axis (m⁴).</dd><dt>Aᵢ, zᵢ, Iᶜᵢ</dt><dd>Cell area (m²), centroid offset (m) and centroidal second moment (m⁴).</dd></dl></details><div class="eq" id="eq-2.3"><span>u<sub>tip</sub> = −P L³ / (3 E I)</span><a href="#eq-2.3" aria-label="Equation 2.3">(2.3)</a></div><p class="basis" data-for="2.3">Derived end-load check &nbsp;<a href="#ref-3">[3]</a></p><details class="symbols" data-eq="2.3" open><summary>Symbols and units (2.3)</summary><dl><dt>u<sub>tip</sub>, P</dt><dd>Upward tip displacement (m) and downward load magnitude (N).</dd><dt>L, E, I</dt><dd>Span (m), elastic modulus (Pa) and second moment of area (m⁴).</dd></dl></details><p>For the ambient end load, upward displacement is positive. In the eight-fiber example the centroid rule gives 20% more downward displacement in magnitude. The formula assumes constant stiffness, small deflections and an ideal fixed end.</p></section>
 <section><h2 id="check">3 &nbsp; Check the ambient reference</h2>
 <pre><code class="python">from math import isclose
 P, L, E = 1000., 2., 200e9

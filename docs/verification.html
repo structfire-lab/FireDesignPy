@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verification | FireDesignPy</title>
+<link rel="stylesheet" href="manual.css"><link rel="stylesheet" href="theory.css"></head>
+<body id="top"><a class="skip" href="#main">Skip to checks</a>
+<header><a class="brand" href="theory.html">FireDesignPy</a><span>Verification</span>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a></header>
+<div class="layout"><nav aria-label="Verification topics">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
+<div class="caption">Verification</div><div id="topics"><div class="references">
+<a href="#ch-1">1 &nbsp; Transient heat flow in a triangular section element</a><a href="#ch-2">2 &nbsp; From nodal temperatures to steel fibers</a><a href="#ch-3">3 &nbsp; Concrete compression during heating</a><a href="#ch-4">4 &nbsp; An internal axial displacement</a><a href="#ch-5">5 &nbsp; Surface heat exchange and cavity radiation</a><a href="#ch-6">6 &nbsp; Structural steel at elevated temperature</a><a href="#ch-7">7 &nbsp; Radiation through a square opening</a><a href="#ch-8">8 &nbsp; A nonlinear fiber section under a thermal gradient</a><a href="#ch-9">9 &nbsp; Unloading and reloading during first heating</a><a href="#ch-10">10 &nbsp; From a temperature field to frame equilibrium</a><a href="#ch-11">11 &nbsp; Free expansion and axial restraint</a><a href="#ch-12">12 &nbsp; Thermal curvature and restrained bending</a><a href="#ch-13">13 &nbsp; Thermal restraint in a beam–column subframe</a><a href="implementation.html">Source code and versions</a></div></div></nav>
+<main id="main"><div class="trail"><a href="theory.html">Theory Guide</a></div>
+<article><h1>Verification by chapter</h1>
+<p>Each check tests a stated numerical or analytical property. Experimental validation is unassigned and production use is on hold.</p>
+<p>Use the <a href="implementation.html">matching wheel and dependencies</a>. From the root of a trusted repository checkout, run the following command to check the reviewed equations, symbol definitions and citations and execute all 13 local examples.</p>
+<pre><code>python -I -B verification/check_theory.py</code></pre>
+<p>The offline manual contains the examples. The full check requires the repository. The script runs Python from the HTML, so review any changes before running it. A matching digest establishes consistency with the manifest. Scientific review remains necessary.</p>
+<section><h2 id="ch-1">1 &nbsp; Transient heat flow in a triangular section element</h2>
+<p>Check the sign and magnitude of the nodal heat residual at a heated edge.</p>
+<p><a href="theory.html">Theory</a> · <a href="theory.html#check">Python check</a> · <a href="implementation.html#chapter-1">Source files</a> · <a href="index.html#checks">Protected tube</a></p></section><section><h2 id="ch-2">2 &nbsp; From nodal temperatures to steel fibers</h2>
+<p>Separate temperature mapping from the centroid approximation to bending stiffness.</p>
+<p><a href="transfer.html">Theory</a> · <a href="transfer.html#check">Python check</a> · <a href="implementation.html#chapter-2">Source files</a> · <a href="beam.html#check">Temperature transfer</a></p></section><section><h2 id="ch-3">3 &nbsp; Concrete compression during heating</h2>
+<p>Compare compression envelopes at the same temperature.</p>
+<p><a href="concrete.html">Theory</a> · <a href="concrete.html#check">Python check</a> · <a href="implementation.html#chapter-3">Source files</a></p></section><section><h2 id="ch-4">4 &nbsp; An internal axial displacement</h2>
+<p>Recover the constant-stiffness limit of the axial mode.</p>
+<p><a href="axial.html">Theory</a> · <a href="axial.html#check">Python check</a> · <a href="implementation.html#chapter-4">Source files</a></p></section><section><h2 id="ch-5">5 &nbsp; Surface heat exchange and cavity radiation</h2>
+<p>Check view factors, radiation balance and the thermal derivative.</p>
+<p><a href="cavity.html">Theory</a> · <a href="cavity.html#check">Python check</a> · <a href="implementation.html#chapter-5">Source files</a></p></section><section><h2 id="ch-6">6 &nbsp; Structural steel at elevated temperature</h2>
+<p>Check reference properties and the stress slope in transition.</p>
+<p><a href="heated-steel.html">Theory</a> · <a href="heated-steel.html#check">Python check</a> · <a href="implementation.html#chapter-6">Source files</a></p></section><section><h2 id="ch-7">7 &nbsp; Radiation through a square opening</h2>
+<p>Check the opening exchange and both derivatives.</p>
+<p><a href="opening.html">Theory</a> · <a href="opening.html#gray">Python check</a> · <a href="implementation.html#chapter-7">Source files</a></p></section><section><h2 id="ch-8">8 &nbsp; A nonlinear fiber section under a thermal gradient</h2>
+<p>Check free curvature and the tangent at a restrained section state.</p>
+<p><a href="heated-section.html">Theory</a> · <a href="heated-section.html#check">Python check</a> · <a href="implementation.html#chapter-8">Source files</a> · <a href="beam.html#section-checks">Section forces</a></p></section><section><h2 id="ch-9">9 &nbsp; Unloading and reloading during first heating</h2>
+<p>Unload, reverse, reopen and discard a thermal trial.</p>
+<p><a href="history.html">Theory</a> · <a href="history.html#check">Python check</a> · <a href="implementation.html#chapter-9">Source files</a></p></section><section><h2 id="ch-10">10 &nbsp; From a temperature field to frame equilibrium</h2>
+<p>Recover the initial displacement and reactions of the heated cantilever at five times.</p>
+<p><a href="equilibrium.html">Theory</a> · <a href="equilibrium.html#check">Python check</a> · <a href="implementation.html#chapter-10">Source files</a> · <a href="beam.html#heated-cantilever">Heated cantilever</a></p></section><section><h2 id="ch-11">11 &nbsp; Free expansion and axial restraint</h2>
+<p>Compare 2.400 mm of free expansion with 1,200 kN of full-restraint compression.</p>
+<p><a href="restraint.html">Theory</a> · <a href="restraint.html#check">Python check</a> · <a href="implementation.html#chapter-11">Source files</a> · <a href="beam.html#cold">Related beam example</a></p></section><section><h2 id="ch-12">12 &nbsp; Thermal curvature and restrained bending</h2>
+<p>Reverse the temperature gradient. The tip displacement changes sign and the restrained axial force is unchanged.</p>
+<p><a href="gradient.html">Theory</a> · <a href="gradient.html#check">Python check</a> · <a href="implementation.html#chapter-12">Source files</a> · <a href="beam.html#cold">Related beam example</a></p></section><section><h2 id="ch-13">13 &nbsp; Thermal restraint in a beam–column subframe</h2>
+<p>Compare the assembled frame with a three-coordinate calculation. Check support moments and elastic energy.</p>
+<p><a href="subframe.html">Theory</a> · <a href="subframe.html#check">Python check</a> · <a href="implementation.html#chapter-13">Source files</a> · <a href="beam.html#cold">Related beam example</a></p></section></article><footer><a href="theory.html">Theory Guide</a><a href="#top">Back to top</a></footer></main></div></body></html>

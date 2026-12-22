@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal restraint in a beam–column subframe | FireDesignPy Theory Guide</title>
+<link rel="stylesheet" href="manual.css">
+<link rel="stylesheet" href="theory.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to topic</a>
+<header><a class="brand" href="theory.html">FireDesignPy</a><span>Theory Guide</span>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a></header>
+<div class="layout">
+<nav aria-label="Theory contents">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
+<div class="caption">Theory Guide</div>
+<div id="topics"><details><summary>1 &nbsp; Transient heat flow in a triangular section element</summary>
+<a class="topic" href="theory.html">Overview</a><ol><li><a href="theory.html#field">Geometry and conduction</a></li>
+<li><a href="theory.html#storage">Storage over a time step</a></li>
+<li><a href="theory.html#edge">Convection and radiation</a></li>
+<li><a href="theory.html#check">Check a heated edge</a></li>
+<li><a href="theory.html#sources">References</a></li>
+</ol></details>
+<details><summary>2 &nbsp; From nodal temperatures to steel fibers</summary>
+<a class="topic" href="transfer.html">Overview</a><ol><li><a href="transfer.html#mean">A matching triangular fiber</a></li>
+<li><a href="transfer.html#inertia">Why a correct mean can give a softer beam</a></li>
+<li><a href="transfer.html#check">Check the ambient reference</a></li>
+<li><a href="transfer.html#sources">References</a></li>
+</ol></details>
+<details><summary>3 &nbsp; Concrete compression during heating</summary>
+<a class="topic" href="concrete.html">Overview</a><ol><li><a href="concrete.html#sign">Inputs and limits</a></li>
+<li><a href="concrete.html#rise">Ascending stress and initial tangent</a></li>
+<li><a href="concrete.html#check">Check a shared temperature</a></li>
+<li><a href="concrete.html#sources">References</a></li>
+</ol></details>
+<details><summary>4 &nbsp; An internal axial displacement</summary>
+<a class="topic" href="axial.html">Overview</a><ol><li><a href="axial.html#mode">Kinematics</a></li>
+<li><a href="axial.html#work">Local equilibrium and condensation</a></li>
+<li><a href="axial.html#check">Check the constant-stiffness limit</a></li>
+<li><a href="axial.html#sources">References</a></li>
+</ol></details>
+<details><summary>5 &nbsp; Surface heat exchange and cavity radiation</summary>
+<a class="topic" href="cavity.html">Overview</a><ol><li><a href="cavity.html#geometry">Which surfaces exchange heat?</a></li>
+<li><a href="cavity.html#walls">Closed enclosure and flux direction</a></li>
+<li><a href="cavity.html#opening">Recess exposed through a virtual opening</a></li>
+<li><a href="cavity.html#gas">A gas with negligible heat capacity</a></li>
+<li><a href="cavity.html#check">Check a square enclosure</a></li>
+<li><a href="cavity.html#sources">References</a></li>
+</ol></details>
+<details><summary>6 &nbsp; Structural steel at elevated temperature</summary>
+<a class="topic" href="heated-steel.html">Overview</a><ol><li><a href="heated-steel.html#properties">Strength and stiffness at a specified temperature</a></li>
+<li><a href="heated-steel.html#expansion">Free expansion and the mechanical strain argument</a></li>
+<li><a href="heated-steel.html#envelope">Monotonic envelope at fixed temperature</a></li>
+<li><a href="heated-steel.html#check">Check the reference state and transition tangent</a></li>
+<li><a href="heated-steel.html#sources">References</a></li>
+</ol></details>
+<details><summary>7 &nbsp; Radiation through a square opening</summary>
+<a class="topic" href="opening.html">Overview</a><ol><li><a href="opening.html#square">From geometry to view factors</a></li>
+<li><a href="opening.html#power">Independent black-wall balance</a></li>
+<li><a href="opening.html#gray">Check the assembly and both derivatives</a></li>
+<li><a href="opening.html#sources">References</a></li>
+</ol></details>
+<details><summary>8 &nbsp; A nonlinear fiber section under a thermal gradient</summary>
+<a class="topic" href="heated-section.html">Overview</a><ol><li><a href="heated-section.html#strain">Total strain and thermal history</a></li>
+<li><a href="heated-section.html#tangent">Resultants and fixed-temperature tangent</a></li>
+<li><a href="heated-section.html#check">Check free curvature and a restrained state</a></li>
+<li><a href="heated-section.html#sources">References</a></li>
+</ol></details>
+<details><summary>9 &nbsp; Unloading and reloading during first heating</summary>
+<a class="topic" href="history.html">Overview</a><ol><li><a href="history.html#state">The state at the start of an increment</a></li>
+<li><a href="history.html#steel">Steel under a strain reversal</a></li>
+<li><a href="history.html#concrete">Concrete compression, opening and return</a></li>
+<li><a href="history.html#check">Exercise two independent material points</a></li>
+<li><a href="history.html#sources">References</a></li>
+</ol></details>
+<details><summary>10 &nbsp; From a temperature field to frame equilibrium</summary>
+<a class="topic" href="equilibrium.html">Overview</a><ol><li><a href="equilibrium.html#transfer">Separate the thermal and structural steps</a></li>
+<li><a href="equilibrium.html#balance">Evaluate equilibrium at a held load</a></li>
+<li><a href="equilibrium.html#reaction">Check the moment in the current configuration</a></li>
+<li><a href="equilibrium.html#check">Run the linked example</a></li>
+<li><a href="equilibrium.html#sources">References</a></li>
+</ol></details>
+<details><summary>11 &nbsp; Free expansion and axial restraint</summary>
+<a class="topic" href="restraint.html">Overview</a><ol><li><a href="restraint.html#bar">Prescribe the thermal strain</a></li>
+<li><a href="restraint.html#balance">Check both limits</a></li>
+<li><a href="restraint.html#check">Verify with the installed wheel</a></li>
+<li><a href="restraint.html#sources">References</a></li>
+</ol></details>
+<details><summary>12 &nbsp; Thermal curvature and restrained bending</summary>
+<a class="topic" href="gradient.html">Overview</a><ol><li><a href="gradient.html#field">Match the free strain at both fibers</a></li>
+<li><a href="gradient.html#bend">Release or restrain bending</a></li>
+<li><a href="gradient.html#check">Verify with the installed wheel</a></li>
+<li><a href="gradient.html#sources">References</a></li>
+</ol></details>
+<details open><summary>13 &nbsp; Thermal restraint in a beam–column subframe</summary>
+<a class="topic" aria-current="page" href="subframe.html">Overview</a><ol><li><a href="subframe.html#model">Isolate the joint</a></li>
+<li><a href="subframe.html#reduce">Eliminate the vertical motion and rotation</a></li>
+<li><a href="subframe.html#work">Compare reactions and energy</a></li>
+<li><a href="subframe.html#check">Verify with the installed wheel</a></li>
+<li><a href="subframe.html#sources">References</a></li>
+</ol></details>
+
+<div class="references"><b>Example Manual</b><a href="index.html">Protected steel tube</a><a href="beam.html">Heated steel beam</a><b>Verification</b><a href="verification.html#ch-13">Checks for this chapter</a><b>Appendix</b>
+<a href="implementation.html#chapter-13">Source code and versions</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="theory.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 13</div><a href="theory.html">First topic ↑</a></div>
+<article>
+<h1>Thermal restraint in a beam–column subframe</h1>
+<p>A flexible column can release most of the compressive force predicted for a fully restrained beam. This example checks how joint translation and rotation redistribute the thermal load.</p>
+<section><h2 id="model">1 &nbsp; Isolate the joint</h2>
+<figure><svg viewBox="0 0 250 140" role="img" aria-label="L-shaped subframe with fixed ends A and C and a heated beam BC">
+<g stroke="#34566e" stroke-width="1.6" fill="none"><path d="M23 115H72M47 115V30H214M214 10V51M47 30H18l6 -4m-6 4l6 4"/><path stroke="#ab4620" d="M50 35H213" stroke-width="3"/><g font-size="12" fill="#2d485d" stroke="none"><text x="40" y="131">A</text><text x="43" y="21">B</text><text x="221" y="34">C</text><text x="12" y="20">u</text><text x="58" y="79">H = 3 m</text><text x="111" y="23">L = 4 m</text><text x="107" y="53">Heating</text></g></g></svg>
+<figcaption>Only BC heats up. The arrow shows the motion for a positive temperature rise. Positive global x points right.</figcaption></figure><p>Fix A and C in translation and rotation. The rigid corner B can move horizontally and vertically and rotate. Both members have the same constant section properties. Apply a uniform rise to the beam and hold the column at 20 °C.</p><div class="eq" id="eq-13.1"><span>k<sub>b</sub> = EA/L, &nbsp; k<sub>c</sub> = 12EI/H³</span><a href="#eq-13.1" aria-label="Equation 13.1">(13.1)</a></div><p class="basis" data-for="13.1">Axial bar and rotation-fixed column stiffnesses &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><details class="symbols" data-eq="13.1" open><summary>Symbols and units (13.1)</summary><dl><dt>k<sub>b</sub>, k<sub>c</sub></dt><dd>Beam axial stiffness and column sway stiffness with joint rotation held fixed (N/m).</dd><dt>E, A, I</dt><dd>Elastic modulus (Pa), area (m²) and second moment (m⁴).</dd><dt>L, H</dt><dd>Beam length and column height (m).</dd></dl></details><p>At B the column couples horizontal motion to rotation. The beam couples vertical motion to the same rotation. The vertical stiffness includes column shortening.</p><div class="eq" id="eq-13.2"><span>b = 6EI/H², &nbsp; d = 6EI/L², &nbsp; v = EA/H + 12EI/L³</span><a href="#eq-13.2" aria-label="Equation 13.2">(13.2)</a></div><p class="basis" data-for="13.2">Joint terms from the two oriented element matrices &nbsp;<a href="#ref-2">[2]</a></p><details class="symbols" data-eq="13.2" open><summary>Symbols and units (13.2)</summary><dl><dt>b, d, v</dt><dd>Column and beam force per unit rotation (N/rad) and total vertical stiffness (N/m).</dd><dt>E, I, A</dt><dd>Elastic modulus (Pa), second moment (m⁴) and area (m²).</dd><dt>H, L</dt><dd>Column height and beam length (m).</dd></dl></details></section>
+<section><h2 id="reduce">2 &nbsp; Eliminate the vertical motion and rotation</h2>
+<p>The vertical joint force is v y + d θ = 0. Substitute y into moment equilibrium and then eliminate θ from horizontal equilibrium. This independent scalar calculation uses the Euler–Bernoulli end stiffnesses.</p><div class="eq" id="eq-13.3"><span>s = 4EI (1/H + 1/L) − d²/v, &nbsp; k<sub>r</sub> = k<sub>c</sub> − b²/s</span><a href="#eq-13.3" aria-label="Equation 13.3">(13.3)</a></div><p class="basis" data-for="13.3">Derived here by eliminating two joint coordinates &nbsp;<a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p><details class="symbols" data-eq="13.3" open><summary>Symbols and units (13.3)</summary><dl><dt>s, k<sub>r</sub>, k<sub>c</sub></dt><dd>Reduced rotational stiffness (N·m/rad), effective and rotation-fixed horizontal restraint stiffnesses (N/m).</dd><dt>b, d, v</dt><dd>Column and beam coupling terms (N) and vertical stiffness (N/m).</dd><dt>EI, H, L</dt><dd>Flexural rigidity (N·m²), column height and span (m).</dd></dl></details><div class="eq" id="eq-13.4"><span>u = −EA α ΔT / (k<sub>b</sub> + k<sub>r</sub>), &nbsp; N = k<sub>r</sub> u</span><a href="#eq-13.4" aria-label="Equation 13.4">(13.4)</a></div><p class="basis" data-for="13.4">Beam compatibility and horizontal equilibrium after condensation &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-3">[3]</a></p><details class="symbols" data-eq="13.4" open><summary>Symbols and units (13.4)</summary><dl><dt>u, N</dt><dd>Rightward joint displacement (m) and beam axial force (N, tension positive).</dd><dt>EA, α, ΔT</dt><dd>Axial rigidity (N), expansion coefficient (K⁻¹) and uniform beam temperature rise (K).</dd><dt>k<sub>b</sub>, k<sub>r</sub></dt><dd>Beam axial stiffness and effective restraint stiffness (N/m).</dd></dl></details><div class="eq" id="eq-13.5"><span>θ = −b u/s, &nbsp; y = −d θ/v</span><a href="#eq-13.5" aria-label="Equation 13.5">(13.5)</a></div><p class="basis" data-for="13.5">Back substitution for the two eliminated coordinates &nbsp;<a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p><details class="symbols" data-eq="13.5" open><summary>Symbols and units (13.5)</summary><dl><dt>θ, u, y</dt><dd>Counterclockwise joint rotation (rad), rightward and upward displacements (m).</dd><dt>b, d, s, v</dt><dd>Column and beam coupling terms (N), reduced rotational stiffness (N·m/rad) and vertical stiffness (N/m).</dd></dl></details><p>As restraint tends to zero, B travels left by the free expansion. As restraint becomes rigid, the beam reaches the <a href="restraint.html#eq-11.2">fully restrained force</a>.</p></section>
+<section><h2 id="work">3 &nbsp; Compare reactions and energy</h2>
+<p>With a 50 K rise, B moves 2.375897 mm left and 0.007608 mm down. Beam compression is 12.052 kN. Horizontal reactions are +12.052 kN at A and −12.052 kN at C. Check all support forces and moments about A.</p><div class="eq" id="eq-13.6"><span>U = N²/(2 k<sub>b</sub>) + k<sub>r</sub> u²/2 = −N L α ΔT/2</span><a href="#eq-13.6" aria-label="Equation 13.6">(13.6)</a></div><p class="basis" data-for="13.6">Derived from the two elastic energy contributions at equilibrium &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><details class="symbols" data-eq="13.6" open><summary>Symbols and units (13.6)</summary><dl><dt>U, N, u</dt><dd>Total elastic strain energy (J), beam axial force (N) and horizontal displacement (m).</dd><dt>k<sub>b</sub>, k<sub>r</sub></dt><dd>Beam axial stiffness and effective restraint stiffness (N/m).</dd><dt>L, α, ΔT</dt><dd>Beam length (m), expansion coefficient (K⁻¹) and temperature rise (K).</dd></dl></details><p>The first term is axial energy in BC. The second accounts for the remaining condensed elastic response. The result excludes second-order effects, yielding, connection slip and instability. It is a verification of this particular boundary condition.</p></section>
+<section><h2 id="check">4 &nbsp; Verify with the installed wheel</h2>
+<p>Use the experimental constant-property planar model. Two equal point fibers at ±0.1 m give A = 0.01 m² and I = 0.0001 m⁴. Set E = 200 GPa and α = 12 × 10⁻⁶ K⁻¹. The checks use SI units, small displacements and no mechanical loading.</p><pre><code class="python">import numpy as np
+from firestructpy.model import Node, Restraint
+from firestructpy.sections import Fiber, FiberSection
+from firestructpy.thermoelastic import (
+    ThermalMember, ThermalModel, solve_thermal,
+)
+
+E, alpha, A, c = 200e9, 12e-6, 0.01, 0.1
+I = A*c**2
+def section(rise, gradient=0.):
+    return FiberSection(tuple(
+        Fiber(str(y), y, A/2, E, alpha,
+              20. + rise + gradient*y, 20.)
+        for y in (-c, c)
+    ))
+
+def fixed(*nodes):
+    return tuple(Restraint(i,j) for i in nodes for j in range(3))
+
+def check(actual, expected, tol=1e-8):
+    np.testing.assert_allclose(actual, expected, rtol=1e-10, atol=tol)
+
+H, L = 3., 4.
+nodes = (Node(0,0), Node(0,H), Node(L,H))
+kb, kc = E*A/L, 12*E*I/H**3
+b, d = 6*E*I/H**2, 6*E*I/L**2
+v = E*A/H + 12*E*I/L**3
+s = 4*E*I*(1/H + 1/L) - d*d/v
+kr = kc - b*b/s
+assert 0 &lt; kr &lt; kc
+for rise in (0., 25., 50.):
+    members = (ThermalMember(0,1,section(0.)),
+               ThermalMember(1,2,section(rise)))
+    r = solve_thermal(ThermalModel(nodes, members, fixed(0,2)))
+    u = -E*A*alpha*rise/(kb + kr)
+    theta = -b*u/s
+    y = -d*theta/v
+    N = kr*u
+    check(r.displacement[1], [u,y,theta], 1e-13)
+    check(r.gauss_force[1,:,0], N)
+    check(r.reaction[:,0], [-N,0,N])
+    check(r.reaction[:,:2].sum(axis=0), 0.)
+    rx, ry, _ = r.reaction[2]
+    check(r.reaction[:,2].sum() + L*ry - H*rx, 0.)
+    check(r.strain_energy, -N*L*alpha*rise/2)</code></pre></section>
+
+<h2 id="sources">References</h2>
+<p>Equation numbers on this page belong to this guide. Bracketed links below each equation identify its sources. Follow a guide equation link to return. Locators in the bibliography refer to the original works.</p>
+<ol class="refs"><li id="ref-1"><a href="https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/05%3A_Axial_Loading">Engineering LibreTexts.</a> <i>Strength of Materials, Chapter 5, Axial Loading</i>. Thermal deformation, compatibility and the restrained-bar example. Here compression is negative. <span class="backlinks">Guide equations <a href="#eq-13.1">(13.1)</a> <a href="#eq-13.4">(13.4)</a> <a href="#eq-13.6">(13.6)</a></span></li>
+<li id="ref-2"><a href="https://teachbooks.tudelft.nl/computational-modelling/structural_linear/euler_bernouilli.html">TU Delft.</a> <i>Computational Modelling, §4.1, Euler–Bernoulli beam elements</i>. Curvature and element stiffness, including Eq. (4.43). The guide uses its own local axes and generalized-force signs. <span class="backlinks">Guide equations <a href="#eq-13.1">(13.1)</a> <a href="#eq-13.2">(13.2)</a> <a href="#eq-13.3">(13.3)</a> <a href="#eq-13.5">(13.5)</a> <a href="#eq-13.6">(13.6)</a></span></li>
+<li id="ref-3"><a href="https://docs.mfem.org/4.8/classmfem_1_1StaticCondensation.html">MFEM (v4.8).</a> <i>StaticCondensation class reference</i>. Detailed Description, Schur complement. Block algebra only. The eliminated variables are specified in this guide. <span class="backlinks">Guide equations <a href="#eq-13.3">(13.3)</a> <a href="#eq-13.4">(13.4)</a> <a href="#eq-13.5">(13.5)</a></span></li></ol>
+<p><a href="implementation.html#chapter-13">Source files and example versions for Chapter 13</a></p>
+<p class="scope">These checks address the stated equations only. Experimental validation is unassigned and production use is on hold.</p>
+</article>
+<footer><a href="gradient.html">‹ Previous topic</a><a href="#top">Back to top</a><a href="theory.html">First topic ↑</a></footer>
+</main></div></body></html>
