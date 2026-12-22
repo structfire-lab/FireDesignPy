@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From a temperature field to frame equilibrium | FireDesignPy Theory Guide</title>
+<link rel="stylesheet" href="manual.css">
+<link rel="stylesheet" href="theory.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to topic</a>
+<header><a class="brand" href="theory.html">FireDesignPy</a><span>Theory Guide</span>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a></header>
+<div class="layout">
+<nav aria-label="Theory contents">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
+<div class="caption">Theory Guide</div>
+<div id="topics"><details><summary>1 &nbsp; Transient heat flow in a triangular section element</summary>
+<a class="topic" href="theory.html">Overview</a><ol><li><a href="theory.html#field">Geometry and conduction</a></li>
+<li><a href="theory.html#storage">Storage over a time step</a></li>
+<li><a href="theory.html#edge">Convection and radiation</a></li>
+<li><a href="theory.html#check">Check a heated edge</a></li>
+<li><a href="theory.html#sources">References</a></li>
+</ol></details>
+<details><summary>2 &nbsp; From nodal temperatures to steel fibers</summary>
+<a class="topic" href="transfer.html">Overview</a><ol><li><a href="transfer.html#mean">A matching triangular fiber</a></li>
+<li><a href="transfer.html#inertia">Why a correct mean can give a softer beam</a></li>
+<li><a href="transfer.html#check">Check the ambient reference</a></li>
+<li><a href="transfer.html#sources">References</a></li>
+</ol></details>
+<details><summary>3 &nbsp; Concrete compression during heating</summary>
+<a class="topic" href="concrete.html">Overview</a><ol><li><a href="concrete.html#sign">Inputs and limits</a></li>
+<li><a href="concrete.html#rise">Ascending stress and initial tangent</a></li>
+<li><a href="concrete.html#check">Check a shared temperature</a></li>
+<li><a href="concrete.html#sources">References</a></li>
+</ol></details>
+<details><summary>4 &nbsp; An internal axial displacement</summary>
+<a class="topic" href="axial.html">Overview</a><ol><li><a href="axial.html#mode">Kinematics</a></li>
+<li><a href="axial.html#work">Local equilibrium and condensation</a></li>
+<li><a href="axial.html#check">Check the constant-stiffness limit</a></li>
+<li><a href="axial.html#sources">References</a></li>
+</ol></details>
+<details><summary>5 &nbsp; Surface heat exchange and cavity radiation</summary>
+<a class="topic" href="cavity.html">Overview</a><ol><li><a href="cavity.html#geometry">Which surfaces exchange heat?</a></li>
+<li><a href="cavity.html#walls">Closed enclosure and flux direction</a></li>
+<li><a href="cavity.html#opening">Recess exposed through a virtual opening</a></li>
+<li><a href="cavity.html#gas">A gas with negligible heat capacity</a></li>
+<li><a href="cavity.html#check">Check a square enclosure</a></li>
+<li><a href="cavity.html#sources">References</a></li>
+</ol></details>
+<details><summary>6 &nbsp; Structural steel at elevated temperature</summary>
+<a class="topic" href="heated-steel.html">Overview</a><ol><li><a href="heated-steel.html#properties">Strength and stiffness at a specified temperature</a></li>
+<li><a href="heated-steel.html#expansion">Free expansion and the mechanical strain argument</a></li>
+<li><a href="heated-steel.html#envelope">Monotonic envelope at fixed temperature</a></li>
+<li><a href="heated-steel.html#check">Check the reference state and transition tangent</a></li>
+<li><a href="heated-steel.html#sources">References</a></li>
+</ol></details>
+<details><summary>7 &nbsp; Radiation through a square opening</summary>
+<a class="topic" href="opening.html">Overview</a><ol><li><a href="opening.html#square">From geometry to view factors</a></li>
+<li><a href="opening.html#power">Independent black-wall balance</a></li>
+<li><a href="opening.html#gray">Check the assembly and both derivatives</a></li>
+<li><a href="opening.html#sources">References</a></li>
+</ol></details>
+<details><summary>8 &nbsp; A nonlinear fiber section under a thermal gradient</summary>
+<a class="topic" href="heated-section.html">Overview</a><ol><li><a href="heated-section.html#strain">Total strain and thermal history</a></li>
+<li><a href="heated-section.html#tangent">Resultants and fixed-temperature tangent</a></li>
+<li><a href="heated-section.html#check">Check free curvature and a restrained state</a></li>
+<li><a href="heated-section.html#sources">References</a></li>
+</ol></details>
+<details><summary>9 &nbsp; Unloading and reloading during first heating</summary>
+<a class="topic" href="history.html">Overview</a><ol><li><a href="history.html#state">The state at the start of an increment</a></li>
+<li><a href="history.html#steel">Steel under a strain reversal</a></li>
+<li><a href="history.html#concrete">Concrete compression, opening and return</a></li>
+<li><a href="history.html#check">Exercise two independent material points</a></li>
+<li><a href="history.html#sources">References</a></li>
+</ol></details>
+<details open><summary>10 &nbsp; From a temperature field to frame equilibrium</summary>
+<a class="topic" aria-current="page" href="equilibrium.html">Overview</a><ol><li><a href="equilibrium.html#transfer">Separate the thermal and structural steps</a></li>
+<li><a href="equilibrium.html#balance">Evaluate equilibrium at a held load</a></li>
+<li><a href="equilibrium.html#reaction">Check the moment in the current configuration</a></li>
+<li><a href="equilibrium.html#check">Run the linked example</a></li>
+<li><a href="equilibrium.html#sources">References</a></li>
+</ol></details>
+
+<div class="references"><b>Example Manual</b><a href="index.html">Protected steel tube</a><a href="beam.html">Heated steel beam</a><b>Appendix</b>
+<a href="implementation.html#chapter-10">Source code and versions</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="theory.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 10</div><a href="theory.html">First topic ↑</a></div>
+<article>
+<h1>From a temperature field to frame equilibrium</h1>
+<p>A heated cantilever can rise while its tip load still acts downward. Check the temperature map, the displacement reference and the reactions independently before interpreting that change in sign.</p>
+<section><h2 id="transfer">1 &nbsp; Separate the thermal and structural steps</h2>
+<figure><svg viewBox="0 0 250 140" role="img" aria-label="Cantilever fixed at A with a downward tip load at B and heating below">
+<g stroke="#34566e" stroke-width="1.6" fill="none"><path d="M22 30V87M22 50H220V63H22"/>
+<path d="M22 30l-9 8m9 3l-9 8m9 3l-9 8m9 3l-9 8m9 3l-9 8"/>
+<path d="M220 15V48l-5 -9m5 9l5 -9"/>
+<path stroke="#b14c23" d="M23 64H220M60 93V71l-4 6m4 -6l4 6 M120 93V71l-4 6m4 -6l4 6 M180 93V71l-4 6m4 -6l4 6"/><g font-size="12" fill="#2d485d" stroke="none"><text x="32" y="42">A</text><text x="229" y="61">B</text><text x="161" y="23">1 kN</text><text x="48" y="113">bottom heating · 2 m span</text></g></g></svg>
+<figcaption>The tip load remains fixed after preload. Upward motion is positive.</figcaption></figure><p>This one-way example first solves a thermal cross section, then supplies its accepted temperature history to a planar beam. The section is 100 mm wide and 160 mm deep. Its bottom edges see gas at 500 °C with a convective coefficient of 25 W/(m² K) and zero emissivity. The other edges are insulated. Only this check uses these manufactured conditions.</p>
+<p>The thermal solver limits steps to 2 s and saves one field every 30 s. For each matching triangle use the area mean in <a href="transfer.html#mean">Chapter 2</a>. With endpoint temperatures T₀ and T₁ for the same fiber, let λ = (t − t₀)/(t₁ − t₀) between successive saved times.</p><div class="eq" id="eq-10.1"><span>T(t) = (1 − λ) T₀ + λ T₁</span><a href="#eq-10.1" aria-label="Equation 10.1">(10.1)</a></div><p class="basis" data-for="10.1">Linear interpolation in time between stored fields in this example &nbsp;<a href="#ref-1">[1]</a></p><p>Both fields have the same material, triangle and fiber IDs. The structural layout is deliberately reversed. Each of three stations receives eight temperatures by ID, with thermal (y, z) mapped to planar section (z, −y). The same field applies along this member. The example checks the donor geometry, material, boundary and recorded times before transfer.</p></section>
+<section><h2 id="balance">2 &nbsp; Evaluate equilibrium at a held load</h2>
+<p>Equilibrate the downward tip load at 20 °C before heating. For independent displacement coordinates q and a fixed constraint transformation P, write u = Pq for the homogeneous case. At one trial temperature field T, project the difference between external load and assembled resistance onto those coordinates.</p><div class="eq" id="eq-10.2"><span>r = Pᵀ [f<sub>ext</sub> − f<sub>int</sub>(u,T)]</span><a href="#eq-10.2" aria-label="Equation 10.2">(10.2)</a></div><p class="basis" data-for="10.2">Projected imbalance for the adopted sign convention &nbsp;<a href="#ref-2">[2]</a></p><div class="eq" id="eq-10.3"><span>(Pᵀ Kₜ P) Δq = r</span><a href="#eq-10.3" aria-label="Equation 10.3">(10.3)</a></div><p class="basis" data-for="10.3">Newton correction for a fixed dead load &nbsp;<a href="#ref-2">[2]</a></p><p>Here Kₜ differentiates internal force at the current trial with T fixed. The load is independent of displacement. Each Newton or line-search trial uses the same preceding accepted material state. A heating request advances a separate branch through the source times. If a target fails, the caller keeps the original parent. A successful request publishes the final state. An intermediate trial is never an observed endpoint.</p></section>
+<section><h2 id="reaction">3 &nbsp; Check the moment in the current configuration</h2>
+<p>For this fixed support, recover reaction components from the restrained rows of internal minus external force. Keep free-coordinate residuals separate. With L = 2 m, downward load magnitude W = 1 kN and current tip translation uₓ, the horizontal moment arm is L + uₓ. Counterclockwise support moment is positive.</p><div class="eq" id="eq-10.4"><span>Rₓ = 0, &nbsp; Rᵧ = W, &nbsp; M<sub>A</sub> = W (L + uₓ)</span><a href="#eq-10.4" aria-label="Equation 10.4">(10.4)</a></div><p class="basis" data-for="10.4">Cantilever equilibrium using the current lever arm &nbsp;<a href="#ref-3">[3]</a></p><p>With no intervening member load and positive sagging, the section cut at the middle of the current chord has moment −M<sub>A</sub>/2. In the example the vertical reaction remains 1 kN as the cross section warms.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Time (s)</th><th>Tip displacement (mm)</th><th>Support moment (N·m)</th></tr></thead><tbody>
+<tr><td>0</td><td>−0.468750</td><td>2000.000</td></tr>
+<tr><td>30</td><td>−0.094089</td><td>2000.016</td></tr>
+<tr><td>60</td><td>+0.219419</td><td>2000.031</td></tr>
+<tr><td>90</td><td>+0.486537</td><td>2000.047</td></tr>
+<tr><td>120</td><td>+0.715995</td><td>2000.063</td></tr></tbody></table></div>
+<p>The displacement origin is the unloaded position. At 120 s the tip has moved up about 1.185 mm relative to preload. The sign change lies between two samples. There is no measured crossing time in this example.</p></section>
+<section><h2 id="check">4 &nbsp; Run the linked example</h2>
+<p>Run from the repository root with the section-history extra installed. The example uses the existing thermal solver, temperature archive and steel section history. It independently checks each accepted fiber temperature, signed support reaction and midchord moment. The eight centroid fibers give a different initial flexural inertia than the continuous rectangle. This coarse demonstration does not establish mesh convergence or fire resistance.</p><pre><code class="python">from math import isclose
+from pathlib import Path
+from runpy import run_path
+
+# Start at the root of the matching, trusted checkout.
+case = Path(&quot;examples/results/heated_cantilever.py&quot;)
+run = run_path(str(case))[&quot;run&quot;]
+receipt, rows, _ = run()
+assert [r[&quot;time_s&quot;] for r in rows] == [0., 30., 60., 90., 120.]
+assert all(b[&quot;generation&quot;] &gt; a[&quot;generation&quot;]
+           for a,b in zip(rows, rows[1:]))
+assert max(r[&quot;max_error_C&quot;] for r in rows) &lt; 1e-11
+for row in rows:
+    assert isclose(row[&quot;support_N&quot;], 1000., abs_tol=1e-6, rel_tol=0)
+    assert isclose(row[&quot;midspan_Nm&quot;], -row[&quot;support_Nm&quot;]/2,
+                   abs_tol=1e-6, rel_tol=0)
+assert isclose(rows[0][&quot;tip_mm&quot;], -.46875, rel_tol=1e-7)
+assert rows[1][&quot;tip_mm&quot;] &lt; 0 &lt; rows[2][&quot;tip_mm&quot;]
+assert rows[-1][&quot;max_C&quot;] &gt; rows[-1][&quot;min_C&quot;]
+assert isclose(rows[-1][&quot;tip_mm&quot;], .715995, abs_tol=1e-6)</code></pre></section>
+
+<h2 id="sources">References</h2>
+<p>Equation numbers on this page belong to this guide. Bracketed links below each equation identify its sources. Follow a guide equation link to return. Locators in the bibliography refer to the original works.</p>
+<ol class="refs"><li id="ref-1"><a href="https://doi.org/10.1002/0470014164">Lewis, Nithiarasu &amp; Seetharamu (2004).</a> <i>Fundamentals of the Finite Element Method for Heat and Fluid Flow</i>. Wiley. Linear interpolation and the thermal weak form. <span class="backlinks">Guide equations <a href="#eq-10.1">(10.1)</a></span></li>
+<li id="ref-2"><a href="https://manuals.dianafea.com/d102/Analys/node514.html">DIANA (10.2).</a> <i>Analysis Procedures, §46.1.1, Iterative Procedures</i>. Eqs. (46.7)–(46.8), Newton iteration and tangent. Projection and acceptance follow the present solver. <span class="backlinks">Guide equations <a href="#eq-10.2">(10.2)</a> <a href="#eq-10.3">(10.3)</a></span></li>
+<li id="ref-3"><a href="https://engineeringstatics.org/Chapter_05-equations-of-equilibrium.html">Baker &amp; Haynes.</a> <i>Engineering Statics, Chapter 5, Equations of Equilibrium</i>. Planar force and moment balance applied here to the current tip location. <span class="backlinks">Guide equations <a href="#eq-10.4">(10.4)</a></span></li></ol>
+<p><a href="implementation.html#chapter-10">Source files and example versions for Chapter 10</a></p>
+<p class="scope">These checks address the stated equations only. Experimental validation is unassigned and production use is on hold.</p>
+</article>
+<footer><a href="history.html">‹ Previous topic</a><a href="#top">Back to top</a><a href="theory.html">First topic ↑</a></footer>
+</main></div></body></html>

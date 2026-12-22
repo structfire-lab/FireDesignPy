@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unloading and reloading during first heating | FireDesignPy Theory Guide</title>
+<link rel="stylesheet" href="manual.css">
+<link rel="stylesheet" href="theory.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to topic</a>
+<header><a class="brand" href="theory.html">FireDesignPy</a><span>Theory Guide</span>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a></header>
+<div class="layout">
+<nav aria-label="Theory contents">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
+<div class="caption">Theory Guide</div>
+<div id="topics"><details><summary>1 &nbsp; Transient heat flow in a triangular section element</summary>
+<a class="topic" href="theory.html">Overview</a><ol><li><a href="theory.html#field">Geometry and conduction</a></li>
+<li><a href="theory.html#storage">Storage over a time step</a></li>
+<li><a href="theory.html#edge">Convection and radiation</a></li>
+<li><a href="theory.html#check">Check a heated edge</a></li>
+<li><a href="theory.html#sources">References</a></li>
+</ol></details>
+<details><summary>2 &nbsp; From nodal temperatures to steel fibers</summary>
+<a class="topic" href="transfer.html">Overview</a><ol><li><a href="transfer.html#mean">A matching triangular fiber</a></li>
+<li><a href="transfer.html#inertia">Why a correct mean can give a softer beam</a></li>
+<li><a href="transfer.html#check">Check the ambient reference</a></li>
+<li><a href="transfer.html#sources">References</a></li>
+</ol></details>
+<details><summary>3 &nbsp; Concrete compression during heating</summary>
+<a class="topic" href="concrete.html">Overview</a><ol><li><a href="concrete.html#sign">Inputs and limits</a></li>
+<li><a href="concrete.html#rise">Ascending stress and initial tangent</a></li>
+<li><a href="concrete.html#check">Check a shared temperature</a></li>
+<li><a href="concrete.html#sources">References</a></li>
+</ol></details>
+<details><summary>4 &nbsp; An internal axial displacement</summary>
+<a class="topic" href="axial.html">Overview</a><ol><li><a href="axial.html#mode">Kinematics</a></li>
+<li><a href="axial.html#work">Local equilibrium and condensation</a></li>
+<li><a href="axial.html#check">Check the constant-stiffness limit</a></li>
+<li><a href="axial.html#sources">References</a></li>
+</ol></details>
+<details><summary>5 &nbsp; Surface heat exchange and cavity radiation</summary>
+<a class="topic" href="cavity.html">Overview</a><ol><li><a href="cavity.html#geometry">Which surfaces exchange heat?</a></li>
+<li><a href="cavity.html#walls">Closed enclosure and flux direction</a></li>
+<li><a href="cavity.html#opening">Recess exposed through a virtual opening</a></li>
+<li><a href="cavity.html#gas">A gas with negligible heat capacity</a></li>
+<li><a href="cavity.html#check">Check a square enclosure</a></li>
+<li><a href="cavity.html#sources">References</a></li>
+</ol></details>
+<details><summary>6 &nbsp; Structural steel at elevated temperature</summary>
+<a class="topic" href="heated-steel.html">Overview</a><ol><li><a href="heated-steel.html#properties">Strength and stiffness at a specified temperature</a></li>
+<li><a href="heated-steel.html#expansion">Free expansion and the mechanical strain argument</a></li>
+<li><a href="heated-steel.html#envelope">Monotonic envelope at fixed temperature</a></li>
+<li><a href="heated-steel.html#check">Check the reference state and transition tangent</a></li>
+<li><a href="heated-steel.html#sources">References</a></li>
+</ol></details>
+<details><summary>7 &nbsp; Radiation through a square opening</summary>
+<a class="topic" href="opening.html">Overview</a><ol><li><a href="opening.html#square">From geometry to view factors</a></li>
+<li><a href="opening.html#power">Independent black-wall balance</a></li>
+<li><a href="opening.html#gray">Check the assembly and both derivatives</a></li>
+<li><a href="opening.html#sources">References</a></li>
+</ol></details>
+<details><summary>8 &nbsp; A nonlinear fiber section under a thermal gradient</summary>
+<a class="topic" href="heated-section.html">Overview</a><ol><li><a href="heated-section.html#strain">Total strain and thermal history</a></li>
+<li><a href="heated-section.html#tangent">Resultants and fixed-temperature tangent</a></li>
+<li><a href="heated-section.html#check">Check free curvature and a restrained state</a></li>
+<li><a href="heated-section.html#sources">References</a></li>
+</ol></details>
+<details open><summary>9 &nbsp; Unloading and reloading during first heating</summary>
+<a class="topic" aria-current="page" href="history.html">Overview</a><ol><li><a href="history.html#state">The state at the start of an increment</a></li>
+<li><a href="history.html#steel">Steel under a strain reversal</a></li>
+<li><a href="history.html#concrete">Concrete compression, opening and return</a></li>
+<li><a href="history.html#check">Exercise two independent material points</a></li>
+<li><a href="history.html#sources">References</a></li>
+</ol></details>
+<details><summary>10 &nbsp; From a temperature field to frame equilibrium</summary>
+<a class="topic" href="equilibrium.html">Overview</a><ol><li><a href="equilibrium.html#transfer">Separate the thermal and structural steps</a></li>
+<li><a href="equilibrium.html#balance">Evaluate equilibrium at a held load</a></li>
+<li><a href="equilibrium.html#reaction">Check the moment in the current configuration</a></li>
+<li><a href="equilibrium.html#check">Run the linked example</a></li>
+<li><a href="equilibrium.html#sources">References</a></li>
+</ol></details>
+
+<div class="references"><b>Example Manual</b><a href="index.html">Protected steel tube</a><a href="beam.html">Heated steel beam</a><b>Appendix</b>
+<a href="implementation.html#chapter-9">Source code and versions</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="theory.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 9</div><a href="equilibrium.html">Next topic ›</a></div>
+<article>
+<h1>Unloading and reloading during first heating</h1>
+<p>A change in stress can come from a change in total strain, temperature or material history. Compare trial states at a fixed temperature first. Then change the temperature and check which internal variables advance.</p>
+<section><h2 id="state">1 &nbsp; The state at the start of an increment</h2>
+<p>The scalar material points in this chapter take total strain and temperature in °C. Positive stress is tensile. Subscript n denotes the last committed point and an unmarked value denotes a trial. Introduce the mechanical strain m by subtracting the current free thermal strain once.</p><div class="eq" id="eq-9.1"><span>m = ε − ε<sup>th</sup>(T)</span><a href="#eq-9.1" aria-label="Equation 9.1">(9.1)</a></div><p class="basis" data-for="9.1">Total-strain convention and temperature-dependent free expansion &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-3">[3]</a> <a href="#ref-4">[4]</a></p><p>The stored strain is dimensionless. For the examples, 20 °C is stress free. A trial does not move the parent. Evaluate competing increments from that same parent. The checks commit only the chosen material trial. A section or a frame must coordinate acceptance across all its points.</p></section>
+<section><h2 id="steel">2 &nbsp; Steel under a strain reversal</h2>
+<p>Let p be signed plastic strain, a accumulated plastic strain, and E the current initial elastic modulus in Pa. Use the <a href="heated-steel.html#envelope">steel envelope</a> to define a current stress magnitude R. The history update below is an implementation choice. A monotonic stress–strain envelope alone does not define a cyclic law.</p><div class="eq" id="eq-9.2"><span>σ* = E (m − pₙ), &nbsp; x = aₙ + |σ*|/E</span><a href="#eq-9.2" aria-label="Equation 9.2">(9.2)</a></div><p class="basis" data-for="9.2">Trial stress and local equivalent strain for the steel update &nbsp;<a href="#ref-2">[2]</a></p><div class="eq" id="eq-9.3"><span>R = s(min(x, 0.02), T)</span><a href="#eq-9.3" aria-label="Equation 9.3">(9.3)</a></div><p class="basis" data-for="9.3">Implementation cap applied to the monotonic envelope &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><p>When |σ*| ≤ R, retain pₙ and aₙ and use the elastic predictor. Otherwise define h = sign(σ*) and apply</p><div class="eq" id="eq-9.4"><span>Δa = (|σ*| − R)/E, &nbsp; σ = h R</span><a href="#eq-9.4" aria-label="Equation 9.4">(9.4)</a></div><p class="basis" data-for="9.4">Local plastic correction in stress units divided by modulus &nbsp;<a href="#ref-2">[2]</a></p><div class="eq" id="eq-9.5"><span>p = pₙ + h Δa, &nbsp; a = aₙ + Δa</span><a href="#eq-9.5" aria-label="Equation 9.5">(9.5)</a></div><p class="basis" data-for="9.5">Signed and accumulated increments for the implemented history &nbsp;<a href="#ref-2">[2]</a></p><p>During plastic reversal p can decrease while a increases. The tangent on a smooth active branch follows the envelope slope and becomes zero on the plateau. This scalar update accepts nondecreasing temperature from 20 through 1100 °C. Both |m| and a are limited to 0.15. The descending envelope segment is outside this history model.</p></section>
+<section><h2 id="concrete">3 &nbsp; Concrete compression, opening and return</h2>
+<p>Let H denote the highest temperature reached, including the trial. The transient creep coefficient φ uses the peak parameters from <a href="concrete.html#rise">Chapter 3</a>. For nonpositive concrete stress σ, use the signed transient creep strain c and the positive ambient strength f₀. The increment uses the stress at the end of the step.</p><div class="eq" id="eq-9.6"><span>Δφ = φ(H) − φ(Hₙ), &nbsp; c = cₙ + (σ/f₀) Δφ</span><a href="#eq-9.6" aria-label="Equation 9.6">(9.6)</a></div><p class="basis" data-for="9.6">Eq. (8) with tensile-positive signed stress and a running maximum temperature &nbsp;<a href="#ref-3">[3]</a></p><p>For elastic return in compression let Eᵤ be the unloading modulus. With pₙ the signed residual plastic strain, substitute Eq. (9.6) into m = pₙ + c + σ/Eᵤ. Before checking the envelope, the stress predictor is</p><div class="eq" id="eq-9.7"><span>σ* = (m − pₙ − cₙ) / (1/Eᵤ + Δφ/f₀)</span><a href="#eq-9.7" aria-label="Equation 9.7">(9.7)</a></div><p class="basis" data-for="9.7">Derived elastic predictor with the end-stress term retained &nbsp;<a href="#ref-3">[3]</a> <a href="#ref-4">[4]</a></p><p>A tensile predictor opens the point at zero stress. At exact closure the code uses the compression-side tangent. On elastic return the tangent is the reciprocal of the denominator in Eq. (9.7). If the compressive predictor exceeds the return limit, the implementation solves the ascending branch with the end stress coupled to creep. Transient creep is retained during isothermal unloading and grows in magnitude only during new heating under compression.</p>
+<p>The example uses the default first-heating path from 20 through 800 °C. Postpeak compression, tensile cracking and changes to the optional cooling hypothesis are outside this check.</p></section>
+<section><h2 id="check">4 &nbsp; Exercise two independent material points</h2>
+<p>The helper arguments e below are mechanical strains. Each helper converts e to total strain before calling the material. At 500 °C, unload steel, reload beyond the previous maximum and return to zero mechanical strain. At 300 °C, open and close concrete, then discard a hotter trial. These are checks of the update rules. They do not calibrate cyclic material behavior.</p><pre><code class="python">from math import isclose
+from firestructpy.materials.history import (
+    SteelHistoryPoint, ConcreteHistoryPoint,
+)
+from firestructpy.materials.steel import thermal_strain
+from firestructpy.materials.concrete import thermal_strain_relative
+
+steel = SteelHistoryPoint(355e6)
+th = thermal_strain(500.)
+def take(e):
+    steel.trial(e + th, 500.)
+    return steel.commit()
+
+a = take(.004)
+b = take(.0035)
+assert (a.branch, b.branch) == (&quot;plastic&quot;, &quot;elastic&quot;)
+assert a.plastic == b.plastic
+assert isclose((a.stress-b.stress)/.0005, b.tangent)
+c = take(.0042)
+d = take(0.)
+assert d.stress &lt; 0 and d.plastic &lt; c.plastic
+assert d.accumulated &gt; c.accumulated &gt; b.accumulated
+try:
+    steel.trial(0., 490.)
+except ValueError:
+    assert steel.pending is None and steel.committed is d
+else:
+    raise AssertionError(&quot;unexpected steel cooling&quot;)
+
+fc = 30e6
+point = ConcreteHistoryPoint(fc)
+def load(T, e):
+    old = point.committed
+    s = point.trial(e + thermal_strain_relative(T), T)
+    assert isclose(s.creep, old.creep + s.stress*s.delta_phi/fc,
+                   abs_tol=1e-15)
+    return point.commit()
+
+load(20., -.0003)
+hot = load(300., -.0015)
+unload = load(300., -.001)
+opened = load(300., .0005)
+closed = load(300., -.001)
+assert hot.creep &lt; 0 and hot.creep == closed.creep
+assert unload.branch == closed.branch == &quot;elastic_cycle&quot;
+assert opened.stress == 0 and closed.stress &lt; 0
+assert isclose(unload.stress, closed.stress)
+trial = point.trial(thermal_strain_relative(400.)-.002, 400.)
+assert trial.creep &lt; closed.creep
+assert point.rollback() is closed and point.pending is None</code></pre></section>
+
+<h2 id="sources">References</h2>
+<p>Equation numbers on this page belong to this guide. Bracketed links below each equation identify its sources. Follow a guide equation link to return. Locators in the bibliography refer to the original works.</p>
+<ol class="refs"><li id="ref-1"><a href="https://knowledge.bsigroup.com/products/eurocode-3-design-of-steel-structures-structural-fire-design">BSI (2024).</a> <i>BS EN 1993-1-2, Eurocode 3 — Design of steel structures — Structural fire design</i>. Section 5.3.1.1, Tables 5.2 and 5.3 and Fig. 5.3. Section 5.3.1.2, Eqs. (5.7)–(5.9) for thermal elongation. <span class="backlinks">Guide equations <a href="#eq-9.1">(9.1)</a> <a href="#eq-9.3">(9.3)</a></span></li>
+<li id="ref-2">Yaw, L. L. (2017). <i>Nonlinear Static — 1D Plasticity — Isotropic and Kinematic Hardening</i>. Walla Walla University, January 18 draft, §§3.2–3.3. Background on uniaxial prediction and return. The capped envelope and accumulated-strain update here are local choices. <span class="backlinks">Guide equations <a href="#eq-9.2">(9.2)</a> <a href="#eq-9.3">(9.3)</a> <a href="#eq-9.4">(9.4)</a> <a href="#eq-9.5">(9.5)</a></span></li>
+<li id="ref-3"><a href="https://doi.org/10.1016/j.firesaf.2012.02.001">Gernay &amp; Franssen (2012).</a> <i>A formulation of the Eurocode 2 concrete model at elevated temperature that includes an explicit term for transient creep</i>. Fire Safety Journal 51, 1–9. Table 1, Eqs. (8)–(11). First heating, transient creep and instantaneous strain. <span class="backlinks">Guide equations <a href="#eq-9.1">(9.1)</a> <a href="#eq-9.6">(9.6)</a> <a href="#eq-9.7">(9.7)</a></span></li>
+<li id="ref-4"><a href="https://knowledge.bsigroup.com/products/eurocode-4-design-of-composite-steel-and-concrete-structures-part-1-2-structural-fire-design">BSI (2026).</a> <i>BS EN 1994-1-2, Eurocode 4, Part 1-2, Structural fire design</i>. Table 5.5 and Eqs. (5.29)–(5.30). Concrete parameters and thermal expansion. The code subtracts the reference value at 20 °C. <span class="backlinks">Guide equations <a href="#eq-9.1">(9.1)</a> <a href="#eq-9.7">(9.7)</a></span></li></ol>
+<p><a href="implementation.html#chapter-9">Source files and example versions for Chapter 9</a></p>
+<p class="scope">These checks address the stated equations only. Experimental validation is unassigned and production use is on hold.</p>
+</article>
+<footer><a href="heated-section.html">‹ Previous topic</a><a href="#top">Back to top</a><a href="equilibrium.html">Next topic ›</a></footer>
+</main></div></body></html>
