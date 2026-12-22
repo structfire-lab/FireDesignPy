@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal restraint and load order | FireDesignPy</title>
+<link rel="stylesheet" href="manual.css"><link rel="stylesheet" href="theory.css">
+</head><body id="top">
+<a class="skip" href="#main">Skip to example</a>
+<header><a class="brand" href="verification.html">FireDesignPy</a><span>Verification</span>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a></header>
+<div class="layout"><nav aria-label="Worked verification">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
+<div class="caption">Thermal restraint</div><div id="topics"><div class="references">
+<a href="#bar">1 &nbsp; Blocked expansion</a><a href="#beam">2 &nbsp; Fixed beam</a>
+<a href="#portal">3 &nbsp; Order of loading</a><a href="#run">4 &nbsp; Run the checks</a>
+<a href="#sources">References</a>
+<b>Related material</b><a href="verification.html">Verification index</a>
+<a href="restraint.html">Theory Guide</a><a href="beam.html">Example Manual</a>
+</div></div></nav>
+<main id="main"><div class="trail"><a href="verification.html">Verification</a> / Prescribed temperatures</div>
+<article><h1>Thermal restraint and load order</h1>
+<p>Two identical frames end at 500 °C and 100 kN. Why does one beam finish above its original position and the other below? First isolate the steel law and geometry. Then change the order of heating, loading and unloading.</p>
+<p>Use steel with a reference yield strength of 355 MPa and elastic modulus of 200 GPa at 20 °C. The total area is 0.01 m². Each beam or column section has two equal point fibers at ±0.1 m and three Gauss stations per element. All temperatures are prescribed directly. The clock parameterizes a test path.</p>
+<h2 id="bar">1 &nbsp; Block expansion at a steel point</h2>
+<p>Hold total strain at zero. Advance the material point from 20 to 600 °C in 10 K steps. Multiply stress by area to obtain axial force. Compression is negative. The columns below isolate one modeling change at a time.</p>
+<div class="table"><table><caption>Axial force in kN</caption>
+<thead><tr><th>Steel (°C)</th><th>Constant</th><th>Expansion</th><th>Elastic</th><th>History</th></tr></thead><tbody><tr><td>70</td><td>-1,200.0</td><td>-1,236.0</td><td>-1,236.0</td><td>-1,236.0</td></tr><tr><td>160</td><td>-3,360.0</td><td>-3,561.6</td><td>-3,347.9</td><td>-3,179.9</td></tr><tr><td>400</td><td>-9,120.0</td><td>-10,396.8</td><td>-7,277.8</td><td>-2,711.6</td></tr><tr><td>500</td><td>-11,520.0</td><td>-13,516.8</td><td>-8,110.1</td><td>-2,314.4</td></tr><tr><td>600</td><td>-13,920.0</td><td>-16,796.8</td><td>-5,207.0</td><td>-1,433.2</td></tr></tbody></table></div>
+<p><strong>Constant</strong> uses 12 × 10⁻⁶ K⁻¹ and the reference modulus. <strong>Expansion</strong> changes only the free strain. <strong>Elastic</strong> also changes the modulus. These three elastic extrapolations can exceed the yield strength. <strong>History</strong> uses the inelastic point update. In this monotonic case, the history and envelope give the same stress at the sampled temperatures. The first sampled nonzero accumulated plastic strain occurs at 160 °C.</p>
+<p>See <a href="heated-steel.html#eq-6.1">reduction factors</a>, <a href="heated-steel.html#eq-6.2">free strain</a>, <a href="restraint.html#eq-11.2">compatibility</a> and <a href="history.html#eq-9.2">material history</a> [1, 2].</p>
+<h2 id="beam">2 &nbsp; Include the change in geometry</h2>
+<p>Fix both ends of a 4 m beam split at midspan. Ramp a downward point load to 10 kN over 30 s, then hold the load and heat the beam uniformly to 100 °C over 30 s. All fibers stay elastic. The linear geometry gives −0.166667 mm at 60 s. The corotational model gives −0.172404 mm. Compression increases the downward displacement magnitude by 3.44% for these two elements.</p>
+<p>Symmetry keeps each end rotation at zero. The current half-chord length ℓ is the hypotenuse formed by the half-span a and vertical displacement v. The rotation relative to the chord has magnitude |atan(v/a)|. Differentiate the sum of the two half-beam strain energies to check the vertical equilibrium independently [3, 4].</p>
+<div class="eq" id="eq-V1"><span>N = EA [(ℓ − a)/a − εᵗʰ]</span><a href="#eq-V1">(V1)</a></div>
+<p class="basis">Axial force in one half of the beam [1, 2, 3]</p>
+<details class="symbols" open><summary>Symbols and units (V1)</summary><dl>
+<dt>N, E, A</dt><dd>Tensile-positive chord force (N), modulus (Pa) and area (m²).</dd>
+<dt>ℓ, a, εᵗʰ</dt><dd>Current and original half-chord lengths (m) and dimensionless free thermal strain.</dd></dl></details>
+<div class="eq" id="eq-V2"><span>P + 2 [Nv/ℓ + 12EI atan(v/a)/ℓ²] = 0</span><a href="#eq-V2">(V2)</a></div>
+<p class="basis">Vertical equilibrium for this discrete model [3, 4]</p>
+<details class="symbols" open><summary>Symbols and units (V2)</summary><dl>
+<dt>P, v, N</dt><dd>Downward force magnitude (N), upward displacement (m) and tensile-positive chord force (N).</dd>
+<dt>E, I</dt><dd>Elastic modulus (Pa) and fiber second moment (0.0001 m⁴).</dd>
+<dt>ℓ, a, atan</dt><dd>Current and original half-chord lengths (m) and inverse tangent in radians.</dd></dl></details>
+<p>This check holds for the two-element symmetric discretization. It does not establish convergence to a continuous beam-column solution.</p>
+<h2 id="portal">3 &nbsp; Reverse the order of loading and heating</h2>
+<figure><svg viewBox="0 0 250 148" role="img" aria-label="Portal with two fixed column bases and a central load">
+<g stroke="#355974" fill="none" stroke-width="2"><path d="M20 126h46M43 126V44H207V126M184 126h46M125 9V42l-5 -8m5 8l5 -8"/></g>
+<path stroke="#b2481f" stroke-width="4" d="M43 49H207"/>
+<g fill="#23435a" font-size="13"><text x="22" y="141">A</text><text x="26" y="40">B</text><text x="212" y="40">C</text><text x="220" y="141">D</text><text x="109" y="38">E</text><text x="135" y="20">P</text><text x="61" y="90">3 m</text><text x="113" y="68">4 m</text></g></svg><figcaption>Only the beam heats up. The columns stay at 20 °C.</figcaption></figure>
+<p>Replace the fixed beam ends with rigid joints at the tops of two 3 m columns. Each column uses one element. Both bases are fixed. Use corotational geometry. Measure vertical motion at E from the original unloaded frame, positive upward.</p>
+<p>Each phase lasts 30 s with 3 s increments. The heating phase raises the beam temperature linearly from 20 °C to its target. The load phase ramps from zero to the specified peak. For the pulse, reach 400 kN at 15 s into the load phase and unload to 100 kN over the next 15 s. Hold the first phase’s final value throughout the second phase.</p>
+<div class="table" style="clear:both"><table><caption>Final midspan displacement (mm)</caption>
+<thead><tr><th>Temperature</th><th>Peak → end (kN)</th><th>Load first</th><th>Heat first</th></tr></thead>
+<tbody><tr><td>100 °C</td><td>10 → 10</td><td>+0.411577</td><td>+0.411577</td></tr>
+<tr><td>500 °C</td><td>400 → 400</td><td>−15.424353</td><td>−15.424353</td></tr>
+<tr><td>500 °C</td><td>400 → 100</td><td>+1.040950</td><td>−1.964087</td></tr></tbody></table></div>
+<figure style="float:none;width:100%;max-width:600px;margin:14px 0"><svg viewBox="0 0 525 290" role="img" aria-label="Pulse paths. Load first ends above zero. Heat first reaches minus 15.42 mm and ends below zero."><g fill="#294152" font-size="13">
+<path stroke="#234f78" stroke-width="2" d="M63 14H94"/><text x="100" y="19">Load first</text>
+<path stroke="#ab4520" stroke-width="2" stroke-dasharray="6 3" d="M218 14H249"/><text x="255" y="19">Heat first</text>
+<text x="8" y="41">mm</text><path stroke="#d1d9de" d="M54 232H498"/><text x="45" y="236" text-anchor="end">-15</text><path stroke="#d1d9de" d="M54 187H498"/><text x="45" y="191" text-anchor="end">-10</text><path stroke="#d1d9de" d="M54 142H498"/><text x="45" y="146" text-anchor="end">-5</text><path stroke="#7b8f98" d="M54 97H498"/><text x="45" y="101" text-anchor="end">0</text><path stroke="#d1d9de" d="M54 52H498"/><text x="45" y="56" text-anchor="end">5</text><path stroke="#ccd5db" d="M54.0 43V241"/><text x="54.0" y="259" text-anchor="middle">0</text><path stroke="#ccd5db" d="M165.0 43V241"/><text x="165.0" y="259" text-anchor="middle">15</text><path stroke="#ccd5db" d="M276.0 43V241"/><text x="276.0" y="259" text-anchor="middle">30</text><path stroke="#ccd5db" d="M387.0 43V241"/><text x="387.0" y="259" text-anchor="middle">45</text><path stroke="#ccd5db" d="M498.0 43V241"/><text x="498.0" y="259" text-anchor="middle">60</text><polyline fill="none" stroke="#234f78" stroke-width="2.2"  points="54.000,97.000 76.200,119.420 98.400,141.867 120.600,164.342 142.800,186.845 165.000,209.376 187.200,192.475 209.400,175.590 231.600,158.721 253.800,141.867 276.000,125.029 298.200,121.195 320.400,117.507 342.600,114.211 364.800,110.769 387.000,107.185 409.200,103.468 431.400,99.631 453.600,95.693 475.800,91.680 498.000,87.631"/><polyline fill="none" stroke="#ab4520" stroke-width="2.2" stroke-dasharray="6 3" points="54.000,97.000 76.200,93.134 98.400,89.113 120.600,84.827 142.800,80.301 165.000,75.525 187.200,70.488 209.400,65.178 231.600,59.584 253.800,53.694 276.000,47.494 298.200,79.596 320.400,111.762 342.600,143.994 364.800,177.161 387.000,235.819 409.200,211.518 431.400,187.254 453.600,163.025 475.800,138.833 498.000,114.677"/><text x="275" y="283" text-anchor="middle">Path time (s)</text></g></svg>
+<figcaption>Two load pulses with the same peak and final values. Downward displacement is negative.</figcaption></figure>
+<p>After the cold pulse, all 24 material points finish with zero accumulated plastic strain. After the hot pulse, eight retain plastic strain. The monotonic ramps give matching final displacements here, even though the 500 °C ramps also produce plasticity. Equal final displacements do not establish path independence for other histories.</p>
+<p>The two pulse cases finish with 50 kN vertical reaction at each base. The left horizontal reaction changes from +66.515 to +66.953 kN. A <a href="subframe.html">one-column check</a> illustrates why horizontal restraint depends on column flexibility.</p>
+<h2 id="run">4 &nbsp; Run the checks</h2>
+<p>Use the <a href="implementation.html">matching installed packages</a> and run these commands from the repository root with the test dependencies installed.</p>
+<pre><code>python -m examples.results.thermal_restraint
+python -m pytest -q verification/test_thermal_restraint.py</code></pre>
+<p>The tests compare analytic forces and discrete equilibrium, then check the temperature and load sequences, reactions, accepted generations and material history. The results describe synthetic inputs. No measured furnace boundary, instability limit or fire resistance time is inferred.</p>
+<h2 id="sources">References and derivation</h2>
+<ol class="refs"><li>[1] <a href="heated-steel.html#ref-1">EN 1993-1-2:2005, §3.2.1, Table 3.1 and Fig. 3.1</a>. Reduction factors and envelope.</li>
+<li>[2] <a href="heated-steel.html#ref-2">BS EN 1993-1-2:2024, §5.3.1.2, Eqs. (5.7)–(5.9)</a>. Free thermal strain. The <a href="history.html">history rule</a> is a separate implementation choice.</li>
+<li>[3] <a href="restraint.html#ref-1">Strength of Materials, Chapter 5</a>. Restrained thermal expansion.</li>
+<li>[4] <a href="subframe.html#ref-2">TU Delft, Computational Modelling, §4.1</a>. Cubic beam bending stiffness. Equations V1 and V2 are derived here for the stated symmetry and chord kinematics.</li></ol>
+</article><footer><a href="verification.html">Verification index</a><a href="#top">Back to top</a></footer></main></div></body></html>

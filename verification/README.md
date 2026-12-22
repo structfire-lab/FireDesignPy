@@ -18,6 +18,14 @@ python -m examples.results.heated_cantilever
 
 The full suite uses pytest to include both unittest cases and parameterized checks. See [section checks](../docs/SECTION_CHECKS.md) for the two independent synthetic examples.
 
+## Prescribed temperatures
+
+Run `python -m examples.results.thermal_restraint` and see the
+[worked verification](../docs/paths.html) for a restrained material point,
+a fixed beam and two loading orders in a single-bay frame. The beam test
+uses a discrete vertical equilibrium equation. The load-order comparison
+uses regression targets for this particular mesh and steel law.
+
 ## Checks in this repository
 
 The [cantilever check](../docs/HEATED_CANTILEVER.md) pairs each thermal cell
