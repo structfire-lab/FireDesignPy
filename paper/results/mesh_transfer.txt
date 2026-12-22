@@ -1,0 +1,11 @@
+Targets, range (C), max common-subdivision and corner errors (K) 2 63.33333333333333 123.33333333333333 1.4210854715202004e-14 16.666666666666664
+Targets, range (C), max common-subdivision and corner errors (K) 50 23.269675925925924 515.1678240740741 5.684341886080802e-14 3.721064814814895
+Material ID and mean (C) 0 125.40509259259258
+Material ID and mean (C) 1 312.9533179012345
+Fibers, first moment error (%), relative integral difference 50 -0.4612665103823077 0.0
+Fibers, first moment error (%), relative integral difference 200 -0.11531662759558525 2.220446049250313e-16
+Fibers, first moment error (%), relative integral difference 800 -0.028829156898868558 2.220446049250313e-16
+Expected rejection fiber 8 crosses material boundary at donor 16
+Expected rejection fiber 6 crosses material boundary at donor 16
+Expected rejection incomplete coverage of donor 210
+Expected rejection source mesh mismatch
