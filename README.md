@@ -109,6 +109,24 @@ creep history or model cooling. The exact inverse covers 20–800 °C and the
 quadratic approximation covers 100–800 °C. Check the source comments for
 interpolation rules, sign conventions and the applicable strain limits.
 
+## Choosing a starting point
+
+Start with the [heated beam](verification/README.md) or the
+[heated cantilever](docs/HEATED_CANTILEVER.md). Each example describes the
+load, thermal field and quantities used for comparison. Record the versions
+of both distributions when reporting a result.
+
+The [research module index](docs/development/MODULE_STATUS.json) lists
+implementation modules marked for research in this source snapshot. A module
+may support an example internally without offering a stable direct import.
+Code outside the list may also be experimental. Check the documented scope
+and limitations of each example before extending it.
+
+## Theory Guide
+
+Open the [Theory Guide](docs/theory.html) in a browser from a local checkout.
+The guide connects equations, scope, source files and executable checks.
+
 ## License and scope
 
 The original engine code is licensed under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).

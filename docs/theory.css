@@ -1,0 +1,32 @@
+article { max-width: 870px; }
+article p, article li { max-width: 84ch; }
+article a, footer a { overflow-wrap:anywhere; }
+h1 {font-size:26px}
+h2 {font-weight:normal}
+h3 {font-size:14px;color:#3e5564}
+.eq {display:grid;grid-template-columns: minmax(0,1fr) auto;align-items:center;
+padding:10px 6px;gap:8px;margin:5px 0;break-inside:avoid}
+.eq span {font:19px/1.65 "Cambria Math",Cambria,Georgia,serif;text-align:center;
+overflow-x:auto;overflow-wrap:anywhere}
+.eq a {font:13px Georgia,serif;text-decoration:none;color:#395975}
+.eq:target {background:#f8f2d9}
+.eq sub,.eq sup {font-size:70%;line-height:0}
+.refs {padding-left:20px;font-size:13px}
+.refs li {margin:6px 0}
+.scope {border-left:3px solid #8299aa;padding:2px 12px;margin:14px 0}
+#topics .topic {margin-bottom:2px}
+figure {width:248px}
+figcaption {text-align:left;margin-top:6px}
+article::after {content:"";display:block;clear:both}
+td, th {text-align:left;vertical-align:top}
+@media(max-width:610px){.eq span{font-size:17px}h1{font-size:22px}figure{float:none}}
+@media print{.eq span{overflow:visible}article{max-width:none}body{font-size:11pt}}
+
+.eq{padding-bottom:2px;margin-bottom:0}
+article p.basis{margin:0 auto 16px;text-align:center;font-size:12px;color:#465c6e;break-before:avoid}
+.basis a,.backlinks a{white-space:nowrap}
+ol.refs{list-style:decimal outside;padding-left:2em}
+.refs li{padding:4px 6px;line-height:1.5;break-inside:avoid}
+.refs li:target{background:#fff3d2;outline:1px solid #b99851}
+.backlinks{display:block;font-size:12px;color:#465c6e}
+[id]{scroll-margin-top:65px}

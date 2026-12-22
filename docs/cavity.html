@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surface heat exchange and cavity radiation | FireDesignPy Theory Guide</title>
+<link rel="stylesheet" href="manual.css">
+<link rel="stylesheet" href="theory.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to topic</a>
+<header><a class="brand" href="theory.html">FireDesignPy</a><span>Theory Guide</span>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a></header>
+<div class="layout">
+<nav aria-label="Theory contents">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
+<div class="caption">Theory Guide</div>
+<div id="topics"><details><summary>1 &nbsp; Transient heat flow in a triangular section element</summary>
+<a class="topic" href="theory.html">Overview</a><ol><li><a href="theory.html#field">Geometry and conduction</a></li>
+<li><a href="theory.html#storage">Storage over a time step</a></li>
+<li><a href="theory.html#edge">Convection and radiation</a></li>
+<li><a href="theory.html#check">Check a heated edge</a></li>
+<li><a href="theory.html#sources">References</a></li>
+</ol></details>
+<details><summary>2 &nbsp; From nodal temperatures to steel fibers</summary>
+<a class="topic" href="transfer.html">Overview</a><ol><li><a href="transfer.html#mean">A matching triangular fiber</a></li>
+<li><a href="transfer.html#inertia">Why a correct mean can give a softer beam</a></li>
+<li><a href="transfer.html#check">Check the ambient reference</a></li>
+<li><a href="transfer.html#sources">References</a></li>
+</ol></details>
+<details><summary>3 &nbsp; Concrete compression during heating</summary>
+<a class="topic" href="concrete.html">Overview</a><ol><li><a href="concrete.html#sign">Inputs and limits</a></li>
+<li><a href="concrete.html#rise">Ascending stress and initial tangent</a></li>
+<li><a href="concrete.html#check">Check a shared temperature</a></li>
+<li><a href="concrete.html#sources">References</a></li>
+</ol></details>
+<details><summary>4 &nbsp; An internal axial displacement</summary>
+<a class="topic" href="axial.html">Overview</a><ol><li><a href="axial.html#mode">Kinematics</a></li>
+<li><a href="axial.html#work">Local equilibrium and condensation</a></li>
+<li><a href="axial.html#check">Check the constant-stiffness limit</a></li>
+<li><a href="axial.html#sources">References</a></li>
+</ol></details>
+<details open><summary>5 &nbsp; Surface heat exchange and cavity radiation</summary>
+<a class="topic" aria-current="page" href="cavity.html">Overview</a><ol><li><a href="cavity.html#geometry">Which surfaces exchange heat?</a></li>
+<li><a href="cavity.html#walls">Closed enclosure and flux direction</a></li>
+<li><a href="cavity.html#opening">Recess exposed through a virtual opening</a></li>
+<li><a href="cavity.html#gas">A gas with negligible heat capacity</a></li>
+<li><a href="cavity.html#check">Check a square enclosure</a></li>
+<li><a href="cavity.html#sources">References</a></li>
+</ol></details>
+<details><summary>6 &nbsp; Structural steel at elevated temperature</summary>
+<a class="topic" href="heated-steel.html">Overview</a><ol><li><a href="heated-steel.html#properties">Strength and stiffness at a specified temperature</a></li>
+<li><a href="heated-steel.html#expansion">Free expansion and the mechanical strain argument</a></li>
+<li><a href="heated-steel.html#envelope">Monotonic envelope at fixed temperature</a></li>
+<li><a href="heated-steel.html#check">Check the reference state and transition tangent</a></li>
+<li><a href="heated-steel.html#sources">References</a></li>
+</ol></details>
+
+<div class="references"><b>Example Manual</b><a href="index.html">Protected steel tube</a><a href="beam.html">Heated steel beam</a><b>Appendix</b>
+<a href="implementation.html#chapter-5">Source code and versions</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="theory.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 5</div><a href="heated-steel.html">Next topic ›</a></div>
+<article>
+<h1>Surface heat exchange and cavity radiation</h1>
+<p>How much of a hot environment does a recessed face see? A closed void redistributes heat between its walls. A recess can also exchange radiation through its opening.</p>
+<section><h2 id="geometry">1 &nbsp; Which surfaces exchange heat?</h2>
+<figure><svg viewBox="0 0 250 140" role="img" aria-label="Cyclic edges of a closed void and a recess with a virtual opening">
+<g stroke="#34566e" stroke-width="1.6" fill="none"><path d="M14 18 H105 V100 H14 Z M148 18 H235 V100 H148"/>
+    <path stroke="#a24823" stroke-dasharray="5 3" d="M148 100 V18"/>
+    <path stroke="#7999ab" stroke-width="1" d="M14 18 L105 100 M105 18 L14 100"/><g font-size="12" fill="#2d485d" stroke="none"><text x="10" y="14">a</text><text x="103" y="14">b</text><text x="103" y="112">c</text><text x="10" y="112">d</text><text x="20" y="132">Closed void</text><text x="155" y="132">Open recess</text><text x="154" y="55">Opening</text></g></g></svg>
+<figcaption>Figure 5. Crossed strings for two opposite edges and a virtual face at a recess mouth.</figcaption></figure><p>For exposure to a prescribed exterior temperature, see <a href="theory.html#eq-1.6">Eq. (1.6)</a>. Here a facet is a straight edge per meter of extrusion. Assume diffuse gray, opaque walls, nonparticipating gas and a convex polygon with mutually visible edges. Label two edges a→b and c→d in cyclic order. Write d(a,c) for point distance and Lᵢ for the length of a→b.</p><div class="eq" id="eq-5.1"><span>2Lᵢ Fᵢⱼ = d(a,c) + d(b,d) − d(a,d) − d(b,c)</span><a href="#eq-5.1" aria-label="Equation 5.1">(5.1)</a></div><p class="basis" data-for="5.1">Crossed strings · cyclic edges and rectangular check &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a> <a href="#ref-6">[6]</a></p><div class="eq" id="eq-5.2"><span>∑ⱼ Fᵢⱼ = 1, &nbsp; Lᵢ Fᵢⱼ = Lⱼ Fⱼᵢ</span><a href="#eq-5.2" aria-label="Equation 5.2">(5.2)</a></div><p class="basis" data-for="5.2">Closure and reciprocity &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><p>Fᵢⱼ is the fraction leaving i that reaches j. Set Fᵢᵢ = 0 for a flat edge. Verify closure on the complete polygon, including any virtual face. The rectangular check in Wang [1] is a benchmark for this calculation. The distance rule here uses the vertex order in the source. An obstructed or nonconvex boundary requires a separate visibility treatment.</p></section>
+<section><h2 id="walls">2 &nbsp; Closed enclosure and flux direction</h2>
+<p>J is outgoing radiosity, G is irradiation and q is net heat flux out of the solid, all in W/m². With absolute temperature T in K, let E = σT⁴ componentwise and D = diag(εᵢ), where 0 &lt; εᵢ ≤ 1. Reciprocity makes the same F applicable to incoming irradiation. The program reverses Wang’s inward-positive convention.</p><div class="eq" id="eq-5.3"><span>G = F J, &nbsp; J = D E + (I − D) G, &nbsp; q = J − G</span><a href="#eq-5.3" aria-label="Equation 5.3">(5.3)</a></div><p class="basis" data-for="5.3">Diffuse reflection · outward sign &nbsp;<a href="#ref-1">[1]</a></p><div class="eq" id="eq-5.4"><span>A J = D E, &nbsp; A = I − (I − D) F, &nbsp; Lᵀq = 0</span><a href="#eq-5.4" aria-label="Equation 5.4">(5.4)</a></div><p class="basis" data-for="5.4">Derived linear solve and flux balance &nbsp;<a href="#ref-1">[1]</a></p><p>Length weighting gives the net power per axial meter in W/m. For a closed void internal radiation cannot add energy. At fixed geometry and emissivity the derivative in W/(m² K) follows by differentiating the same linear system.</p><div class="eq" id="eq-5.5"><span>∂q/∂T = (I − F) A⁻¹ D diag(4σTᵢ³)</span><a href="#eq-5.5" aria-label="Equation 5.5">(5.5)</a></div><p class="basis" data-for="5.5">Derived tangent with fixed properties &nbsp;<a href="#ref-1">[1]</a></p><p>The code solves for the derivative columns alongside J. This expression assumes uniform temperature per facet. In this release the cavity kernel uses σ = 5.670374419 × 10⁻⁸ W/(m² K⁴). The exterior solver in Chapter 1 uses the rounded value 5.67 × 10⁻⁸. Both add 273.15 to Celsius readings.</p></section>
+<section><h2 id="opening">3 &nbsp; Recess exposed through a virtual opening</h2>
+<p>Separate solid facets s from a virtual opening o. Its prescribed radiosity Jₒ is independent of incident radiation. Incoming energy from that opening is a source on the solid rows.</p><div class="eq" id="eq-5.6"><span>[I − (I − Dₛ) Fₛₛ] Jₛ = Dₛ Ēₛ + (I − Dₛ) Fₛₒ Jₒ</span><a href="#eq-5.6" aria-label="Equation 5.6">(5.6)</a></div><p class="basis" data-for="5.6">Partitioned balance with a prescribed opening &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-3">[3]</a></p><p>Use Gₛ = Fₛₛ Jₛ + Fₛₒ Jₒ when recovering net flux. The solid rows alone need not sum to unity. Radiation through the opening balances the net wall exchange. Do not apply a second direct radiant load to these same facets. A convective boundary requires its own specification.</p>
+    <p>For linear edge temperatures, <code>open_radiation.py</code> computes Ē from three Gauss points on each facet with normalized weights 5/18, 4/9 and 5/18. Averaging σT⁴ differs from evaluating σ at the mean temperature raised to the fourth power. Nodal projection and its derivative follow the code’s weak form.</p></section>
+<section><h2 id="gas">4 &nbsp; A gas with negligible heat capacity</h2>
+<p>For a closed cavity, take one gas temperature Tᵍ, fixed nonnegative coefficients hᵢ and no gas storage or ventilation. Set the sum of convective powers to zero. With positive total conductance,</p><div class="eq" id="eq-5.7"><span>Tᵍ = ∑ᵢ Lᵢ hᵢ Tᵢ / ∑ᵢ Lᵢ hᵢ, &nbsp; qᶜᵢ = hᵢ (Tᵢ − Tᵍ)</span><a href="#eq-5.7" aria-label="Equation 5.7">(5.7)</a></div><p class="basis" data-for="5.7">Derived zero-storage gas balance &nbsp;<a href="#ref-4">[4]</a> <a href="#ref-5">[5]</a></p><p>If all hᵢ vanish there is no convective flux and the gas temperature is undefined. The zero-storage assumption is discussed in [4]. A prescribed cavity gas history [5] poses a different boundary problem.</p></section>
+<section><h2 id="check">5 &nbsp; Check a square enclosure</h2>
+<p>The opposite edge of a unit square has view factor √2 − 1. With black surfaces and one hot edge, every ray from that edge reaches a cold wall. The test also checks a gray-wall derivative and equal-conductance convection. These are low-level checks of a closed cavity. They do not exercise the open boundary solver.</p><pre><code class="python">import numpy as np
+from firethermalpy.section.cavity.view_factors import (
+    convex_cavity_view_factors,
+)
+from firethermalpy.section.cavity.radiosity import (
+    closed_cavity_radiosity,
+)
+from firethermalpy.section.cavity.convection import (
+    equilibrium_cavity_convection,
+)
+
+L, F = convex_cavity_view_factors(
+    np.array([[0., 0.], [1., 0.], [1., 1.], [0., 1.]])
+)
+np.testing.assert_allclose(F[0, 2], np.sqrt(2) - 1)
+T = np.array([400., 20., 20., 20.])
+a = closed_cavity_radiosity(L, F, T, np.ones(4))
+sigma = 5.670374419e-8
+q = sigma * (673.15**4 - 293.15**4)
+np.testing.assert_allclose(a.outward_flux_W_m2[0], q)
+assert abs(a.balance_W_m) &lt; 1e-9
+v = np.array([1., -2., 1., 0.])
+def flux(t):
+    return closed_cavity_radiosity(
+        L, F, t, np.full(4, .7)
+    )
+h = 1e-3
+dq = (flux(T+h*v).outward_flux_W_m2
+      - flux(T-h*v).outward_flux_W_m2)/(2*h)
+np.testing.assert_allclose(
+    dq, flux(T).tangent_W_m2K @ v, rtol=1e-7, atol=1e-7
+)
+gas = equilibrium_cavity_convection(
+    L, T, np.full(4, 10.)
+)
+np.testing.assert_allclose(gas.gas_temperature_C, 115.)
+assert abs(gas.balance_W_m) &lt; 1e-9</code></pre></section>
+
+<h2 id="sources">References</h2>
+<p>Equation numbers on this page belong to this guide. Bracketed links below each equation identify its sources. Follow a guide equation link to return. Locators in the bibliography refer to the original works.</p>
+<ol class="refs"><li id="ref-1"><a href="https://doi.org/10.1016/j.ijheatmasstransfer.2009.11.013">Wang, Z. H. (2010).</a> <i>Geometric effect of radiative heat exchange in concave structure with application to heating of steel I-sections in fire</i>. International Journal of Heat and Mass Transfer 53, 997–1003. §2.1, Eqs. (1)–(9) and §3.1, Eqs. (12)–(16). The paper takes inward flux as positive. <span class="backlinks">Guide equations <a href="#eq-5.1">(5.1)</a> <a href="#eq-5.2">(5.2)</a> <a href="#eq-5.3">(5.3)</a> <a href="#eq-5.4">(5.4)</a> <a href="#eq-5.5">(5.5)</a> <a href="#eq-5.6">(5.6)</a></span></li>
+<li id="ref-2"><a href="https://ahtt.mit.edu/">Lienhard IV &amp; Lienhard V (2024).</a> <i>A Heat Transfer Textbook, 6th ed.</i>. Radiation exchange, view factors and enclosure balances. <span class="backlinks">Guide equations <a href="#eq-5.1">(5.1)</a> <a href="#eq-5.2">(5.2)</a></span></li>
+<li id="ref-3"><a href="https://www.riss4u.net/search/detail/DetailView.do?control_no=eb1f063b611317c1ffe0bdc3ef48d419&amp;keyword=&amp;p_mat_type=be54d9b8bc7cdb09">Ahn, J. (2015).</a> <i>Experimental and numerical studies of CFT columns and composite beams toward performance-based fire safety design</i>. Seoul National University doctoral dissertation. §6.1.2, pp. 192–195, Eqs. (6.1)–(6.3). Geometry context cited in open_radiation.py. <span class="backlinks">Guide equations <a href="#eq-5.1">(5.1)</a> <a href="#eq-5.6">(5.6)</a></span></li>
+<li id="ref-4"><a href="https://doi.org/10.1108/JSFE-07-2016-0010">Franssen &amp; Gernay (2017).</a> <i>Journal of Structural Fire Engineering</i>. §3.1 discusses the negligible gas storage assumption. The weighted gas temperature below follows from a local balance. <span class="backlinks">Guide equations <a href="#eq-5.7">(5.7)</a></span></li>
+<li id="ref-5"><a href="https://doi.org/10.1016/j.firesaf.2023.103876">Nguyen &amp; Kohno (2023).</a> <i>Numerical model of heat transfer for protected steel beam with cavity under ISO 834 standard fire</i>. Fire Safety Journal 140, 103876. A separate prescribed gas temperature approach, outside the equilibrium model. <span class="backlinks">Guide equations <a href="#eq-5.7">(5.7)</a></span></li>
+<li id="ref-6">Hottel, H. C. &amp; Sarofim, A. F. (1967). <i>Radiative Transfer</i>. McGraw-Hill. Direct exchange between surfaces. Hottel’s crossed-string construction for long two-dimensional geometries is used here. <span class="backlinks">Guide equations <a href="#eq-5.1">(5.1)</a></span></li></ol>
+<p><a href="implementation.html#chapter-5">Source files and example versions for Chapter 5</a></p>
+<p class="scope">These checks address the stated equations only. Experimental validation is unassigned and production use is on hold.</p>
+</article>
+<footer><a href="axial.html">‹ Previous topic</a><a href="#top">Back to top</a><a href="heated-steel.html">Next topic ›</a></footer>
+</main></div></body></html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete compression during heating | FireDesignPy Theory Guide</title>
+<link rel="stylesheet" href="manual.css">
+<link rel="stylesheet" href="theory.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to topic</a>
+<header><a class="brand" href="theory.html">FireDesignPy</a><span>Theory Guide</span>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a></header>
+<div class="layout">
+<nav aria-label="Theory contents">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
+<div class="caption">Theory Guide</div>
+<div id="topics"><details><summary>1 &nbsp; Transient heat flow in a triangular section element</summary>
+<a class="topic" href="theory.html">Overview</a><ol><li><a href="theory.html#field">Geometry and conduction</a></li>
+<li><a href="theory.html#storage">Storage over a time step</a></li>
+<li><a href="theory.html#edge">Convection and radiation</a></li>
+<li><a href="theory.html#check">Check a heated edge</a></li>
+<li><a href="theory.html#sources">References</a></li>
+</ol></details>
+<details><summary>2 &nbsp; From nodal temperatures to steel fibers</summary>
+<a class="topic" href="transfer.html">Overview</a><ol><li><a href="transfer.html#mean">A matching triangular fiber</a></li>
+<li><a href="transfer.html#inertia">Why a correct mean can give a softer beam</a></li>
+<li><a href="transfer.html#check">Check the ambient reference</a></li>
+<li><a href="transfer.html#sources">References</a></li>
+</ol></details>
+<details open><summary>3 &nbsp; Concrete compression during heating</summary>
+<a class="topic" aria-current="page" href="concrete.html">Overview</a><ol><li><a href="concrete.html#sign">Inputs and limits</a></li>
+<li><a href="concrete.html#rise">Ascending stress and initial tangent</a></li>
+<li><a href="concrete.html#check">Check a shared temperature</a></li>
+<li><a href="concrete.html#sources">References</a></li>
+</ol></details>
+<details><summary>4 &nbsp; An internal axial displacement</summary>
+<a class="topic" href="axial.html">Overview</a><ol><li><a href="axial.html#mode">Kinematics</a></li>
+<li><a href="axial.html#work">Local equilibrium and condensation</a></li>
+<li><a href="axial.html#check">Check the constant-stiffness limit</a></li>
+<li><a href="axial.html#sources">References</a></li>
+</ol></details>
+<details><summary>5 &nbsp; Surface heat exchange and cavity radiation</summary>
+<a class="topic" href="cavity.html">Overview</a><ol><li><a href="cavity.html#geometry">Which surfaces exchange heat?</a></li>
+<li><a href="cavity.html#walls">Closed enclosure and flux direction</a></li>
+<li><a href="cavity.html#opening">Recess exposed through a virtual opening</a></li>
+<li><a href="cavity.html#gas">A gas with negligible heat capacity</a></li>
+<li><a href="cavity.html#check">Check a square enclosure</a></li>
+<li><a href="cavity.html#sources">References</a></li>
+</ol></details>
+<details><summary>6 &nbsp; Structural steel at elevated temperature</summary>
+<a class="topic" href="heated-steel.html">Overview</a><ol><li><a href="heated-steel.html#properties">Strength and stiffness at a specified temperature</a></li>
+<li><a href="heated-steel.html#expansion">Free expansion and the mechanical strain argument</a></li>
+<li><a href="heated-steel.html#envelope">Monotonic envelope at fixed temperature</a></li>
+<li><a href="heated-steel.html#check">Check the reference state and transition tangent</a></li>
+<li><a href="heated-steel.html#sources">References</a></li>
+</ol></details>
+
+<div class="references"><b>Example Manual</b><a href="index.html">Protected steel tube</a><a href="beam.html">Heated steel beam</a><b>Appendix</b>
+<a href="implementation.html#chapter-3">Source code and versions</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="theory.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 3</div><a href="axial.html">Next topic ›</a></div>
+<article>
+<h1>Concrete compression during heating</h1>
+<p>The implicit and explicit formulations use different strain inputs. Compare their slopes only after identifying the strain definition and temperature range.</p>
+<section><h2 id="sign">1 &nbsp; Inputs and limits</h2>
+<p>In <code>ConcreteEnvelope.evaluate</code>, compression is negative. Use positive magnitudes x = −ε and s = −σ below. Let F₀ and F denote the ambient and current compressive strengths in Pa. All strains are dimensionless. The point envelope accepts a mechanical strain supplied by its caller.</p>
+<div class="table"><table><thead><tr><th>Mode</th><th>Temperature</th><th>Input and range</th></tr></thead><tbody>
+<tr><td>EC4</td><td>20–1100 °C</td><td>Implicit creep. Includes a descending branch to the endpoint.</td></tr>
+<tr><td>ETC_EXACT</td><td>20–800 °C</td><td>Instantaneous strain through the peak. Solves an inverse relation.</td></tr>
+<tr><td>ETC_N2</td><td>100–800 °C</td><td>Instantaneous strain through the peak. Direct approximation.</td></tr></tbody></table></div>
+<p>All three omit tensile resistance here. This envelope alone does not subtract free thermal strain or update transient creep history. Cooling requires separate treatment.</p></section>
+<section><h2 id="rise">2 &nbsp; Ascending stress and initial tangent</h2>
+<p>Write p for the implicit peak strain and m for the minimum peak parameter of the explicit split. For EC4 take z = x/p. For ETC_EXACT find z on [0, 1] from (3.2). Both use (3.1).</p><div class="eq" id="eq-3.1"><span>s/F = 3z / (2 + z³)</span><a href="#eq-3.1" aria-label="Equation 3.1">(3.1)</a></div><p class="basis" data-for="3.1">Range I compression envelope &nbsp;<a href="#ref-1">[1]</a></p><div class="eq" id="eq-3.2"><span>x/p = z (2m/p + z³) / (2 + z³)</span><a href="#eq-3.2" aria-label="Equation 3.2">(3.2)</a></div><p class="basis" data-for="3.2">Derived by eliminating stress from the strain split &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><p>Differentiating at zero gives initial slopes 3F/(2p) and 3F/(2m), respectively. At 20 °C the two parameters coincide. For the direct approximation use a = (p + 2m)/3, r = x/a and the following relation.</p><div class="eq" id="eq-3.3"><span>s/F = 2r / (1 + r²), &nbsp; E₀ = 2F/a</span><a href="#eq-3.3" aria-label="Equation 3.3">(3.3)</a></div><p class="basis" data-for="3.3">Specialization at n = 2 and derived tangent &nbsp;<a href="#ref-2">[2]</a></p><p>The two explicit forms reach the same peak magnitude at x = a. Equal peak stress does not imply equal stiffness. Do not extend (3.3) to 20 °C in this implementation.</p></section>
+<section><h2 id="check">3 &nbsp; Check a shared temperature</h2>
+<pre><code class="python">from math import isclose
+from firestructpy.materials.concrete import ConcreteEnvelope
+
+exact = ConcreteEnvelope(30e6, &quot;ETC_EXACT&quot;)
+approx = ConcreteEnvelope(30e6, &quot;ETC_N2&quot;)
+p = exact.properties(400.)
+assert isclose(exact.evaluate(0., 400.).tangent, 1.5 * p.fc / p.minimum_peak)
+assert isclose(approx.evaluate(0., 400.).tangent, 2 * p.fc / p.peak)
+for law in (exact, approx):
+    assert isclose(law.evaluate(-p.peak, 400.).stress, -p.fc)
+try:
+    approx.evaluate(0., 20.)
+except ValueError:
+    pass
+else:
+    raise AssertionError(&quot;Temperature outside the model domain&quot;)</code></pre></section>
+
+<h2 id="sources">References</h2>
+<p>Equation numbers on this page belong to this guide. Bracketed links below each equation identify its sources. Follow a guide equation link to return. Locators in the bibliography refer to the original works.</p>
+<ol class="refs"><li id="ref-1"><a href="https://knowledge.bsigroup.com/products/eurocode-4-design-of-composite-steel-and-concrete-structures-part-1-2-structural-fire-design">BSI (2026).</a> <i>BS EN 1994-1-2, Eurocode 4, Part 1-2, Structural fire design</i>. Table 5.5 and Fig. 5.7, range I. Siliceous aggregate. The code defines the supported temperature intervals. <span class="backlinks">Guide equations <a href="#eq-3.1">(3.1)</a> <a href="#eq-3.2">(3.2)</a></span></li>
+<li id="ref-2"><a href="https://doi.org/10.1016/j.firesaf.2012.02.001">Gernay &amp; Franssen (2012).</a> <i>A formulation of the Eurocode 2 concrete model at elevated temperature that includes an explicit term for transient creep</i>. Fire Safety Journal. Table 1, Eq. (11) and §4.5, Eq. (14) with n = 2. The implementation derives the tangent locally. <span class="backlinks">Guide equations <a href="#eq-3.2">(3.2)</a> <a href="#eq-3.3">(3.3)</a></span></li></ol>
+<p><a href="implementation.html#chapter-3">Source files and example versions for Chapter 3</a></p>
+<p class="scope">These checks address the stated equations only. Experimental validation is unassigned and production use is on hold.</p>
+</article>
+<footer><a href="transfer.html">‹ Previous topic</a><a href="#top">Back to top</a><a href="axial.html">Next topic ›</a></footer>
+</main></div></body></html>
