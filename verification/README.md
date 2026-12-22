@@ -56,6 +56,6 @@ independent spatial and time refinement before quantitative application.
 
 ## Experimental validation
 
-**NOT_ASSIGNED.** The example uses synthetic inputs. No material calibration, furnace test or external solver result is included. Experimental comparisons require a specimen identifier, measurement location, units, time origin, treatment of missing samples, model version and a documented right to redistribute the data. Keep numerical comparisons and laboratory observations in separate series. No experimental acceptance threshold is defined here.
+**NOT_ASSIGNED.** The example uses synthetic inputs. The verification examples here contain no experimental inputs. Separate [beam study calculations](../paper/README.md) use published furnace tests. Only computed results and input templates accompany those scripts. Experimental comparisons require a specimen identifier, measurement location, units, time origin, treatment of missing samples, model version and a documented right to redistribute the data. Keep numerical comparisons and laboratory observations in separate series. No experimental acceptance threshold is defined here.
 
 [Offline guide](../docs/index.html) · [Example input](../examples/protected_tube/draft.json) · [AI drafting exercise](../examples/protected_tube/PROMPT.md)

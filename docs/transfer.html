@@ -122,6 +122,10 @@ def uy_mm(I):
 assert isclose(uy_mm(I_solid), -.390625)
 assert isclose(uy_mm(I_fiber), -.468750)</code></pre><p>From the matching FireDesignPy checkout run <code>python -m examples.results.heated_cantilever</code>. Inspect the initial displacement and the maximum transfer error separately. Heating the bottom face can reverse the signed displacement under a held load.</p></section>
 
+<h2 id="cross-mesh">Different meshes and equivalent fields</h2>
+<p>Let <i>Aᵢ</i> be the area of receiver <i>Fᵢ</i>, <i>Dⱼ</i> a donor triangle and <i>Tₕ</i> its affine temperature field. The area average is <b>Tᵢ = Σⱼ ∫<sub>Fᵢ ∩ Dⱼ</sub> Tₕ dA / Aᵢ</b>. Integrate over the shared polygons using affine interpolation <a href="#ref-1">[1]</a>. Check material identity and full coverage. Representing each receiver by its average preserves the area integral but can change the first moment about the centroid <a href="#ref-2">[2]</a>.</p>
+<p>With heights <i>yᵢ</i>, choose the intercept <i>a</i> and gradient <i>b</i> of an equivalent field <i>a + b yᵢ</i> so that the area-weighted sums of the residual and of height times residual both vanish. Equal moments alone cannot ensure equal stress with temperature-dependent properties.</p>
+<p>For <i>n</i> paired samples let <i>e</i> be prediction minus reference after sign alignment. Mean absolute error averages |<i>e</i>|. Root-mean-square error is the square root of the average of <i>e</i>². Exclude missing states. The <a href="../paper/METHODS_AND_VERIFICATION.md">study methods</a> give the derivations and data sources.</p>
 <h2 id="sources">References</h2>
 <p>Equation numbers on this page belong to this guide. Bracketed links below each equation identify its sources. Follow a guide equation link to return. Locators in the bibliography refer to the original works.</p>
 <ol class="refs"><li id="ref-1"><a href="https://doi.org/10.1002/0470014164">Lewis, Nithiarasu &amp; Seetharamu (2004).</a> <i>Fundamentals of the Finite Element Method for Heat and Fluid Flow</i>. Wiley. Linear interpolation and the thermal weak form. <span class="backlinks">Guide equations <a href="#eq-2.1">(2.1)</a></span></li>

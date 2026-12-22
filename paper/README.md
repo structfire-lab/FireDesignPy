@@ -1,0 +1,60 @@
+# Temperature fields and steel beam response in fire
+
+This directory accompanies *Effects of Temperature Field Representation on the Predicted Response of Steel Beams in Fire*. The entries below reproduce calculations. The reference measurements remain with their publishers. No design acceptance or product certification is implied.
+
+## Reproduce from a checkout
+
+Run from the repository root in a new Python 3.12 environment with assertions enabled. The source revision for the installed engine is `cbbffe0475030fc2c06fddcf9da7cdf6610c37d7`. The study uses the example files from `67629feaa0d2ee517f504ac6d7400f03d29adcde`. Use a new sibling directory for each run. The installer requires access to the package index or an equivalent local wheel cache.
+
+```sh
+python -m pip install firedesignpy==0.1.0rc3 structdesignpy==0.1.0rc7 numpy==2.3.5 scipy==1.18.1 shapely==2.1.2
+python -m pip check
+python -B paper/scripts/mesh_transfer.py
+python -B paper/scripts/transfer_check.py ../run
+python -B paper/scripts/time_steps.py ../run/steps.csv
+python -B paper/scripts/bench.py ../run/bench
+```
+
+The first group needs no measurements. For the remaining commands, copy the **blank** files in `inputs` to a separate, untracked sibling folder `../data`. Complete them from the sources listed below. Keep measurement files and intermediate output outside the repository. Leave `factors.csv` absent in that folder so the factor generator can create it. Supply only the two model scripts from this checkout to the beam driver. They execute as Python code.
+
+```sh
+python -B paper/scripts/sections.py ../data/section.csv ../run/sections.csv
+python -B paper/scripts/heat.py ../data ../run/thermal
+python -B paper/scripts/furnace_beams.py --cases ../data/cases.json --model paper/scripts/wk_steel_span.py --model-short paper/scripts/wk_steel_span_4m.py --temperatures ../run/thermal --out ../run/beam --workers 6
+python -B paper/scripts/factors.py ../data
+python -B paper/scripts/strength.py ../data ../run/thermal ../run/coupon
+python -B paper/scripts/summary.py ../data ../run/coupon
+```
+
+The strength driver creates a separate scratch copy of the installed firestructpy package. It admits the study material class at three type checks in sections/fiber2d.py. It never writes to the installed package. Rate 0 is the reference-law control. Keep the scratch copy separate from import paths and from distributed outputs. Section and furnace calculations can take several minutes.
+
+Run `python -B paper/scripts/compare.py ../run --open-only` after the first group. Drop `--open-only` after the complete run. This checks table structure and reports the largest absolute differences by column. Check the printed mesh tests separately against results/mesh_transfer.txt. Machine differences in floating-point results do not define validation limits.
+
+## Map to the paper
+
+All paths below are relative to this directory. Figure 1 is schematic. Experimental traces, reference tables and paper artwork are excluded. The CSV files contain calculated results or aggregate errors. Each temperature CSV under results/thermal contains calculated temperatures only. In beam file names, observed denotes the input to a calculation.
+
+| Item | Driver and scope | Computed output |
+|---|---|---|
+| Fig. 2 | scripts/mesh_transfer.py, common subdivision and expected rejections | results/mesh_transfer.txt |
+| Fig. 3 | scripts/transfer_check.py and time_steps.py, release example | results/transfer.csv and steps.csv |
+| Figs. 4–5 | scripts/sections.py, twelve stations, two profiles, three step counts | results/sections.csv, 72 rows |
+| Tables 1–2 | templates, scripts/mesh.py and wk_steel_span.py | geometry from source, mesh counts printed by heat.py |
+| Fig. 6 and Table 3 | scripts/heat.py and furnace_beams.py, release engines with study drivers | results/beam/summary.csv and histories |
+| Fig. 7 | heat.py, mesh.py and open_heating.py, research exchange boundary | results/thermal/ |
+| Fig. 8 and Table 4 | furnace_beams.py and both span scripts, numerical contrasts | results/beam/ including heated4m and fy cases |
+| Fig. 9 and Table 5 | factors.py, coupon.py, strength.py and summary.py, research substitution | results/coupon/summary.csv and eight tail histories |
+| Section 4.3 | scripts/bench.py, thermal.py and beam_and_bar.py | results/bench/ including rejected steps |
+
+## Measurement inputs
+
+Use decimal points, UTF-8 and the supplied column order. The sources and equation definitions are in [Methods](METHODS_AND_VERIFICATION.md).
+
+* Cooke [9], Appendix 2, Table 1, printed pp. 378–380, whole-length exposure at 24 min. Enter 12 stations × five readings at 100, 75, 50, 25 and 9 mm from the heated side in section.csv. Use each station exactly once at each depth.
+* Wainman and Kirby [14], sheets 9a–b and 12a–b. In cases.json use the 4,500 mm span, steel depth D, width B, web and flange thicknesses tw and tf, cover dimensions, regional yield strengths in MPa, and initial temperature in °C. Give the four load positions and four positive downward forces as semicolon-delimited strings, in mm and N. Dead load is in kN/m. Enter samples as [minutes, positive downward mm] at 3, 6, 9, 12, 15, 18 and 21 min. Use the first four for beam errors.
+* In each temperature CSV enter the initial state at zero and subsequent time rows through the test end. Use measured mean furnace gas, lower flange, web and upper flange temperatures in °C. The unused standard-fire column stays blank. Keep a monotone time grid in minutes. The gas history need not be monotone.
+* In WK84_2pct.csv use Sheet 84, elevated-temperature anisothermal tensile properties, column 2.0% elastic plus plastic strain. Enter nominal heating rate in °C/min, temperature at this strain and applied stress in MPa. The optional ratio column is ignored. The factor generator normalizes stress by the room-temperature lower yield stress. The resulting factors are local inputs only.
+
+## Checks
+
+The 200-cell beam has a negative midspan displacement. Reversing its sign changes the interpretation. The five Example 2 stops should occur at 180, 110, 270, 270 and 280 s in job order. Compare numerical results by specimen, time, station and input definition. Retain first rejections and missing entries. No reference table, furnace history or coupon table is licensed by this directory.

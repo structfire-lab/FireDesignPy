@@ -1,0 +1,56 @@
+[
+  {
+    "raw": {
+      "id": "WK09",
+      "dead": null,
+      "samples": [
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "spec": {
+      "specimen_id": "WK09",
+      "D_mm": null,
+      "B_mm": null,
+      "tw_mm": null,
+      "tf_mm": null,
+      "slab_width_mm": null,
+      "slab_depth_mm": null,
+      "fy_flange_MPa": null,
+      "fy_web_MPa": null,
+      "initial_ambient_C": null,
+      "load_points_mm": null,
+      "load_values_N": null,
+      "span_mm": 4500
+    }
+  },
+  {
+    "raw": {
+      "id": "WK12",
+      "dead": null,
+      "samples": [
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "spec": {
+      "specimen_id": "WK12",
+      "D_mm": null,
+      "B_mm": null,
+      "tw_mm": null,
+      "tf_mm": null,
+      "slab_width_mm": null,
+      "slab_depth_mm": null,
+      "fy_flange_MPa": null,
+      "fy_web_MPa": null,
+      "initial_ambient_C": null,
+      "load_points_mm": null,
+      "load_values_N": null,
+      "span_mm": 4500
+    }
+  }
+]
