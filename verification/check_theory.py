@@ -45,6 +45,20 @@ def inspect_topic(text, chapter):
         raise ValueError("Missing or misnumbered references")
     if [n for n, _ in labels] != eq:
         raise ValueError("Each equation needs one source note")
+    formulas = re.findall(
+        r'<div class="eq" id="eq-[\d.]+">(.*?)</div>', text, re.DOTALL
+    )
+    symbols = re.findall(
+        r'<details class="symbols" data-eq="([\d.]+)" open>(.*?)</details>',
+        text,
+        re.DOTALL,
+    )
+    if [n for n, _ in symbols] != eq or len(formulas) != len(eq):
+        raise ValueError("Expected one symbol key per equation")
+    for n, block in symbols:
+        pairs = re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", block, re.DOTALL)
+        if not pairs or any(not t.strip() or not d.strip() for t, d in pairs):
+            raise ValueError(f"Missing symbol or definition at {n}")
     reverse = {i: [] for i, _ in works}
     for n, label in labels:
         refs = re.findall(r'<a href="#ref-(\d+)">\[(\d+)\]</a>', label)
@@ -67,6 +81,9 @@ def inspect_topic(text, chapter):
     data = {
         "python": hashlib.sha256(program.encode()).hexdigest(),
         "references": hashlib.sha256(json.dumps([labels, works]).encode()).hexdigest(),
+        "notation": hashlib.sha256(
+            json.dumps([formulas, symbols]).encode()
+        ).hexdigest(),
         "equations": len(eq),
     }
     return program, data
@@ -101,7 +118,7 @@ def main():
     for name, (_, actual) in topics.items():
         if actual != reviewed[name]:
             raise ValueError(
-                f"{name}: review the changed example or citations before updating theory.json"
+                f"{name}: review the example, notation and citations before updating theory.json"
             )
     for name, (program, _) in topics.items():
         print(f"Checking {name}", flush=True)

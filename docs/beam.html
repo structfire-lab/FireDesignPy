@@ -21,7 +21,7 @@
 <details open><summary>Thermoelastic response</summary><a class="topic" aria-current="page" href="beam.html">Heated steel beam</a><ol><li><a href="#cold">1 &nbsp; Check the beam at room temperature</a></li><li><a href="#heat">2 &nbsp; Transfer temperatures to the beam</a></li><li><a href="#review">3 &nbsp; Inspect the response</a></li><li><a href="#check">4 &nbsp; Verify the transfer</a></li><li><a href="#files">5 &nbsp; Read the result files</a></li><li><a href="#section-checks">6 &nbsp; Check a direct thermal history and section forces</a></li></ol></details>
 
 <div class="references"><b>Theory Guide</b>
-<a href="theory.html">Heat flow, fibers and member response</a></div>
+<a href="theory.html">Heat flow, fibers and member response</a><a href="verification.html">Verification by chapter</a></div>
 <div class="references"><b>Source files</b>
 <a href="https://github.com/structfire-lab/FireDesignPy/tree/main/examples/beam">Beam example</a>
 <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/verification/test_beam.py">Verification tests</a>
@@ -99,6 +99,7 @@ Additional midspan UY  αSL²/(8I)</pre>
 <tr><td>90</td><td>20.283–24.555</td><td>+0.486537</td></tr>
 <tr><td>120</td><td>20.489–25.755</td><td>+0.715995</td></tr></tbody></table></div>
 <p>Positive UY points up. The hotter bottom expands more than the top. The eight centroid fibers overpredict the initial deflection magnitude by 20% compared with the continuous rectangle. See the <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/docs/HEATED_CANTILEVER.md">section inertia and force checks</a> before using a finer mesh.</p>
+<p>Study the limiting cases in the Theory Guide. Compare <a href="restraint.html">axial restraint</a>, <a href="gradient.html">thermal curvature</a> and <a href="subframe.html">flexible frame restraint</a>. These linear examples use their own geometry and prescribed temperatures.</p>
 </article>
 <footer><a href="#top">Back to top</a><a href="index.html">Previous &nbsp; &lsaquo; &nbsp; Protected steel tube</a></footer>
 </main>
