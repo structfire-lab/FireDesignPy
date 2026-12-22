@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A nonlinear fiber section under a thermal gradient | FireDesignPy Theory Guide</title>
+<link rel="stylesheet" href="manual.css">
+<link rel="stylesheet" href="theory.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to topic</a>
+<header><a class="brand" href="theory.html">FireDesignPy</a><span>Theory Guide</span>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a></header>
+<div class="layout">
+<nav aria-label="Theory contents">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
+<div class="caption">Theory Guide</div>
+<div id="topics"><details><summary>1 &nbsp; Transient heat flow in a triangular section element</summary>
+<a class="topic" href="theory.html">Overview</a><ol><li><a href="theory.html#field">Geometry and conduction</a></li>
+<li><a href="theory.html#storage">Storage over a time step</a></li>
+<li><a href="theory.html#edge">Convection and radiation</a></li>
+<li><a href="theory.html#check">Check a heated edge</a></li>
+<li><a href="theory.html#sources">References</a></li>
+</ol></details>
+<details><summary>2 &nbsp; From nodal temperatures to steel fibers</summary>
+<a class="topic" href="transfer.html">Overview</a><ol><li><a href="transfer.html#mean">A matching triangular fiber</a></li>
+<li><a href="transfer.html#inertia">Why a correct mean can give a softer beam</a></li>
+<li><a href="transfer.html#check">Check the ambient reference</a></li>
+<li><a href="transfer.html#sources">References</a></li>
+</ol></details>
+<details><summary>3 &nbsp; Concrete compression during heating</summary>
+<a class="topic" href="concrete.html">Overview</a><ol><li><a href="concrete.html#sign">Inputs and limits</a></li>
+<li><a href="concrete.html#rise">Ascending stress and initial tangent</a></li>
+<li><a href="concrete.html#check">Check a shared temperature</a></li>
+<li><a href="concrete.html#sources">References</a></li>
+</ol></details>
+<details><summary>4 &nbsp; An internal axial displacement</summary>
+<a class="topic" href="axial.html">Overview</a><ol><li><a href="axial.html#mode">Kinematics</a></li>
+<li><a href="axial.html#work">Local equilibrium and condensation</a></li>
+<li><a href="axial.html#check">Check the constant-stiffness limit</a></li>
+<li><a href="axial.html#sources">References</a></li>
+</ol></details>
+<details><summary>5 &nbsp; Surface heat exchange and cavity radiation</summary>
+<a class="topic" href="cavity.html">Overview</a><ol><li><a href="cavity.html#geometry">Which surfaces exchange heat?</a></li>
+<li><a href="cavity.html#walls">Closed enclosure and flux direction</a></li>
+<li><a href="cavity.html#opening">Recess exposed through a virtual opening</a></li>
+<li><a href="cavity.html#gas">A gas with negligible heat capacity</a></li>
+<li><a href="cavity.html#check">Check a square enclosure</a></li>
+<li><a href="cavity.html#sources">References</a></li>
+</ol></details>
+<details><summary>6 &nbsp; Structural steel at elevated temperature</summary>
+<a class="topic" href="heated-steel.html">Overview</a><ol><li><a href="heated-steel.html#properties">Strength and stiffness at a specified temperature</a></li>
+<li><a href="heated-steel.html#expansion">Free expansion and the mechanical strain argument</a></li>
+<li><a href="heated-steel.html#envelope">Monotonic envelope at fixed temperature</a></li>
+<li><a href="heated-steel.html#check">Check the reference state and transition tangent</a></li>
+<li><a href="heated-steel.html#sources">References</a></li>
+</ol></details>
+<details><summary>7 &nbsp; Radiation through a square opening</summary>
+<a class="topic" href="opening.html">Overview</a><ol><li><a href="opening.html#square">From geometry to view factors</a></li>
+<li><a href="opening.html#power">Independent black-wall balance</a></li>
+<li><a href="opening.html#gray">Check the assembly and both derivatives</a></li>
+<li><a href="opening.html#sources">References</a></li>
+</ol></details>
+<details open><summary>8 &nbsp; A nonlinear fiber section under a thermal gradient</summary>
+<a class="topic" aria-current="page" href="heated-section.html">Overview</a><ol><li><a href="heated-section.html#strain">Total strain and thermal history</a></li>
+<li><a href="heated-section.html#tangent">Resultants and fixed-temperature tangent</a></li>
+<li><a href="heated-section.html#check">Check free curvature and a restrained state</a></li>
+<li><a href="heated-section.html#sources">References</a></li>
+</ol></details>
+
+<div class="references"><b>Example Manual</b><a href="index.html">Protected steel tube</a><a href="beam.html">Heated steel beam</a><b>Appendix</b>
+<a href="implementation.html#chapter-8">Source code and versions</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="theory.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 8</div><a href="theory.html">First topic ↑</a></div>
+<article>
+<h1>A nonlinear fiber section under a thermal gradient</h1>
+<p>Two layers can expand freely at different rates if the section is allowed to curve. If bending is restrained, the same temperature field can produce both axial force and moment.</p>
+<section><h2 id="strain">1 &nbsp; Total strain and thermal history</h2>
+<figure><svg viewBox="0 0 250 140" role="img" aria-label="Two fibers separated by twice the distance c">
+<g stroke="#34566e" stroke-width="1.6" fill="none"><path fill="#f9dac9" d="M53 24H178V43H53Z"/>
+<path fill="#e4edf3" d="M53 99H178V118H53Z"/>
+<path stroke-dasharray="4 3" d="M26 71H217"/>
+<path d="M32 121V16l-4 7m4 -7l4 7 M191 34V108 M186 34h10 M186 108h10"/><g font-size="12" fill="#2d485d" stroke="none"><text x="15" y="18">y</text><text x="73" y="37">hot · +c</text><text x="72" y="113">cold · −c</text><text x="198" y="62">2c</text></g></g></svg>
+<figcaption>Positive curvature shortens the upper fiber relative to the reference axis.</figcaption></figure><p>Let y be the signed fiber ordinate in m and κ the curvature in m⁻¹. The plane-section assumption gives total strain. The material point uses its own temperature and previous state to update stress. At the steel point, thermal expansion is removed inside the history update as described in <a href="heated-steel.html#expansion">Chapter 6</a>.</p><div class="eq" id="eq-8.1"><span>εᵢ = ε₀ − yᵢ κ, &nbsp; bᵢ = [1, −yᵢ]</span><a href="#eq-8.1" aria-label="Equation 8.1">(8.1)</a></div><p class="basis" data-for="8.1">Planar section kinematics with separately evaluated free steel expansion &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><p>Supply one temperature per fiber ID. Do not pass pre-corrected mechanical strain to a total-strain update. Distinct IDs remain necessary for equal temperatures.</p></section>
+<section><h2 id="tangent">2 &nbsp; Resultants and fixed-temperature tangent</h2>
+<p>Integrate the stress σᵢ and its derivative Eᵢᵗ with respect to total strain at fixed temperature and fixed accepted parent. Aᵢ denotes area. The sign of each lever arm follows by equating section work to the sum of the fiber contributions.</p><div class="eq" id="eq-8.2"><span>[N, M]ᵀ = ∑ᵢ Aᵢ bᵢᵀ σᵢ</span><a href="#eq-8.2" aria-label="Equation 8.2">(8.2)</a></div><p class="basis" data-for="8.2">Signed resultants from virtual work &nbsp;<a href="#ref-1">[1]</a></p><div class="eq" id="eq-8.3"><span>D = ∑ᵢ Aᵢ Eᵢᵗ bᵢᵀ bᵢ</span><a href="#eq-8.3" aria-label="Equation 8.3">(8.3)</a></div><p class="basis" data-for="8.3">Fixed-parent derivative of the discrete force sum &nbsp;<a href="#ref-1">[1]</a></p><p>The coupling term −∑ Aᵢ Eᵢᵗ yᵢ can be nonzero even when the reference axis is the area centroid. If the axial resultant is held constant, eliminate the axial strain increment only if D₁₁ is invertible. The resulting bending stiffness in N·m² is</p><div class="eq" id="eq-8.4"><span>(dM/dκ)<sub>N</sub> = D₂₂ − D₂₁ D₁₂ / D₁₁</span><a href="#eq-8.4" aria-label="Equation 8.4">(8.4)</a></div><p class="basis" data-for="8.4">Axial strain eliminated at constant axial force &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-3">[3]</a></p><p>This incremental relation holds on the current branch with temperatures fixed. It cannot predict an entire heating history. At a branch change use a one-sided check or report the jump.</p></section>
+<section><h2 id="check">3 &nbsp; Check free curvature and a restrained state</h2>
+<p>For a virgin section with two point fibers at ±c, let t denote the upper fiber’s free expansion and keep the lower fiber at its reference temperature. Solving for zero mechanical strain in both fibers gives</p><div class="eq" id="eq-8.5"><span>ε₀ = t/2, &nbsp; κ = −t/(2c)</span><a href="#eq-8.5" aria-label="Equation 8.5">(8.5)</a></div><p class="basis" data-for="8.5">Derived two-fiber compatibility with free elongation &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><p>The second trial prescribes a different deformation. Its directional derivative uses two perturbed evaluations from the same accepted state. The example rolls back the last trial and rejects an incomplete temperature map. No global equilibrium solve is implied.</p><pre><code class="python">import numpy as np
+from firestructpy.materials.history import SteelHistoryPoint
+from firestructpy.materials.steel import thermal_strain
+from firestructpy.sections.nonlinear import (
+    NonlinearFiberSection, PointFiber,
+)
+
+a, c = .001, .1
+sec = NonlinearFiberSection([
+    PointFiber(name, y, a, SteelHistoryPoint(355e6))
+    for name, y in [(&quot;low&quot;, -c), (&quot;high&quot;, c)]
+])
+parent = sec.committed
+temp = {&quot;high&quot;: 600., &quot;low&quot;: 20.}
+t = thermal_strain(600.)
+free = sec.trial(t/2, -t/(2*c), temp)
+np.testing.assert_allclose(free.force, 0., atol=1e-7)
+
+e = np.array([.002, -.03])
+s = sec.trial(*e, temp)
+assert s.tangent[0][1] != 0.
+v = np.array([.5, -2.])
+h = 1e-8
+def q(u):
+    return np.array(sec.trial(*u, temp).force)
+fd = (q(e+h*v) - q(e-h*v))/(2*h)
+np.testing.assert_allclose(fd, s.tangent @ v, rtol=1e-6)
+D = np.asarray(s.tangent)
+vN = np.array([-D[0,1]/D[0,0], 1.])
+d = (q(e+h*vN) - q(e-h*vN))/(2*h)
+EI = D[1,1] - D[1,0]*D[0,1]/D[0,0]
+np.testing.assert_allclose(d[1], EI, rtol=1e-6)
+assert abs(d[0])/D[0,0] &lt; 1e-9
+sec.rollback()
+assert sec.committed is parent and sec.pending is None
+try:
+    sec.trial(*e, {&quot;high&quot;: 600.})
+except ValueError:
+    assert sec.committed is parent and sec.pending is None
+else:
+    raise AssertionError(&quot;missing temperature accepted&quot;)</code></pre></section>
+
+<h2 id="sources">References</h2>
+<p>Equation numbers on this page belong to this guide. Bracketed links below each equation identify its sources. Follow a guide equation link to return. Locators in the bibliography refer to the original works.</p>
+<ol class="refs"><li id="ref-1"><a href="https://doi.org/10.1002/%28SICI%291096-9845%28199607%2925%3A7%3C711%3A%3AAID-EQE576%3E3.0.CO%3B2-9">Spacone, Filippou &amp; Taucer (1996).</a> <i>Fibre beam-column model for non-linear analysis of R/C frames. Part I, Formulation</i>. Earthquake Engineering &amp; Structural Dynamics 25, 711–725. Background on fiber discretization. The signs, axes and discrete tangent here follow this implementation. <span class="backlinks">Guide equations <a href="#eq-8.1">(8.1)</a> <a href="#eq-8.2">(8.2)</a> <a href="#eq-8.3">(8.3)</a> <a href="#eq-8.4">(8.4)</a> <a href="#eq-8.5">(8.5)</a></span></li>
+<li id="ref-2"><a href="https://knowledge.bsigroup.com/products/eurocode-3-design-of-steel-structures-structural-fire-design">BSI (2024).</a> <i>BS EN 1993-1-2, Eurocode 3 — Design of steel structures — Structural fire design</i>. Section 5.3.1.1, Tables 5.2 and 5.3 and Fig. 5.3. Section 5.3.1.2, Eqs. (5.7)–(5.9) for thermal elongation. <span class="backlinks">Guide equations <a href="#eq-8.1">(8.1)</a> <a href="#eq-8.5">(8.5)</a></span></li>
+<li id="ref-3"><a href="https://docs.mfem.org/4.8/classmfem_1_1StaticCondensation.html">MFEM (v4.8).</a> <i>StaticCondensation class reference</i>. Detailed Description, Schur complement. Block algebra only. The eliminated variables are specified in this guide. <span class="backlinks">Guide equations <a href="#eq-8.4">(8.4)</a></span></li></ol>
+<p><a href="implementation.html#chapter-8">Source files and example versions for Chapter 8</a></p>
+<p class="scope">These checks address the stated equations only. Experimental validation is unassigned and production use is on hold.</p>
+</article>
+<footer><a href="opening.html">‹ Previous topic</a><a href="#top">Back to top</a><a href="theory.html">First topic ↑</a></footer>
+</main></div></body></html>

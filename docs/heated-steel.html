@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structural steel at elevated temperature | FireDesignPy Theory Guide</title>
+<link rel="stylesheet" href="manual.css">
+<link rel="stylesheet" href="theory.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to topic</a>
+<header><a class="brand" href="theory.html">FireDesignPy</a><span>Theory Guide</span>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a></header>
+<div class="layout">
+<nav aria-label="Theory contents">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
+<div class="caption">Theory Guide</div>
+<div id="topics"><details><summary>1 &nbsp; Transient heat flow in a triangular section element</summary>
+<a class="topic" href="theory.html">Overview</a><ol><li><a href="theory.html#field">Geometry and conduction</a></li>
+<li><a href="theory.html#storage">Storage over a time step</a></li>
+<li><a href="theory.html#edge">Convection and radiation</a></li>
+<li><a href="theory.html#check">Check a heated edge</a></li>
+<li><a href="theory.html#sources">References</a></li>
+</ol></details>
+<details><summary>2 &nbsp; From nodal temperatures to steel fibers</summary>
+<a class="topic" href="transfer.html">Overview</a><ol><li><a href="transfer.html#mean">A matching triangular fiber</a></li>
+<li><a href="transfer.html#inertia">Why a correct mean can give a softer beam</a></li>
+<li><a href="transfer.html#check">Check the ambient reference</a></li>
+<li><a href="transfer.html#sources">References</a></li>
+</ol></details>
+<details><summary>3 &nbsp; Concrete compression during heating</summary>
+<a class="topic" href="concrete.html">Overview</a><ol><li><a href="concrete.html#sign">Inputs and limits</a></li>
+<li><a href="concrete.html#rise">Ascending stress and initial tangent</a></li>
+<li><a href="concrete.html#check">Check a shared temperature</a></li>
+<li><a href="concrete.html#sources">References</a></li>
+</ol></details>
+<details><summary>4 &nbsp; An internal axial displacement</summary>
+<a class="topic" href="axial.html">Overview</a><ol><li><a href="axial.html#mode">Kinematics</a></li>
+<li><a href="axial.html#work">Local equilibrium and condensation</a></li>
+<li><a href="axial.html#check">Check the constant-stiffness limit</a></li>
+<li><a href="axial.html#sources">References</a></li>
+</ol></details>
+<details><summary>5 &nbsp; Surface heat exchange and cavity radiation</summary>
+<a class="topic" href="cavity.html">Overview</a><ol><li><a href="cavity.html#geometry">Which surfaces exchange heat?</a></li>
+<li><a href="cavity.html#walls">Closed enclosure and flux direction</a></li>
+<li><a href="cavity.html#opening">Recess exposed through a virtual opening</a></li>
+<li><a href="cavity.html#gas">A gas with negligible heat capacity</a></li>
+<li><a href="cavity.html#check">Check a square enclosure</a></li>
+<li><a href="cavity.html#sources">References</a></li>
+</ol></details>
+<details open><summary>6 &nbsp; Structural steel at elevated temperature</summary>
+<a class="topic" aria-current="page" href="heated-steel.html">Overview</a><ol><li><a href="heated-steel.html#properties">Strength and stiffness at a specified temperature</a></li>
+<li><a href="heated-steel.html#expansion">Free expansion and the mechanical strain argument</a></li>
+<li><a href="heated-steel.html#envelope">Monotonic envelope at fixed temperature</a></li>
+<li><a href="heated-steel.html#check">Check the reference state and transition tangent</a></li>
+<li><a href="heated-steel.html#sources">References</a></li>
+</ol></details>
+<details><summary>7 &nbsp; Radiation through a square opening</summary>
+<a class="topic" href="opening.html">Overview</a><ol><li><a href="opening.html#square">From geometry to view factors</a></li>
+<li><a href="opening.html#power">Independent black-wall balance</a></li>
+<li><a href="opening.html#gray">Check the assembly and both derivatives</a></li>
+<li><a href="opening.html#sources">References</a></li>
+</ol></details>
+<details><summary>8 &nbsp; A nonlinear fiber section under a thermal gradient</summary>
+<a class="topic" href="heated-section.html">Overview</a><ol><li><a href="heated-section.html#strain">Total strain and thermal history</a></li>
+<li><a href="heated-section.html#tangent">Resultants and fixed-temperature tangent</a></li>
+<li><a href="heated-section.html#check">Check free curvature and a restrained state</a></li>
+<li><a href="heated-section.html#sources">References</a></li>
+</ol></details>
+
+<div class="references"><b>Example Manual</b><a href="index.html">Protected steel tube</a><a href="beam.html">Heated steel beam</a><b>Appendix</b>
+<a href="implementation.html#chapter-6">Source code and versions</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="theory.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 6</div><a href="opening.html">Next topic ›</a></div>
+<article>
+<h1>Structural steel at elevated temperature</h1>
+<p>A freely expanding bar can elongate without developing stress. A restrained bar can develop compression even when its total length stays constant. The distinction is the strain passed to the material law.</p>
+<section><h2 id="properties">1 &nbsp; Strength and stiffness at a specified temperature</h2>
+<p>Let θ denote steel temperature in °C. The ambient yield stress fᵧ and modulus E are in Pa. The proportional limit uses the yield stress as its reference. Interpolate each dimensionless factor separately between temperature knots.</p><div class="eq" id="eq-6.1"><span>Y = kᵧ fᵧ, &nbsp; P = kₚ fᵧ, &nbsp; Eₜ = kₑ E</span><a href="#eq-6.1" aria-label="Equation 6.1">(6.1)</a></div><p class="basis" data-for="6.1">Carbon steel reduction factors in the two editions &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><p>Y denotes effective yield stress, P denotes the proportional limit and Eₜ denotes the initial elastic modulus at θ. The subscript t here indicates temperature, not a tangent. The code traces these factors to the 2005 edition [1]. The 2024 edition [2] sets out the relationship in Table 5.2 and Fig. 5.3, with reduction factors in Table 5.3. Section 5.3.1.1(1) specifies a heating rate range of 2 to 50 K/min. A material call at a single temperature cannot check a heating rate.</p></section>
+<section><h2 id="expansion">2 &nbsp; Free expansion and the mechanical strain argument</h2>
+<p>The stress-free reference is 20 °C. The implemented expansion is dimensionless. For 20 ≤ θ &lt; 750, the first expression below is factored to give zero at the reference. From 750 through 860 °C the plateau value is 0.011. For 860 &lt; θ ≤ 1200 use the second expression.</p><div class="eq" id="eq-6.2"><span>εᵗʰ = (θ − 20) [12 + 0.004(θ + 20)] × 10⁻⁶ &nbsp; (θ &lt; 750)</span><a href="#eq-6.2" aria-label="Equation 6.2">(6.2)</a></div><p class="basis" data-for="6.2">Factored form of Eq. (5.7) about 20 °C &nbsp;<a href="#ref-2">[2]</a></p><div class="eq" id="eq-6.3"><span>εᵗʰ = 0.011 + 0.00002 (θ − 860) &nbsp; (θ &gt; 860)</span><a href="#eq-6.3" aria-label="Equation 6.3">(6.3)</a></div><p class="basis" data-for="6.3">Plateau and upper branch from Eqs. (5.8)–(5.9) &nbsp;<a href="#ref-2">[2]</a></p><div class="eq" id="eq-6.4"><span>εᵐ = ε − εᵗʰ, &nbsp; x = |εᵐ|</span><a href="#eq-6.4" aria-label="Equation 6.4">(6.4)</a></div><p class="basis" data-for="6.4">Strain decomposition used here with the prescribed free elongation &nbsp;<a href="#ref-2">[2]</a></p><p>The envelope accepts mechanical strain. A history update accepts total strain and performs the subtraction internally. In either path subtract free expansion exactly once. For increments, use the difference between two values of εᵗʰ. A different initial temperature requires a consistent initial state. Extending a thermal property table below 20 °C does not extend this mechanical model.</p></section>
+<section><h2 id="envelope">3 &nbsp; Monotonic envelope at fixed temperature</h2>
+<p>Let s be the stress magnitude and restore the sign of εᵐ at the end. For positive stiffness set xₚ = P/Eₜ. The elastic branch has s = Eₜ x through xₚ. To describe the transition up to x = 0.02, define d = 0.02 − xₚ and g = (Y − P)/(Eₜ d). For 0 &lt; g &lt; 1/2 set r = g/√(1 − 2g), u = (x − xₚ)/d and z = u(2 − u).</p><div class="eq" id="eq-6.5"><span>s = P + Eₜ d r z / (√(r² + z) + r)</span><a href="#eq-6.5" aria-label="Equation 6.5">(6.5)</a></div><p class="basis" data-for="6.5">Algebraic rearrangement of the transition branch &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><div class="eq" id="eq-6.6"><span>ds/dx = Eₜ r (1 − u) / √(r² + z)</span><a href="#eq-6.6" aria-label="Equation 6.6">(6.6)</a></div><p class="basis" data-for="6.6">Derivative of guide Eq. (6.5) at fixed temperature &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><p>These are the rationalized ellipse and its derivative at constant temperature. Its end slopes are Eₜ and zero. If Y = P, skip the transition. The plateau holds s = Y through x = 0.15. For 0.15 &lt; x &lt; 0.20 the descending segment is</p><div class="eq" id="eq-6.7"><span>s = Y (0.20 − x) / 0.05</span><a href="#eq-6.7" aria-label="Equation 6.7">(6.7)</a></div><p class="basis" data-for="6.7">Linear descending branch of the envelope &nbsp;<a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><p>At x = 0.20 the envelope returns zero stress without a tangent. Larger strains are rejected. At 1200 °C the envelope has zero stiffness. The steel history update has a separate domain, including nondecreasing temperature up to 1100 °C and a mechanical strain magnitude at most 0.15. A single envelope evaluation cannot reconstruct unloading or residual deformation.</p></section>
+<section><h2 id="check">4 &nbsp; Check the reference state and transition tangent</h2>
+<p>Use an illustrative steel at 600 °C. Check free expansion, stress symmetry and a centered difference strictly inside the transition. The example tests a material point only.</p><pre><code class="python">from math import isclose
+from firestructpy.materials.steel import (
+    SteelEnvelope, thermal_strain,
+)
+
+law = SteelEnvelope(fy20=355e6, E20=210e9)
+T = 600.
+p = law.properties(T)
+free = thermal_strain(T)
+assert thermal_strain(20.) == 0.
+assert isclose(free, 0.0083984, abs_tol=1e-14)
+assert thermal_strain(750.) == thermal_strain(860.) == .011
+assert isclose(thermal_strain(900.), .0118)
+assert law.evaluate(free - free, T).stress == 0.
+
+x = (p.ep + .02) / 2
+response = law.evaluate(x, T)
+assert response.branch == &quot;transition&quot;
+assert p.fp &lt; response.stress &lt; p.fy
+assert isclose(law.evaluate(-x, T).stress, -response.stress)
+h = 1e-7
+s1 = law.evaluate(x + h, T).stress
+s0 = law.evaluate(x - h, T).stress
+assert isclose((s1 - s0)/(2*h), response.tangent, rel_tol=1e-7)
+assert law.evaluate(.02, T).stress == p.fy
+assert law.evaluate(.20, T).tangent is None</code></pre></section>
+
+<h2 id="sources">References</h2>
+<p>Equation numbers on this page belong to this guide. Bracketed links below each equation identify its sources. Follow a guide equation link to return. Locators in the bibliography refer to the original works.</p>
+<ol class="refs"><li id="ref-1">CEN (2005). <i>EN 1993-1-2, Eurocode 3 — Design of steel structures, Part 1-2, General rules — Structural fire design</i>. Section 3.2.1, Table 3.1 and Fig. 3.1. Baseline for the reduction factors and the stress–strain envelope. <span class="backlinks">Guide equations <a href="#eq-6.1">(6.1)</a> <a href="#eq-6.5">(6.5)</a> <a href="#eq-6.6">(6.6)</a> <a href="#eq-6.7">(6.7)</a></span></li>
+<li id="ref-2"><a href="https://knowledge.bsigroup.com/products/eurocode-3-design-of-steel-structures-structural-fire-design">BSI (2024).</a> <i>BS EN 1993-1-2, Eurocode 3 — Design of steel structures — Structural fire design</i>. Section 5.3.1.1, Tables 5.2 and 5.3 and Fig. 5.3. Section 5.3.1.2, Eqs. (5.7)–(5.9) for thermal elongation. <span class="backlinks">Guide equations <a href="#eq-6.1">(6.1)</a> <a href="#eq-6.2">(6.2)</a> <a href="#eq-6.3">(6.3)</a> <a href="#eq-6.4">(6.4)</a> <a href="#eq-6.5">(6.5)</a> <a href="#eq-6.6">(6.6)</a> <a href="#eq-6.7">(6.7)</a></span></li></ol>
+<p><a href="implementation.html#chapter-6">Source files and example versions for Chapter 6</a></p>
+<p class="scope">These checks address the stated equations only. Experimental validation is unassigned and production use is on hold.</p>
+</article>
+<footer><a href="cavity.html">‹ Previous topic</a><a href="#top">Back to top</a><a href="opening.html">Next topic ›</a></footer>
+</main></div></body></html>
