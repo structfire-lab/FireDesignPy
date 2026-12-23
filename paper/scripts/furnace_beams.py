@@ -10,7 +10,7 @@ Temperature inputs (lower flange, web, upper flange; uniform along the span)
   measured_mean_uniform       measured section mean, no deviations
 
 usage:
-  python furnace_beams.py --cases audit.json --model wk_steel_span.py --model-short wk_steel_span_4m.py \
+  python furnace_beams.py --cases cases.json --model wk_steel_span.py --model-short wk_steel_span_4m.py \
          --temperatures DIR --out DIR [--only WK12]
 DIR of --temperatures holds <test>_<input>_thermal.csv with time (s) and the three temperatures (deg C).
 --model-short is the model in which the two end elements stay at the initial temperature (heated length 4.0 m).
@@ -80,8 +80,14 @@ def solve(job):
     x = np.array(s["load_points_mm"].split(";"), float) * 1e-3
     q = np.array(s["load_values_N"].split(";"), float)
     dead = raw["dead"] * 1000
-    model, (left, mid, right) = lib.build_span(section, 4.5, x, q, dead, subdivisions=1)
+    model, (left, mid, right) = lib.build_span(
+        section, 4.5, x, q, dead, subdivisions=a.get("subdivisions", 1)
+    )
     ids = model.domain.groups[0].element_ids
+    if short and set(ids) != {f"B{i}" for i in range(8)}:
+        raise ValueError("Expected two unheated end elements and six heated elements")
+    if a.get("wk09_sensitivity") and len(ids) != (8 if short else 12):
+        raise ValueError("Unexpected WK09 mesh")
     t, field = temperatures(a["temperatures"], record, test, name)
     field = field.copy()
     field[0] = ambient
@@ -127,6 +133,7 @@ def solve(job):
     key = (
         f"{test}_{name}"
         + ("_heated4m" if short else "")
+        + ("_elements12" if a.get("subdivisions") == 2 else "")
         + ("" if strength == 1 else f"_fy{strength}")
     )
     np.savetxt(
@@ -151,6 +158,12 @@ def solve(job):
 
 
 def jobs(a):
+    if a.get("wk09_sensitivity"):
+        if a["wk09_sensitivity"] in ("both", "heated4m"):
+            yield a, "WK09", "observed", True, 1, 1185
+        if a["wk09_sensitivity"] in ("both", "elements12"):
+            yield dict(a, subdivisions=2), "WK09", "observed", False, 1, 1185
+        return
     mixed = (
         "measured_mean_calc_diff",
         "calc_mean_measured_diff",
@@ -177,7 +190,25 @@ if __name__ == "__main__":
     p.add_argument("--model-short")
     p.add_argument("--only", choices=("WK09", "WK12"))
     p.add_argument("--workers", type=int, default=4)
+    p.add_argument(
+        "--wk09-sensitivity",
+        nargs="?",
+        const="both",
+        choices=("both", "heated4m", "elements12"),
+        help="Run observed-field WK09 checks separately. The elements12 option bisects each original element.",
+    )
     a = vars(p.parse_args())
+    if a["wk09_sensitivity"] and (
+        (a["wk09_sensitivity"] != "elements12" and not a["model_short"])
+        or a["only"] == "WK12"
+    ):
+        p.error("Select WK09 and provide --model-short for the 4 m run")
+    if (
+        a["wk09_sensitivity"]
+        and Path(a["out"]).exists()
+        and any(Path(a["out"]).iterdir())
+    ):
+        p.error("Use an empty sensitivity directory to preserve the baseline summary")
     Path(a["out"]).mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(a.pop("workers")) as pool:
         rows = list(pool.map(solve, list(jobs(a))))

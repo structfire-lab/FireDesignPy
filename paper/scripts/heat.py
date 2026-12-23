@@ -11,7 +11,7 @@ from firethermalpy.materials import code_table, concrete, steel
 from mesh import build, factors
 
 
-def run(item):
+def run(item, *, sample=None):
     folder, root, tag = item
     r = next(
         r
@@ -72,6 +72,8 @@ def run(item):
             thermal = ft.ThermalSolver(mesh, mat, ft.RobinRadiation(f, f, 25.0, e))
         fields, ledger = thermal.solve(ambient, times, 3.0)
         assert len(ledger) == int(t[-1]) // 3
+        if sample is not None:
+            return sample(mesh, times, fields)
         area = mesh.tri_area_m2
         weights = np.bincount(layer, area)[:28]
         convert = np.eye(3)[np.repeat(np.arange(3), [3, 22, 3])].T * weights
