@@ -24,6 +24,18 @@ For region areas $a_k$ and temperatures $T_k$, let $\bar T=\sum a_kT_k/\sum a_k$
 
 Sheet 12a note (a) refers to Sheet 84 and Sheet 84 note (a) refers back to test 12 [14]. The records do not identify a shared heat number or coupon location. Divide the applied stress at 2% mechanical strain by 267 MPa and scale the flange and web yield strengths separately. Use linear interpolation between observations at a single nominal heating rate. Connect to the reference curve at 400 °C below the observations and at 1,000, 900 or 700 °C above them for 5, 10 or 20 °C/min, respectively. These bridges are assumptions. Other properties retain the reference model [5–7].
 
+### Temperatures at the displacement limit
+
+Find the first pair of accepted displacements bracketing −150 mm relative to the preloaded state. Interpolate time linearly between those steps, then interpolate the applied region temperatures at that time. The lower flange column is the value used in Tables 4 and 5. A blank crossing indicates that the history did not reach the limit. The reported temperatures are derived values, including cases driven by measured regional inputs. These rows describe structural predictions. The experimental rows of the tables require the original records [14].
+
+The two additional WK09 runs both prescribe measured regional temperatures. One inserts nodes 0.25 m from each end and holds the two outer elements at the initial temperature. The other heats the entire span and bisects each of the six original elements (subdivisions = 2). Both retain the loads at the original nodes. The shorter exposure and finer discretization are separate changes.
+
+### WK09 thermocouples
+
+Project the eleven sensor locations [14, Sheets 9a and 9b] onto the same two-dimensional section. Let B and D denote flange width and section depth, and let t denote flange thickness. Transverse position is measured from the web centerline and height from the bottom surface. F1, F2 and F4 use (B/4, t/2), F6 and F7 use (−B/4, t/2), W1–W4 use (0, D/2), and F3 and F5 use (B/4, D−t/2). Interpolate nodal temperatures with triangle shape functions at each recorded time. Sensors at different span positions remain distinct observations even when their projections coincide.
+
+The pooled mean absolute error (MAE) averages 99 absolute differences between predicted and measured temperatures. For a regional MAE, first average the signed differences over the sensors in that region at each time. Then average the nine absolute values. Thus the pooled MAE cannot be reconstructed by weighting the three regional MAEs. Numerical temperature differences in °C have the same magnitude in K.
+
 ## Errors and stopping rules
 
 Use negative downward displacement relative to the loaded state. With prediction $u_j$ and sign-aligned observation $v_j$ at $n$ common readings, $e_j=u_j-v_j$. Report mean signed error $\sum e_j/n$, MAE $\sum |e_j|/n$, RMSE $\sqrt{\sum e_j^2/n}$ or maximum absolute error $\max |e_j|$ as labeled. A positive signed displacement error indicates less downward movement. The first −150 mm crossing is linearly interpolated between accepted steps. It is a comparison threshold. The seven-reading MAE is blank if the history ends early.

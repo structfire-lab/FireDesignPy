@@ -17,6 +17,7 @@ def compare(ref, new):
         raise ValueError(f"Missing records or different columns in {new}")
     out = {}
     exact = {
+        "n",
         "station",
         "increments",
         "time_s",
@@ -54,9 +55,14 @@ def compare(ref, new):
 if __name__ == "__main__":
     base = Path(__file__).resolve().parents[1] / "results"
     run = Path(sys.argv[1])
+    extra = {"sensitivity", "thermocouple_errors.csv", "limit_temperatures.csv"}
+    if "--extra-only" in sys.argv and "--open-only" in sys.argv:
+        raise ValueError("Choose one comparison subset")
     for file in sorted(base.rglob("*.csv")):
         rel = file.relative_to(base)
-        if "--open-only" in sys.argv and rel.parts[0] in {
+        if "--extra-only" in sys.argv and rel.parts[0] not in extra:
+            continue
+        if "--open-only" in sys.argv and rel.parts[0] in extra | {
             "beam",
             "thermal",
             "coupon",
