@@ -1,3 +1,0 @@
-case,status,time_at_limit_min,displacement_12min_mm,readings,mae_mm,mean_signed_error_mm
-WK09_observed_heated4m,REACHED,20.474103930502494,-31.162036546653653,4,1.260739695685602,-1.0054628032745767
-WK09_observed_elements12,REACHED,20.44641378116336,-31.53293994446274,4,1.32263297970988,-1.201890923619322
