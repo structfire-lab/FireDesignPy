@@ -1,10 +1,10 @@
 # Temperature fields and steel beam response in fire
 
-This directory accompanies *Effects of Temperature Field Representation on the Predicted Response of Steel Beams in Fire*. The entries below reproduce calculations. The reference measurements remain with their publishers. No design acceptance or product certification is implied.
+These examples show how the temperature distribution across a steel beam affects its predicted response in fire. The reference measurements remain with their publishers. No design acceptance or product certification is implied.
 
 ## Reproduce from a checkout
 
-Run from the repository root in a new Python 3.12 environment with assertions enabled. The source revision for the installed engine is `cbbffe0475030fc2c06fddcf9da7cdf6610c37d7`. The study uses the example files from `67629feaa0d2ee517f504ac6d7400f03d29adcde`. Use a new sibling directory for each run. The installer requires access to the package index or an equivalent local wheel cache.
+Run from the repository root in a new Python 3.12 environment with assertions enabled. The source revision for the installed engine is `cbbffe0475030fc2c06fddcf9da7cdf6610c37d7`. Use the example files from `67629feaa0d2ee517f504ac6d7400f03d29adcde`. Use a new sibling directory for each run. The installer requires access to the package index or an equivalent local wheel cache.
 
 ```sh
 python -m pip install firedesignpy==0.1.0rc3 structdesignpy==0.1.0rc7 numpy==2.3.5 scipy==1.18.1 shapely==2.1.2
@@ -26,7 +26,7 @@ python -B paper/scripts/strength.py ../data ../run/thermal ../run/coupon
 python -B paper/scripts/summary.py ../data ../run/coupon
 ```
 
-The strength driver creates a separate scratch copy of the installed firestructpy package. It admits the study material class at three type checks in sections/fiber2d.py. It never writes to the installed package. Rate 0 is the reference-law control. Keep the scratch copy separate from import paths and from distributed outputs. Section and furnace calculations can take several minutes.
+The strength driver creates a separate scratch copy of the installed firestructpy package. It admits the example material class at three type checks in sections/fiber2d.py. It never writes to the installed package. Rate 0 is the reference-law control. Keep the scratch copy separate from import paths and from distributed outputs. Section and furnace calculations can take several minutes.
 
 Run `python -B paper/scripts/compare.py ../run --open-only` after the first group. Drop `--open-only` after the complete run including the additional furnace checks below. This checks table structure and reports the largest absolute differences by column. Check the printed mesh tests separately against results/mesh_transfer.txt. Machine differences in floating-point results do not define validation limits.
 
@@ -45,24 +45,24 @@ To run only the two-way subdivision, use `--wk09-sensitivity elements12`. Use `-
 
 The thermocouple driver repeats three heat solves to sample the nodal fields. It writes aggregate errors only. The three region averages saved by the first heat run cannot recover local temperatures. The full comparison includes these additional files. The open-only comparison requires no external data.
 
-## Map to the paper
+## Calculation files and results
 
-All paths below are relative to this directory. Figure 1 is schematic. Experimental traces, reference tables and paper artwork are excluded. The CSV files contain calculated results or aggregate errors. Each temperature CSV under results/thermal contains calculated temperatures only. In beam file names, observed denotes the input to a calculation.
+All paths below are relative to this directory. Experimental traces and reference tables are excluded. The CSV files contain calculated results or aggregate errors. Each temperature CSV under results/thermal contains calculated temperatures only. In beam file names, observed denotes the input to a calculation.
 
-| Item | Driver and scope | Computed output |
+| Calculation | Driver and scope | Computed output |
 |---|---|---|
-| Fig. 2 | scripts/mesh_transfer.py, common subdivision and expected rejections | results/mesh_transfer.txt |
-| Fig. 3 | scripts/transfer_check.py and time_steps.py, release example | results/transfer.csv and steps.csv |
-| Figs. 4–5 | scripts/sections.py, twelve stations, two profiles, three step counts | results/sections.csv, 72 rows |
-| Tables 1–2 | templates, scripts/mesh.py and wk_steel_span.py | geometry from source, mesh counts printed by heat.py |
-| Fig. 6 and Table 3 | scripts/heat.py and furnace_beams.py, release engines with study drivers | results/beam/summary.csv and histories |
-| Fig. 7 | heat.py, mesh.py and open_heating.py, research exchange boundary | results/thermal/ |
-| Fig. 8 and Table 4 | furnace_beams.py and both span scripts, numerical contrasts | results/beam/ including heated4m and fy cases |
-| Fig. 9 and Table 5 | factors.py, coupon.py, strength.py and summary.py, research substitution | results/coupon/summary.csv and eight tail histories |
-| Section 3.4 | thermocouple_errors.py, 11 positions at nine times per exposure model | results/thermocouple_errors.csv |
-| Section 3.6 | furnace_beams.py --wk09-sensitivity, central 4.0 m heating and a separate full-span mesh refinement | results/sensitivity/ |
-| Tables 4 and 5 | temperature_summary.py, steel temperatures at the first downward 150 mm crossing | results/limit_temperatures.csv |
-| Section 4.3 | scripts/bench.py, thermal.py and beam_and_bar.py | results/bench/ including rejected steps |
+| Mesh transfer | scripts/mesh_transfer.py, common subdivision and expected rejections | results/mesh_transfer.txt |
+| Time stepping | scripts/transfer_check.py and time_steps.py, release example | results/transfer.csv and steps.csv |
+| Section profiles | scripts/sections.py, twelve stations, two profiles, three step counts | results/sections.csv, 72 rows |
+| Beam geometry | templates, scripts/mesh.py and wk_steel_span.py | geometry from source, mesh counts printed by heat.py |
+| Beam response | scripts/heat.py and furnace_beams.py, release engines with example scripts | results/beam/summary.csv and histories |
+| Heat transfer | heat.py, mesh.py and open_heating.py, research exchange boundary | results/thermal/ |
+| Heated length and yield strength | furnace_beams.py and both span scripts, numerical contrasts | results/beam/ including heated4m and fy cases |
+| Steel strength | factors.py, coupon.py, strength.py and summary.py, research substitution | results/coupon/summary.csv and eight tail histories |
+| Thermocouple errors | thermocouple_errors.py, 11 positions at nine times per exposure model | results/thermocouple_errors.csv |
+| Exposure and mesh sensitivity | furnace_beams.py --wk09-sensitivity, central 4.0 m heating and a separate full-span mesh refinement | results/sensitivity/ |
+| Temperature at the displacement limit | temperature_summary.py, steel temperatures at the first downward 150 mm crossing | results/limit_temperatures.csv |
+| Benchmarks | scripts/bench.py, thermal.py and beam_and_bar.py | results/bench/ including rejected steps |
 
 ## Measurement inputs
 
