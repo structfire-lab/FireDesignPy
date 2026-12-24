@@ -43,7 +43,7 @@ jobs:
           from importlib.metadata import version
           import firedesign, fireexchange, firestructpy, firethermalpy, structdesignpy
 
-          assert version("structdesignpy") == "0.1.0rc7"
+          assert version("structdesignpy") == "0.1.0rc8"
           assert version("firedesignpy") == firethermalpy.__version__
           for module in (firedesign, fireexchange, firestructpy, firethermalpy, structdesignpy):
               assert Path(module.__file__).is_relative_to(sys.prefix)

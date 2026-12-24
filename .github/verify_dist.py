@@ -85,6 +85,16 @@ def verify(root, folder, name, version, count):
     for raw in (data["PKG-INFO"], metadata):
         meta = BytesParser().parsebytes(raw)
         require((meta["Name"], meta["Version"]) == (name, version), "package identity")
+        declared = project["urls"]
+        expected_urls = {f"{label}, {url}" for label, url in declared.items()}
+        actual_urls = meta.get_all("Project-URL", [])
+        require(
+            {"Documentation", "Korean manual", "Source", "Issues"} <= declared.keys()
+            and all(url.startswith("https://") for url in declared.values())
+            and len(actual_urls) == len(expected_urls)
+            and set(actual_urls) == expected_urls,
+            "project links",
+        )
         require(meta.get_all("License-Expression") == ["Apache-2.0"], "license")
         require(meta.get_all("License-File") == ["LICENSE"], "license file")
         require(
@@ -92,7 +102,7 @@ def verify(root, folder, name, version, count):
             "classifier",
         )
         require(
-            "structdesignpy==0.1.0rc7" in meta.get_all("Requires-Dist", [])
+            "structdesignpy==0.1.0rc8" in meta.get_all("Requires-Dist", [])
             if name == "firedesignpy"
             else True,
             "companion",
@@ -103,5 +113,5 @@ def verify(root, folder, name, version, count):
 
 if __name__ == "__main__":
     package = os.environ["GITHUB_REPOSITORY"].split("/")[-1].lower()
-    selected = {"structdesignpy": ("0.1.0rc7", 114), "firedesignpy": ("0.1.0rc3", 338)}
+    selected = {"structdesignpy": ("0.1.0rc8", 114), "firedesignpy": ("0.1.0rc4", 338)}
     verify(Path.cwd(), Path("dist"), package, *selected[package])

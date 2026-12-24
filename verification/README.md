@@ -1,6 +1,6 @@
 # Verification and validation
 
-Use a clean Python 3.12 environment with StructDesignPy 0.1.0rc7. Install the
+Use a clean Python 3.12 environment with StructDesignPy 0.1.0rc8. Install the
 current checkout with `python -m pip install ".[test]"` from the repository root before
 running the tests. Record the commit SHA. Version 0.1.0rc2 includes the tabulated
 storage fix covered by the three regression checks.
