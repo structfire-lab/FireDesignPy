@@ -60,7 +60,7 @@
 <pre>python -m pip install ".[test]"
 python -m pip check
 python -m examples.materials</pre>
-<p>At 600 °C, the material example returns a steel yield strength of 166.85 MPa and a concrete compressive strength of 13.5 MPa. The tube example uses separate synthetic tables.</p>
+<p>At 600 °C, the material example returns a steel yield strength of 166.85 MPa and a concrete compressive strength of 13.50 MPa. The tube example uses separate synthetic tables.</p>
 <h2 id="review">2 &nbsp; Input review</h2>
 <pre>python -m examples.protected_tube review --preview input.html</pre>
 <p>Open <code>input.html</code>. Check the local axes, four exposed faces, mesh and gas curve. The gas rises from 20 °C to 100 °C at 120 s and 250 °C at 300 s. This command only checks inputs.</p>
@@ -75,8 +75,9 @@ python -m examples.materials</pre>
 <h2 id="field">4 &nbsp; Field and fibers</h2>
 <p>Open <code>tube-results/field.html</code>. Drag the time slider or use the arrow keys. Toggle Mesh to see the triangles. Select a steel triangle to compare its three-node mean with the fiber temperature. The ring marks the corresponding point in the positive quarter.</p>
 <div class="table" role="region" aria-label="Reference results" tabindex="0"><table><thead><tr><th>Time (s)</th><th>+z face (°C)</th><th>+y face (°C)</th><th>Corner (°C)</th></tr></thead>
-<tbody><tr><td>0</td><td>20.000000</td><td>20.000000</td><td>20.000000</td></tr>
-<tr><td>300</td><td>21.265111</td><td>21.265111</td><td>21.651876</td></tr></tbody></table></div>
+<tbody><tr><td>0</td><td>20.0</td><td>20.0</td><td>20.0</td></tr>
+<tr><td>300</td><td>21.3</td><td>21.3</td><td>21.7</td></tr></tbody></table></div>
+<p class="basis">Temperatures are rounded to one decimal place. Use the values in <code>history.json</code> for numerical checks.</p>
 <p><code>history.json</code> records the three probes at 61 times. <code>fibers.json</code> contains the 210 steel targets, their source nodes and projected temperatures. The coating has no structural fibers.</p>
 <h2 id="checks">5 &nbsp; Verification</h2>
 <pre>python -m pytest -q verification</pre>

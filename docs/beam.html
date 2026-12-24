@@ -56,7 +56,7 @@ Both ends rotate freely. Compare the two supports under exactly the same heating
 <pre>python -m pip install ".[test]"
 python -m pip check
 python -m examples.beam.ambient</pre>
-<p>The installation includes StructDesignPy 0.1.0rc8. Its two elastic frame elements give a midspan displacement of −2.148453 mm and a vertical reaction of +5 kN at each support. The displacement agrees with −PL³/(48EI) for a simply supported beam.</p>
+<p>The installation includes StructDesignPy 0.1.0rc8. Its two elastic frame elements give a midspan displacement of −2.148 mm and a vertical reaction of +5.000 kN at each support. The displacement agrees with −PL³/(48EI) for a simply supported beam.</p>
 <h2 id="heat">2 &nbsp; Transfer temperatures to the beam</h2>
 <p>The initial temperature is 20 °C. The gas and radiant temperatures follow the ISO 834 curve. The top horizontal face is adiabatic. All remaining edges receive convection at 25 W/(m² K) and radiation with emissivity 0.7.</p>
 <p>The example holds conductivity at 45 W/(m K), density at 7,850 kg/m³ and specific heat at 500 J/(kg K). It uses E = 200 GPa and a thermal expansion coefficient of 12 × 10⁻⁶/K.</p>
@@ -65,13 +65,14 @@ python -m examples.beam.ambient</pre>
 python -m examples.beam verify beam-results DIGEST</pre>
 <p>Choose a new directory. Save the digest printed by the first command separately and substitute it for <code>DIGEST</code> in the second.</p>
 <h2 id="review">3 &nbsp; Inspect the response</h2>
-<p>Open <code>beam-results/beam.html</code> after verification. At time zero the load is already present. Move the time slider to 120 s. Gas temperature is about 444.5 °C. The bottom and top surface centers reach 90.23 and 63.73 °C, respectively.</p>
+<p>Open <code>beam-results/beam.html</code> after verification. At time zero the load is already present. Move the time slider to 120 s. Gas temperature is about 444.5 °C. The bottom and top surface centers reach 90.2 and 63.7 °C, respectively.</p>
 <div class="table" role="region" aria-label="Reference results" tabindex="0"><table><thead><tr><th>At 120 s</th><th>Roller</th><th>Restrained</th></tr></thead>
 <tbody><tr><td>Midspan UY (mm)</td><td>−5.522</td><td>−5.522</td></tr>
-<tr><td>Right UX (mm)</td><td>+3.678</td><td>0</td></tr>
-<tr><td>Axial force (kN)</td><td>0</td><td>−753.193</td></tr>
-<tr><td>Left horizontal reaction (kN)</td><td>0</td><td>+753.193</td></tr>
-<tr><td>Right horizontal reaction (kN)</td><td>0</td><td>−753.193</td></tr></tbody></table></div>
+<tr><td>Right UX (mm)</td><td>+3.678</td><td>0.000</td></tr>
+<tr><td>Axial force (kN)</td><td>0.000</td><td>−753.193</td></tr>
+<tr><td>Left horizontal reaction (kN)</td><td>0.000</td><td>+753.193</td></tr>
+<tr><td>Right horizontal reaction (kN)</td><td>0.000</td><td>−753.193</td></tr></tbody></table></div>
+<p class="basis">The additional deflection uses unrounded displacements. Subtracting the displayed values can change the last digit.</p>
 <p>Select <strong>Subtract initial deflection</strong> to measure the additional downward movement of 3.373 mm from the loaded starting position. The model is first order with constant stiffness. Blocking axial expansion generates compression, but axial force does not amplify bending here. Yielding, buckling and history effects are outside this example.</p>
 <h2 id="check">4 &nbsp; Verify the transfer</h2>
 <p>Let Q = ∫(T − 20) dA and S = ∫y(T − 20) dA, with y positive upward from the centroid. The tests integrate Q and S directly from the thermal nodes. With area A, second moment I and expansion coefficient α, the independent expectations are</p>
@@ -82,7 +83,7 @@ Additional midspan UY  αSL²/(8I)</pre>
 <p>These transfer checks cover all 25 snapshots. To run the complete verification suite, install the matching checkout in a clean environment with <code>python -m pip install ".[test]"</code> before running the command above. The complete suite also checks thermal records and planar section forces.</p>
 <h3>Separate heat transfer error from section integration error</h3>
 <p>Keep the time step fixed and split each triangle into four by joining edge midpoints. Split each exposed edge in two and keep the top face insulated. Then keep the mesh fixed and halve the time step. Compare the area average, the first moment S, and the restrained force and displacement at the same time.</p>
-<p>For this synthetic example, at 120 s and a 1 s step, refining from 800 to 3,200 triangles changes midspan UY by 0.00132 mm in magnitude. On the 3,200-triangle mesh, changing from a 2 s step to a 1 s step changes UY by 0.01544 mm. The transfer identities hold on both meshes. They do not establish convergence of the temperature field or agreement with a furnace test.</p>
+<p>For this synthetic example, at 120 s and a 1 s step, refining from 800 to 3,200 triangles changes midspan UY by 1.32 µm in magnitude. On the 3,200-triangle mesh, changing from a 2 s step to a 1 s step changes UY by 15.44 µm. The transfer identities hold on both meshes. They do not establish convergence of the temperature field or agreement with a furnace test.</p>
 <h2 id="files">5 &nbsp; Read the result files</h2>
 <p>The tube and beam examples share a file manifest. Keep its SHA-256 with the run record. The verifier checks file integrity. It cannot assess physical assumptions.</p>
 <p><code>beam.json</code> uses <code>fdpy.elastic-beam/1</code>. It records package versions, section properties, the ambient solution and time samples. Each sample pairs <code>roller</code> and <code>restrained</code> results. <code>history.csv</code> contains one row per time and support case. Join on both <code>time_s</code> and <code>support</code>.</p>
@@ -96,11 +97,11 @@ Additional midspan UY  αSL²/(8I)</pre>
 <pre>python -m examples.results.heated_cantilever</pre>
 <p>This separate example starts at 20 °C. A 2 m cantilever carries a downward 1 kN tip load. Only the bottom face exchanges heat with the gas. Match the three nodal temperatures of each triangle to its fiber by ID, then compare their mean with the accepted material temperature at three stations.</p>
 <div class="table" role="region" aria-label="Cantilever response" tabindex="0"><table><thead><tr><th>Time (s)</th><th>Fiber range (°C)</th><th>Tip UY (mm)</th></tr></thead>
-<tbody><tr><td>0</td><td>20.000–20.000</td><td>−0.468750</td></tr>
-<tr><td>30</td><td>20.035–21.751</td><td>−0.094089</td></tr>
-<tr><td>60</td><td>20.131–23.236</td><td>+0.219419</td></tr>
-<tr><td>90</td><td>20.283–24.555</td><td>+0.486537</td></tr>
-<tr><td>120</td><td>20.489–25.755</td><td>+0.715995</td></tr></tbody></table></div>
+<tbody><tr><td>0</td><td>20.0–20.0</td><td>−0.469</td></tr>
+<tr><td>30</td><td>20.0–21.8</td><td>−0.094</td></tr>
+<tr><td>60</td><td>20.1–23.2</td><td>+0.219</td></tr>
+<tr><td>90</td><td>20.3–24.6</td><td>+0.487</td></tr>
+<tr><td>120</td><td>20.5–25.8</td><td>+0.716</td></tr></tbody></table></div>
 <p>Positive UY points up. The hotter bottom expands more than the top. The eight centroid fibers overpredict the initial deflection magnitude by 20% compared with the continuous rectangle. See the <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/docs/HEATED_CANTILEVER.md">section inertia and force checks</a> before using a finer mesh.</p>
 <p>Study the limiting cases in the Theory Guide. Compare <a href="restraint.html">axial restraint</a>, <a href="gradient.html">thermal curvature</a> and <a href="subframe.html">flexible frame restraint</a>. These linear examples use their own geometry and prescribed temperatures.</p>
 <p>Continue to <a href="paths.html">thermal restraint and load order</a> to compare linear and corotational geometry and to unload a heated frame.</p>

@@ -30,7 +30,7 @@
 <p><strong>Constant</strong> uses 12 × 10⁻⁶ K⁻¹ and the reference modulus. <strong>Expansion</strong> changes only the free strain. <strong>Elastic</strong> also changes the modulus. These three elastic extrapolations can exceed the yield strength. <strong>History</strong> uses the inelastic point update. In this monotonic case, the history and envelope give the same stress at the sampled temperatures. The first sampled nonzero accumulated plastic strain occurs at 160 °C.</p>
 <p>See <a href="heated-steel.html#eq-6.1">reduction factors</a>, <a href="heated-steel.html#eq-6.2">free strain</a>, <a href="restraint.html#eq-11.2">compatibility</a> and <a href="history.html#eq-9.2">material history</a> [1, 2].</p>
 <h2 id="beam">2 &nbsp; Include the change in geometry</h2>
-<p>Fix both ends of a 4 m beam split at midspan. Ramp a downward point load to 10 kN over 30 s, then hold the load and heat the beam uniformly to 100 °C over 30 s. All fibers stay elastic. The linear geometry gives −0.166667 mm at 60 s. The corotational model gives −0.172404 mm. Compression increases the downward displacement magnitude by 3.44% for these two elements.</p>
+<p>Fix both ends of a 4 m beam split at midspan. Ramp a downward point load to 10 kN over 30 s, then hold the load and heat the beam uniformly to 100 °C over 30 s. All fibers stay elastic. The linear geometry gives −0.167 mm at 60 s. The corotational model gives −0.172 mm. Compression increases the downward displacement magnitude by 3.44% (using unrounded displacements) for these two elements.</p>
 <p>Symmetry keeps each end rotation at zero. The current half-chord length ℓ is the hypotenuse formed by the half-span a and vertical displacement v. The rotation relative to the chord has magnitude |atan(v/a)|. Differentiate the sum of the two half-beam strain energies to check the vertical equilibrium independently [3, 4].</p>
 <div class="eq" id="eq-V1"><span>N = EA [(ℓ − a)/a − εᵗʰ]</span><a href="#eq-V1">(V1)</a></div>
 <p class="basis">Axial force in one half of the beam [1, 2, 3]</p>
@@ -53,9 +53,9 @@
 <p>Each phase lasts 30 s with 3 s increments. The heating phase raises the beam temperature linearly from 20 °C to its target. The load phase ramps from zero to the specified peak. For the pulse, reach 400 kN at 15 s into the load phase and unload to 100 kN over the next 15 s. Hold the first phase’s final value throughout the second phase.</p>
 <div class="table" style="clear:both"><table><caption>Final midspan displacement (mm)</caption>
 <thead><tr><th>Temperature</th><th>Peak → end (kN)</th><th>Load first</th><th>Heat first</th></tr></thead>
-<tbody><tr><td>100 °C</td><td>10 → 10</td><td>+0.411577</td><td>+0.411577</td></tr>
-<tr><td>500 °C</td><td>400 → 400</td><td>−15.424353</td><td>−15.424353</td></tr>
-<tr><td>500 °C</td><td>400 → 100</td><td>+1.040950</td><td>−1.964087</td></tr></tbody></table></div>
+<tbody><tr><td>100 °C</td><td>10 → 10</td><td>+0.412</td><td>+0.412</td></tr>
+<tr><td>500 °C</td><td>400 → 400</td><td>−15.424</td><td>−15.424</td></tr>
+<tr><td>500 °C</td><td>400 → 100</td><td>+1.041</td><td>−1.964</td></tr></tbody></table></div>
 <figure style="float:none;width:100%;max-width:600px;margin:14px 0"><svg viewBox="0 0 525 290" role="img" aria-label="Pulse paths. Load first ends above zero. Heat first reaches minus 15.42 mm and ends below zero."><g fill="#294152" font-size="13">
 <path stroke="#234f78" stroke-width="2" d="M63 14H94"/><text x="100" y="19">Load first</text>
 <path stroke="#ab4520" stroke-width="2" stroke-dasharray="6 3" d="M218 14H249"/><text x="255" y="19">Heat first</text>

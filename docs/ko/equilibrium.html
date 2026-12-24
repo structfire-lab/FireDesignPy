@@ -124,11 +124,11 @@
 <section><h2 id="reaction">3   현재 형상에서 모멘트 검산</h2>
 <p>구속된 행의 내력에서 외력을 빼 지점반력을 구한다. 자유좌표 잔차는 합산하지 않는다. L = 2 m, W = 1 kN이고 현재 수평 지레팔은 L + uₓ이다. 반시계 방향을 양으로 둔다.</p><div class="eq" id="eq-10.4"><span>Rₓ = 0,   Rᵧ = W,   M<sub>A</sub> = W (L + uₓ)</span><a href="#eq-10.4" aria-label="식 10.4">(10.4)</a></div><p class="basis" data-for="10.4">현재 지레팔에 의한 캔틸레버 평형 <a href="#ref-3">[3]</a></p><details class="symbols" data-eq="10.4" open><summary>기호와 단위 (10.4)</summary><dl><dt>Rₓ, Rᵧ, W</dt><dd>x·y 양의 방향 지점반력과 하향 하중 크기(N)</dd><dt>M<sub>A</sub>, L, uₓ</dt><dd>반시계 고정단 모멘트(N·m), 기준 길이와 끝단 수평 이동량(m)</dd></dl></details><p>중간 분포하중이 없고 정모멘트를 양으로 두면 현재 현 중앙의 단면모멘트는 −Mₐ/2이다. 이 예제의 수직반력은 가열 중에도 1 kN이다.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>시간(s)</th><th>끝단 변위(mm)</th><th>지점모멘트(N·m)</th></tr></thead><tbody>
-<tr><td>0</td><td>−0.468750</td><td>2000.000</td></tr>
-<tr><td>30</td><td>−0.094089</td><td>2000.016</td></tr>
-<tr><td>60</td><td>+0.219419</td><td>2000.031</td></tr>
-<tr><td>90</td><td>+0.486537</td><td>2000.047</td></tr>
-<tr><td>120</td><td>+0.715995</td><td>2000.063</td></tr></tbody></table></div>
+<tr><td>0</td><td>−0.469</td><td>2000.000</td></tr>
+<tr><td>30</td><td>−0.094</td><td>2000.016</td></tr>
+<tr><td>60</td><td>+0.219</td><td>2000.031</td></tr>
+<tr><td>90</td><td>+0.487</td><td>2000.047</td></tr>
+<tr><td>120</td><td>+0.716</td><td>2000.063</td></tr></tbody></table></div>
 <p>무재하 위치를 원점으로 한다. 120초에서 끝단은 선가력 직후보다 약 1.185 mm 상승했다. 변위 부호가 바뀐 정확한 시각은 두 표본 사이에 있어 확정할 수 없다.</p></section>
 <h3 id="convergence">가열 골조의 수렴 판정</h3>
 <p>평면 파이버 해석의 <code>NonlinearAnalysis.advance</code>는 힘 잔차와 다음 변위 보정량을 함께 검사한다. 먼저 외력과 힘 잔차를 독립 자유도에 투영한다. 이때 힘은 그대로 두고 모멘트는 가장 긴 부재의 기준 길이로 나누어 힘 단위(N)로 환산한다.</p>

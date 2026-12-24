@@ -30,7 +30,7 @@
 <p>상수 모델은 12 × 10⁻⁶ K⁻¹와 기준 탄성계수를 쓴다. 팽창 모델은 자유변형률만 바꾸고 탄성 모델은 탄성계수도 바꾼다. 세 탄성 외삽은 항복강도를 넘을 수 있다. 이력 모델은 비탄성 갱신을 거치며 이 단조 경로에서는 포락선과 일치한다. 처음 누적 소성변형률이 관측된 표본은 160 °C이다.</p>
 <p>저감계수, 자유열변형률, 적합조건 및 재료 이력을 함께 확인한다. <a href="heated-steel.html#eq-6.1">저감계수</a> <a href="heated-steel.html#eq-6.2">자유변형률</a> <a href="restraint.html#eq-11.2">적합조건</a> <a href="history.html#eq-9.2">재료 이력</a></p>
 <h2 id="beam">2   변형된 형상 고려</h2>
-<p>4 m 보를 중앙에서 둘로 나누고 양단을 고정한다. 30초 동안 하향 집중하중을 10 kN까지 늘린 뒤 유지하며 다음 30초간 100 °C까지 균일 가열한다. 모두 탄성 범위이다. 60초의 선형 기하 해는 −0.166667 mm, Corotational 정식화는 −0.172404 mm이다. 압축으로 하향 변위가 3.44% 커졌다.</p>
+<p>4 m 보를 중앙에서 둘로 나누고 양단을 고정한다. 30초 동안 하향 집중하중을 10 kN까지 늘린 뒤 유지하며 다음 30초간 100 °C까지 균일 가열한다. 모두 탄성 범위이다. 60초의 선형 기하 해는 −0.167 mm, Corotational 정식화는 −0.172 mm이다. 압축으로 하향 변위가 3.44% (반올림 전 변위 기준) 커졌다.</p>
 <p>대칭이므로 양단 회전은 0이다. 현재 반현 길이 ℓ은 반경간 a와 수직변위 v가 만드는 빗변이다. 현에 대한 상대회전의 크기는 |atan(v/a)|이다. 양쪽 변형에너지의 합을 미분해 수직 평형을 독립 검산한다.</p>
 <div class="eq" id="eq-V1"><span>N = EA [(ℓ − a)/a − εᵗʰ]</span><a href="#eq-V1">(V1)</a></div>
 <p class="basis">보 절반의 축력</p>
@@ -53,9 +53,9 @@
 <p>각 구간은 30초, 증분은 3초이다. 가열 시 20 °C에서 목표 온도까지 선형 증가시킨다. 펄스 재하 시 15초 동안 400 kN까지 올렸다가 남은 15초 동안 100 kN까지 제하한다. 두 번째 구간 동안 첫 구간의 종료값은 유지한다.</p>
 <div class="table" style="clear:both"><table><caption>최종 중앙 변위(mm)</caption>
 <thead><tr><th>온도</th><th>최대 → 종료(kN)</th><th>선재하</th><th>선가열</th></tr></thead>
-<tbody><tr><td>100 °C</td><td>10 → 10</td><td>+0.411577</td><td>+0.411577</td></tr>
-<tr><td>500 °C</td><td>400 → 400</td><td>−15.424353</td><td>−15.424353</td></tr>
-<tr><td>500 °C</td><td>400 → 100</td><td>+1.040950</td><td>−1.964087</td></tr></tbody></table></div>
+<tbody><tr><td>100 °C</td><td>10 → 10</td><td>+0.412</td><td>+0.412</td></tr>
+<tr><td>500 °C</td><td>400 → 400</td><td>−15.424</td><td>−15.424</td></tr>
+<tr><td>500 °C</td><td>400 → 100</td><td>+1.041</td><td>−1.964</td></tr></tbody></table></div>
 <figure style="float:none;width:100%;max-width:600px;margin:14px 0"><svg viewBox="0 0 525 290" role="img" aria-label="Pulse paths. Load first ends above zero. Heat first reaches minus 15.42 mm and ends below zero."><g fill="#294152" font-size="13">
 <path stroke="#234f78" stroke-width="2" d="M63 14H94"></path><text x="100" y="19">선재하</text>
 <path stroke="#ab4520" stroke-width="2" stroke-dasharray="6 3" d="M218 14H249"></path><text x="255" y="19">선가열</text>
