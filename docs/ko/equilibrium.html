@@ -6,10 +6,13 @@
 <title>온도장에서 골조 평형까지 | FireDesignPy</title>
 <link rel="stylesheet" href="../manual.css">
 <link rel="stylesheet" href="../theory.css">
-<link rel="alternate" hreflang="en" href="../equilibrium.html"></head>
+<link rel="alternate" hreflang="en" href="../equilibrium.html"><link rel="stylesheet" href="../find.css">
+<script defer src="../lookup.js"></script>
+<script defer src="../find.js"></script>
+</head>
 <body id="top">
 <a class="skip" href="#main">본문으로</a>
-<header><a class="brand" href="theory.html">FireDesignPy</a><span>이론 매뉴얼</span>
+<header><a class="brand" href="theory.html"><img class="lab-mark" src="../assets/structfire-lab.png" alt="StructFire Lab" width="50" height="50">FireDesignPy</a><span>이론 매뉴얼</span>
 <a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub 저장소</a><a class="overview" href="overview.html">프로그램 구성</a><a id="language" hreflang="en" lang="en" href="../equilibrium.html">English</a></header>
 <div class="layout">
 <nav aria-label="이론 목차">
@@ -128,8 +131,9 @@
 <tr><td>120</td><td>+0.715995</td><td>2000.063</td></tr></tbody></table></div>
 <p>무재하 위치를 원점으로 한다. 120초에서 끝단은 선가력 직후보다 약 1.185 mm 상승했다. 변위 부호가 바뀐 정확한 시각은 두 표본 사이에 있어 확정할 수 없다.</p></section>
 <h3 id="convergence">가열 골조의 수렴 판정</h3>
-<p>평면 파이버 해석의 <code>NonlinearAnalysis.advance</code>는 투영한 힘 잔차와 다음 변위 보정량을 함께 검사한다. 모멘트는 가장 긴 부재의 기준 길이로 나누고 각 성분의 절댓값 중 최댓값을 쓴다. 힘 허용값은 10⁻³ N에 1 N과 척도를 적용한 외력 노름 중 큰 값의 10⁻⁹배를 더한 값이다. 외력 노름이 10 kN이면 허용값은 0.00101 N이다.</p>
-<p>변위 검사에서는 회전에 같은 길이를 곱한다. 기본 허용값은 1 m와 척도를 적용한 변위 노름의 합에 10⁻¹⁰을 곱한 값이다. 연결된 예제는 <code>strict_balance=True</code>도 사용한다. Corotational 정식화 부재와 직접 지점 조건에서 이 옵션은 자유성분과 현재 형상의 전체 평형을 10⁻⁶ N 및 10⁻⁶ N·m 기준으로 추가 검사한다.</p>
+<p>평면 파이버 해석의 <code>NonlinearAnalysis.advance</code>는 힘 잔차와 다음 변위 보정량을 함께 검사한다. 먼저 외력과 힘 잔차를 독립 자유도에 투영한다. 이때 힘은 그대로 두고 모멘트는 가장 긴 부재의 기준 길이로 나누어 힘 단위(N)로 환산한다.</p>
+<p>힘 잔차의 허용값은 <strong>환산 하중의 최대 절댓값</strong>을 기준으로 정한다. 이 값은 환산한 하중 벡터의 무한대 노름(infinity norm)이다. 기본 허용값은 1 N과 이 값 중 큰 쪽에 10⁻⁹을 곱하고 10⁻³ N을 더한 값이다. 예를 들어 환산 하중의 최대 절댓값이 10 kN이면 허용값은 0.00101 N이다. 환산한 잔차 성분의 절댓값이 모두 이 허용값 이하여야 한다.</p>
+<p>변위와 변위 보정량은 회전 성분에 같은 기준 길이를 곱해 길이 단위(m)로 환산한다. 기본 허용값은 1 m와 환산 변위의 최대 절댓값을 더한 뒤 10⁻¹⁰을 곱한 값이다. 환산한 보정량의 최대 절댓값이 이 허용값 이하여야 한다. 연결된 예제는 <code>strict_balance=True</code>도 사용한다. Corotational 정식화 부재와 직접 지점 조건에서 이 옵션은 자유성분과 현재 형상의 전체 평형을 10⁻⁶ N 및 10⁻⁶ N·m 기준으로 추가 검사한다.</p>
 <p>위 조건은 구조해석 단계에 적용한다. 시간 이산화의 영향은 가열 증분을 줄이고 같은 온도와 시각에서 변위와 반력을 대조해 별도로 확인한다. <a href="https://github.com/structfire-lab/FireDesignPy/blob/ebd95f58d325eca4f6588ce93a635677c5542772/src/firestructpy/solve/fiber_nonlinear2d.py">평면 파이버 해석 코드</a>에서 판정식을 확인할 수 있다.</p>
 <section><h2 id="check">4   연계 예제 실행</h2>
 <p>저장소 루트에서 section-history 선택 의존성을 설치하고 아래 예제를 실행한다.</p><pre><code class="python">from math import isclose

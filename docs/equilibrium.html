@@ -6,10 +6,13 @@
 <title>From a temperature field to frame equilibrium | FireDesignPy Theory Guide</title>
 <link rel="stylesheet" href="manual.css">
 <link rel="stylesheet" href="theory.css">
-<link rel="alternate" hreflang="ko" href="ko/equilibrium.html"></head>
+<link rel="alternate" hreflang="ko" href="ko/equilibrium.html"><link rel="stylesheet" href="find.css">
+<script defer src="lookup.js"></script>
+<script defer src="find.js"></script>
+</head>
 <body id="top">
 <a class="skip" href="#main">Skip to topic</a>
-<header><a class="brand" href="theory.html">FireDesignPy</a><span>Theory Guide</span>
+<header><a class="brand" href="theory.html"><img class="lab-mark" src="assets/structfire-lab.png" alt="StructFire Lab" width="50" height="50">FireDesignPy</a><span>Theory Guide</span>
 <a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a><a class="overview" href="overview.html">Program overview</a><a id="language" hreflang="ko" lang="ko" href="ko/equilibrium.html">한국어</a></header>
 <div class="layout">
 <nav aria-label="Theory contents">
@@ -128,8 +131,9 @@
 <tr><td>120</td><td>+0.715995</td><td>2000.063</td></tr></tbody></table></div>
 <p>The displacement origin is the unloaded position. At 120 s the tip has moved up about 1.185 mm relative to preload. The sign change lies between two samples. There is no measured crossing time in this example.</p></section>
 <h3 id="convergence">How the heated frame reaches equilibrium</h3>
-<p>In the planar fiber solver, <code>NonlinearAnalysis.advance</code> checks both the projected force residual and the next displacement correction. It divides moments by the longest reference member length and uses the maximum absolute component. The force limit is 10⁻³ N plus 10⁻⁹ times the larger of 1 N and the scaled applied load norm. At 10 kN the limit is 0.00101 N.</p>
-<p>The displacement check multiplies rotations by the same length. Its default limit is 10⁻¹⁰ times the sum of 1 m and the scaled displacement norm. The linked example also enables <code>strict_balance=True</code>. With corotational members and direct supports, this option checks free components and overall balance in the current configuration to 10⁻⁶ N and 10⁻⁶ N·m.</p>
+<p>In the planar fiber solver, <code>NonlinearAnalysis.advance</code> checks both the force residual and the next displacement correction. It projects the applied load and residual vectors onto the independent degrees of freedom. It leaves force components unchanged and divides moments by the longest reference member length to express all components in newtons.</p>
+<p>The force residual limit depends on the <strong>largest absolute component of the scaled load vector</strong> (its infinity norm). By default, the solver multiplies the larger of this value and 1 N by 10⁻⁹ and adds 10⁻³ N. For example, a scaled load of 10 kN in the largest component gives a limit of 0.00101 N. Every scaled residual component must fall within this limit in absolute value.</p>
+<p>For both displacements and corrections, the solver multiplies rotations by the same reference length to express all components in meters. The default limit is 10⁻¹⁰ times the sum of 1 m and the largest absolute scaled displacement component. The largest absolute scaled correction must not exceed this limit. The linked example also enables <code>strict_balance=True</code>. With corotational members and direct supports, this option checks free components and overall balance in the current configuration to 10⁻⁶ N and 10⁻⁶ N·m.</p>
 <p>These checks apply to the structural step. Check time discretization separately by reducing the heating increment and comparing displacements and reactions at common temperatures and times. See the <a href="https://github.com/structfire-lab/FireDesignPy/blob/ebd95f58d325eca4f6588ce93a635677c5542772/src/firestructpy/solve/fiber_nonlinear2d.py">planar fiber solver</a>.</p>
 <section><h2 id="check">4 &nbsp; Run the linked example</h2>
 <p>Run from the repository root with the section-history extra installed. The example uses the existing thermal solver, temperature archive and steel section history. It independently checks each accepted fiber temperature, signed support reaction and midchord moment. The eight centroid fibers give a different initial flexural inertia than the continuous rectangle. This coarse demonstration does not establish mesh convergence or fire resistance.</p><pre><code class="python">from math import isclose
