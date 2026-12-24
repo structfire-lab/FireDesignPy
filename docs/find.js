@@ -12,9 +12,9 @@
   const [form, list] = box.children;
   const [scope, input, search, prev, next, reset, status] = form.children;
   scope.setAttribute("aria-label",word("검색 범위","Search scope"));
-  scope.add(new Option(word("국문 매뉴얼","English manual"),"manual"));
+  scope.add(new Option(word("한국어 매뉴얼","English manual"),"manual"));
   scope.add(new Option(word("현재 페이지","This page"),"page"));
-  scope.add(new Option(word("국문 + 영문","English + Korean"),"all"));
+  scope.add(new Option(word("한국어 + 영어","English + Korean"),"all"));
   input.placeholder=word("용어, 수식 기호, API 검색","Search terms, symbols, and APIs");
   input.setAttribute("aria-label",input.placeholder);
   search.textContent=word("검색","Search");prev.textContent=word("◀ 이전 절","◀ Previous section");

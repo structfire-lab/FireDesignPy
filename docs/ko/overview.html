@@ -9,7 +9,7 @@
 <div class="layout"><nav aria-label="목차"><input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">목차</label><div class="caption">프로그램 구성</div><div id="topics">
 <details open><summary>두 프로그램의 연결</summary><ol><li><a href="#flow">해석 흐름</a></li><li><a href="#roles">패키지와 모듈</a></li><li><a href="#state">온도 전달과 상태</a></li><li><a href="#check">첫 검산</a></li><li><a href="#limits">적용 범위</a></li></ol></details>
 <div class="references"><b>계산 예제</b><a href="index.html">내화피복 강관</a><a href="beam.html">가열 보</a><a href="paths.html">열구속과 재하 순서</a></div>
-<div class="references"><b>이론과 검산</b><a href="theory.html">이론 매뉴얼</a><a href="verification.html">장별 검증</a><a href="https://structfire-lab.github.io/StructDesignPy/index.html">SDPy 이론 매뉴얼 (영문)</a></div></div></nav>
+<div class="references"><b>이론과 검산</b><a href="theory.html">이론 매뉴얼</a><a href="verification.html">장별 검증</a><a href="https://structfire-lab.github.io/StructDesignPy/index.html">SDPy 이론 매뉴얼 (영어)</a></div></div></nav>
 <main id="main"><div class="trail"><span>FireDesignPy &nbsp; / &nbsp; StructDesignPy</span><span>FDPy 0.1.0rc4 · SDPy 0.1.0rc8</span></div><article>
 <h1>FireDesignPy와 StructDesignPy의 구성</h1>
 <p>상온에서 보의 처짐과 지점반력을 계산하려면 StructDesignPy(SDPy)에서 시작한다. 가열면에 따라 단면의 온도와 휨이 어떻게 달라지는지 확인하려면 FireDesignPy(FDPy)를 함께 사용한다. 열전달만 필요한 경우 단면 온도장에서 계산을 마칠 수 있다.</p>
@@ -25,7 +25,8 @@ python -m pip check</code></pre><div class="table"><table><tr><th>가져오기 �
 <p>이력 해석에서 각 시행(trial)은 직전 확정 상태(committed state)에서 시작한다. 수락 단계(accepted step)의 결과와 실패한 반복을 구분한다. 지점반력은 자유좌표 잔차와 분리하고 열변형률은 한 번만 차감한다.</p>
 <h2 id="check">4 &nbsp; 첫 검산</h2>
 <p>4.5 m 단순보의 중앙에 10 kN을 아래로 가한 뒤 가열한다. 상온 결과를 확인하고 같은 열이력에서 오른쪽 지점의 수평 구속만 변경한다.</p>
-<div class="table"><table><tr><th>시점</th><th>확인값</th><th>해석 관점</th></tr><tr><td>선가력 직후</td><td>UY = −2.148453 mm</td><td>상향 양, 양단 수직반력 각각 +5 kN</td></tr><tr><td>가열 120초</td><td>90.23 °C / 63.73 °C</td><td>하부와 상부 표면 중앙</td></tr><tr><td>선가력 이후 변화</td><td>ΔUY ≈ −3.373 mm</td><td>일정 강성 1차해석에서 두 경우의 추가 처짐은 같다. 축력은 다르다.</td></tr></table></div>
+<div class="table"><table><tr><th>시점</th><th>확인값</th><th>해석 관점</th></tr><tr><td>선가력 직후</td><td>UY = −2.148 mm</td><td>상향 양, 양단 수직반력 각각 +5.000 kN</td></tr><tr><td>가열 120초</td><td>90.2 °C / 63.7 °C</td><td>하부와 상부 표면 중앙</td></tr><tr><td>선가력 이후 변화</td><td>ΔUY ≈ −3.373 mm</td><td>일정 강성 1차해석에서 두 경우의 추가 처짐은 같다. 축력은 다르다.</td></tr></table></div>
+<p class="basis">추가 처짐은 반올림 전 변위로 계산했다. 표에 표시한 값끼리 빼면 마지막 자리가 달라질 수 있다.</p>
 <p><a href="beam.html">보 입력과 해석 명령</a> · <a href="transfer.html">온도 전달식</a> · <a href="restraint.html">축구속 검산</a></p>
 <h2 id="limits">5 &nbsp; 적용 범위</h2><p>이 값은 제공된 예제의 검산값이다. 화재저항시간이나 구조물의 안전 판정에 사용할 수 없다. 적용 전 열경계, 공간·시간 분할, 재료 이력과 지점조건을 독립 검토한다.</p>
 <p><a href="implementation.html">구현 및 문헌 연결</a> · <a href="https://github.com/structfire-lab/StructDesignPy">StructDesignPy</a></p>
