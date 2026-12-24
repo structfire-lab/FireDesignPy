@@ -100,3 +100,23 @@ header a, footer a { overflow-wrap:anywhere; }
 @media(max-width: 550px){ .sequence { grid-template-columns:1fr; gap:7px; } header .overview {margin-left:0;} }
 @media print { .sequence {break-inside:avoid;} }
 .sequence ~ .table :is(th,td) { text-align:left; }
+
+/* StructFire Lab masthead */
+header { padding: 6px 20px; background: #fff; }
+header .brand { display: inline-flex; align-items: center; gap: 11px; color: #172f57; }
+header .lab-mark { flex: none; width: 50px; height: 50px; display: block; }
+@media (max-width: 610px) {
+  header { padding: 6px 12px 9px; gap: 7px 12px; }
+  header .brand { font-size: 19px; gap: 8px; padding-right: 10px; }
+  header .brand { order: -2; flex: 1 0 calc(100% - 92px); border-right: 0; }
+  header #language { order: -1; margin-left: auto; padding: 2px 4px; border: 0; }
+  header .repo { margin-left: auto; }
+  header > span, header .overview { font-size: 12px; }
+  header .lab-mark { width: 40px; height: 40px; }
+}
+@media (max-width: 420px) {
+  header { gap: 6px 9px; }
+  header .brand { font-size: 18px; }
+  header .version { font-size: 11px; }
+}
+@media print { header { display: none; } }
