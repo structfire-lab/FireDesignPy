@@ -2,7 +2,7 @@
 
 FireDesignPy connects building fire exposure, sectional heat transfer and structural response.
 
-[Program overview](docs/overview.html) · [한국어 프로그램 구성](docs/ko/overview.html) · [한국어 예제](docs/ko/index.html) · [한국어 이론 매뉴얼](docs/ko/theory.html)
+[Program overview](https://structfire-lab.github.io/FireDesignPy/overview.html) · [한국어 프로그램 구성](https://structfire-lab.github.io/FireDesignPy/ko/overview.html) · [한국어 예제](https://structfire-lab.github.io/FireDesignPy/ko/index.html) · [한국어 이론 매뉴얼](https://structfire-lab.github.io/FireDesignPy/ko/theory.html)
 
 ## Python distribution
 
@@ -21,7 +21,13 @@ Use `importlib.metadata.version("firedesignpy")` to identify an installed combin
 
 ## Installation
 
-From this checkout, use a clean environment with Python 3.12 or later.
+Use a clean environment with Python 3.12 or later. To install this release from PyPI, run
+
+```console
+python -m pip install "firedesignpy==0.1.0rc4"
+```
+
+For a source checkout with tests, run the following commands from the repository root.
 
 ```console
 python -m pip install ".[test]"
@@ -30,11 +36,11 @@ python -m pip check
 
 ## Section histories and cuts
 
-See [section checks](docs/SECTION_CHECKS.md) for the direct thermal history, equilibrium cut forces and their limits. Run the [verification suite](verification/README.md) from the matching checkout.
+See [section checks](https://github.com/structfire-lab/FireDesignPy/blob/main/docs/SECTION_CHECKS.md) for the direct thermal history, equilibrium cut forces and their limits. Run the [verification suite](https://github.com/structfire-lab/FireDesignPy/blob/main/verification/README.md) from the matching checkout.
 
 ## Installation checks
 
-This candidate requires the matching `structdesignpy==0.1.0rc7` distribution.
+This candidate requires the matching `structdesignpy==0.1.0rc8` distribution.
 Check the installed versions with the following imports.
 
 ```python
@@ -45,8 +51,8 @@ import fireexchange
 import firestructpy
 import firethermalpy
 
-assert version("firedesignpy") == "0.1.0rc3"
-assert version("structdesignpy") == "0.1.0rc7"
+assert version("firedesignpy") == "0.1.0rc4"
+assert version("structdesignpy") == "0.1.0rc8"
 ```
 
 The thermal material functions have individual temperature ranges and modeling
@@ -73,8 +79,8 @@ python -m pytest -q verification
 Open `input.html` before solving. Use a new output directory and keep the
 printed digest separately. Open `tube-results/field.html` to examine the field,
 mesh and steel fiber temperatures. The case uses fictional inputs. See the
-[offline guide](docs/index.html) in a browser for expected results and limits,
-or read the [verification notes](verification/README.md) on GitHub.
+[example guide](https://structfire-lab.github.io/FireDesignPy/index.html) in a browser for expected results and limits,
+or read the [verification notes](https://github.com/structfire-lab/FireDesignPy/blob/main/verification/README.md) on GitHub.
 
 ## Compare a sliding support with an axial restraint
 
@@ -88,7 +94,7 @@ python -m examples.beam verify beam-results DIGEST
 ```
 
 Replace `DIGEST` with the value printed by the solve command. Open
-`beam-results/beam.html` locally. The [beam guide](docs/beam.html) explains
+`beam-results/beam.html` locally. The [beam guide](https://structfire-lab.github.io/FireDesignPy/beam.html) explains
 why the supports produce different axial forces and identical deflections
 in this first-order model. Both examples use synthetic inputs.
 
@@ -113,12 +119,12 @@ interpolation rules, sign conventions and the applicable strain limits.
 
 ## Choosing a starting point
 
-Start with the [heated beam](verification/README.md) or the
-[heated cantilever](docs/HEATED_CANTILEVER.md). Each example describes the
+Start with the [heated beam](https://github.com/structfire-lab/FireDesignPy/blob/main/verification/README.md) or the
+[heated cantilever](https://github.com/structfire-lab/FireDesignPy/blob/main/docs/HEATED_CANTILEVER.md). Each example describes the
 load, thermal field and quantities used for comparison. Record the versions
 of both distributions when reporting a result.
 
-The [research module index](docs/development/MODULE_STATUS.json) lists
+The [research module index](https://github.com/structfire-lab/FireDesignPy/blob/main/docs/development/MODULE_STATUS.json) lists
 implementation modules marked for research in this source snapshot. A module
 may support an example internally without offering a stable direct import.
 Code outside the list may also be experimental. Check the documented scope
@@ -126,9 +132,9 @@ and limitations of each example before extending it.
 
 ## Theory Guide
 
-Browse the [Theory Guide](https://structfire-lab.github.io/FireDesignPy/theory.html) or open the [local copy](docs/theory.html).
+Browse the [Theory Guide](https://structfire-lab.github.io/FireDesignPy/theory.html) or open the corresponding HTML file in your checkout.
 Each equation includes local symbol definitions, units and source links.
-Use the [verification index](docs/verification.html) to find its chapter check. The appendix records the
+Use the [verification index](https://structfire-lab.github.io/FireDesignPy/verification.html) to find its chapter check. The appendix records the
 example environment and links to the corresponding source revision.
 
 To run the examples, use the matching installed wheel from a clean
