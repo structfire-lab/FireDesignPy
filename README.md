@@ -2,6 +2,8 @@
 
 FireDesignPy connects building fire exposure, sectional heat transfer and structural response.
 
+[Program overview](docs/overview.html) · [한국어 프로그램 구성](docs/ko/overview.html) · [한국어 예제](docs/ko/index.html) · [한국어 이론 매뉴얼](docs/ko/theory.html)
+
 ## Python distribution
 
 The distribution name is `firedesignpy`. One installation provides these imports.

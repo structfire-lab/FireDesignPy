@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>삼각형 요소를 이용한 단면의 비정상 열전달 | FireDesignPy</title>
+<link rel="stylesheet" href="../manual.css">
+<link rel="stylesheet" href="../theory.css">
+<link rel="alternate" hreflang="en" href="../theory.html"></head>
+<body id="top">
+<a class="skip" href="#main">본문으로</a>
+<header><a class="brand" href="theory.html">FireDesignPy</a><span>이론 매뉴얼</span>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub 저장소</a><a class="overview" href="overview.html">프로그램 구성</a><a id="language" hreflang="en" lang="en" href="../theory.html">English</a></header>
+<div class="layout">
+<nav aria-label="이론 목차">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">목차</label>
+<div class="caption">이론 매뉴얼</div>
+<div id="topics"><details open><summary>1   삼각형 요소를 이용한 단면의 비정상 열전달</summary>
+<a class="topic" aria-current="page" href="theory.html">개요</a><ol><li><a href="theory.html#field">형상과 열전도</a></li>
+<li><a href="theory.html#storage">시간 증분과 축열</a></li>
+<li><a href="theory.html#edge">대류와 복사</a></li>
+<li><a href="theory.html#check">가열 경계의 검산</a></li>
+<li><a href="theory.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>2   절점 온도를 강재 파이버에 전달하는 방법</summary>
+<a class="topic" href="transfer.html">개요</a><ol><li><a href="transfer.html#mean">같은 삼각형의 평균온도</a></li>
+<li><a href="transfer.html#inertia">평균온도가 맞아도 휨강성이 낮아지는 이유</a></li>
+<li><a href="transfer.html#check">상온 기준값 검산</a></li>
+<li><a href="transfer.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>3   가열 중 콘크리트의 압축 거동</summary>
+<a class="topic" href="concrete.html">개요</a><ol><li><a href="concrete.html#sign">입력과 적용 범위</a></li>
+<li><a href="concrete.html#rise">상승부 응력과 초기 접선</a></li>
+<li><a href="concrete.html#check">동일 온도에서의 검산</a></li>
+<li><a href="concrete.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>4   부재 내부의 축방향 변위</summary>
+<a class="topic" href="axial.html">개요</a><ol><li><a href="axial.html#mode">운동학</a></li>
+<li><a href="axial.html#work">국부 평형과 정적 축약</a></li>
+<li><a href="axial.html#check">축강성이 일정한 경우의 검산</a></li>
+<li><a href="axial.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>5   표면 열교환과 공동 복사</summary>
+<a class="topic" href="cavity.html">개요</a><ol><li><a href="cavity.html#geometry">열을 주고받는 면</a></li>
+<li><a href="cavity.html#walls">폐쇄 공동과 열유속 부호</a></li>
+<li><a href="cavity.html#opening">가상 개구부가 있는 오목부</a></li>
+<li><a href="cavity.html#gas">열용량을 무시한 기체</a></li>
+<li><a href="cavity.html#check">정사각형 공동 검산</a></li>
+<li><a href="cavity.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>6   고온 구조용 강재</summary>
+<a class="topic" href="heated-steel.html">개요</a><ol><li><a href="heated-steel.html#properties">온도에 따른 강도와 강성</a></li>
+<li><a href="heated-steel.html#expansion">자유팽창과 기계적 변형률</a></li>
+<li><a href="heated-steel.html#envelope">일정 온도의 단조재하 포락선</a></li>
+<li><a href="heated-steel.html#check">기준 상태와 전이부 접선 검산</a></li>
+<li><a href="heated-steel.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>7   정사각형 개구부를 통한 복사</summary>
+<a class="topic" href="opening.html">개요</a><ol><li><a href="opening.html#square">형상과 형상계수</a></li>
+<li><a href="opening.html#power">흑체 벽의 열평형</a></li>
+<li><a href="opening.html#gray">조립 결과와 두 도함수 검산</a></li>
+<li><a href="opening.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>8   온도경사를 받는 비선형 파이버 단면</summary>
+<a class="topic" href="heated-section.html">개요</a><ol><li><a href="heated-section.html#strain">전체 변형률과 온도 이력</a></li>
+<li><a href="heated-section.html#tangent">단면력과 온도 고정 접선</a></li>
+<li><a href="heated-section.html#check">자유 곡률과 구속 상태 검산</a></li>
+<li><a href="heated-section.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>9   첫 가열 중 제하와 재재하</summary>
+<a class="topic" href="history.html">개요</a><ol><li><a href="history.html#state">증분 시작 상태</a></li>
+<li><a href="history.html#steel">변형률 반전 시 강재</a></li>
+<li><a href="history.html#concrete">콘크리트 압축과 개폐</a></li>
+<li><a href="history.html#check">독립 재료점 두 개의 검산</a></li>
+<li><a href="history.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>10   온도장에서 골조 평형까지</summary>
+<a class="topic" href="equilibrium.html">개요</a><ol><li><a href="equilibrium.html#transfer">열해석과 구조해석 단계 구분</a></li>
+<li><a href="equilibrium.html#balance">일정 하중에서의 평형</a></li>
+<li><a href="equilibrium.html#reaction">현재 형상에서 모멘트 검산</a></li>
+<li><a href="equilibrium.html#check">연계 예제 실행</a></li>
+<li><a href="equilibrium.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>11   자유팽창과 축방향 구속</summary>
+<a class="topic" href="restraint.html">개요</a><ol><li><a href="restraint.html#bar">열변형률 지정</a></li>
+<li><a href="restraint.html#balance">양쪽 극한 조건 검산</a></li>
+<li><a href="restraint.html#check">설치 패키지 검산</a></li>
+<li><a href="restraint.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>12   열곡률과 휨 구속</summary>
+<a class="topic" href="gradient.html">개요</a><ol><li><a href="gradient.html#field">두 파이버의 자유열변형률</a></li>
+<li><a href="gradient.html#bend">휨을 허용하거나 구속하는 경우</a></li>
+<li><a href="gradient.html#check">설치 패키지 검산</a></li>
+<li><a href="gradient.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>13   보·기둥 부분골조의 열팽창 구속</summary>
+<a class="topic" href="subframe.html">개요</a><ol><li><a href="subframe.html#model">접합 절점 분리</a></li>
+<li><a href="subframe.html#reduce">수직변위와 회전각 소거</a></li>
+<li><a href="subframe.html#work">반력과 에너지 비교</a></li>
+<li><a href="subframe.html#check">설치 패키지 검산</a></li>
+<li><a href="subframe.html#sources">참고문헌</a></li>
+</ol></details>
+
+<div class="references"><b>예제 매뉴얼</b><a href="index.html">내화피복 강관</a><a href="beam.html">가열 강재 보</a><b>검증</b><a href="verification.html#ch-1">이 장의 검증</a><b>부록</b>
+<a href="implementation.html#chapter-1">소스 코드와 버전</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="theory.html">이론 매뉴얼</a>   /   제1장</div><a href="transfer.html">다음 항목 ›</a></div>
+<article>
+<h1>삼각형 요소를 이용한 단면의 비정상 열전달</h1>
+<p>절점 온도 변화로부터 부재 단위 길이당 저장되는 열량을 계산한다. 3절점 삼각형에 후진 오일러법을 적용한 한 증분을 살펴본다.</p>
+<section><h2 id="field">1   형상과 열전도</h2>
+<figure><svg viewBox="0 0 250 140" role="img" aria-label="Triangle with two heated edge nodes">
+<g stroke="#34566e" stroke-width="1.6" fill="none"><path fill="#e8f0f4" d="M30 101 L211 101 69 19 Z"></path>
+<path stroke="#b44b26" stroke-width="3" d="M30 101 H211"></path>
+<path stroke="#b44b26" d="M80 128v-21l-4 6m4-6 4 6 M126 128v-21l-4 6m4-6 4 6 M172 128v-21l-4 6m4-6 4 6"></path>
+<circle cx="103.33" cy="73.67" r="3" fill="#34566e"></circle><g font-size="12" fill="#2d485d" stroke="none"><text x="14" y="105">1</text><text x="219" y="105">2</text><text x="62" y="14">3</text><text x="113" y="77">평균</text></g></g></svg>
+<figcaption>가열 변을 통해 열이 들어온다. 물성은 삼각형 평균온도에서 평가한다.</figcaption></figure><p>부재 길이 방향 열전달은 무시한다. 삼각형의 면적은 A(m²), 선형 형상함수는 Nᵢ, 각 열이 형상함수의 면내 기울기인 행렬은 B, 열전도율은 k(W/(m·K))이다.</p><div class="eq" id="eq-1.1"><span>T(x) = ∑ Nᵢ(x) Tᵢ,   T̄ = (T₁ + T₂ + T₃) / 3</span><a href="#eq-1.1" aria-label="식 1.1">(1.1)</a></div><p class="basis" data-for="1.1">선형 보간 <a href="#ref-1">[1]</a></p><details class="symbols" data-eq="1.1" open><summary>기호와 단위 (1.1)</summary><dl><dt>T(x), Tᵢ, T̄</dt><dd>보간·절점·삼각형 평균온도(°C)</dd><dt>x, Nᵢ</dt><dd>단면 위치(m)와 선형 형상함수</dd></dl></details><div class="eq" id="eq-1.2"><span>G = A BᵀB,   r<sub>cond</sub> = k(T̄) G T</span><a href="#eq-1.2" aria-label="식 1.2">(1.2)</a></div><p class="basis" data-for="1.2">요소 평균 열전도율에 대한 약형 <a href="#ref-1">[1]</a></p><details class="symbols" data-eq="1.2" open><summary>기호와 단위 (1.2)</summary><dl><dt>A, B</dt><dd>삼각형 면적(m²)과 형상함수의 기울기(m⁻¹)</dd><dt>G, Bᵀ</dt><dd>무차원 형상행렬과 전치</dd><dt>k(T̄), T</dt><dd>평균온도의 열전도율(W/(m·K))과 절점온도 벡터(°C)</dd><dt>r<sub>cond</sub></dt><dd>단위 부재 길이당 전도 잔차(W/m)</dd></dl></details><p>∑Nᵢ = 1이므로 기울기의 합은 0이다. 따라서 온도가 균일할 때 전도항은 0이다. relative_conduction=True는 각 행을 k ∑ⱼ≠ᵢ Gᵢⱼ(Tⱼ − Tᵢ)로 평가한다. 반올림이 없으면 두 방식은 같은 결과를 준다.</p></section>
+<section><h2 id="storage">2   시간 증분과 축열</h2>
+<p>단위 체적당 엔탈피를 H(J/m³)로 둔다. 아래첨자 o와 n은 각각 직전 확정 온도장과 현재 시행 온도장을 가리킨다. 평균 온도 증분이 0이 아니면 할선 체적 열용량 C를 쓴다.</p><div class="eq" id="eq-1.3"><span>C = [H(T̄<sub>n</sub>) − H(T̄<sub>o</sub>)] / (T̄<sub>n</sub> − T̄<sub>o</sub>)</span><a href="#eq-1.3" aria-label="식 1.3">(1.3)</a></div><p class="basis" data-for="1.3">할선 구현 및 강재에 한정된 물성 출처 <a href="#ref-2">[2]</a> <a href="#ref-4">[4]</a> <a href="#ref-5">[5]</a></p><details class="symbols" data-eq="1.3" open><summary>기호와 단위 (1.3)</summary><dl><dt>T̄ₙ, T̄ₒ</dt><dd>현재 및 이전 평균온도(°C)</dd><dt>H, C</dt><dd>체적 엔탈피(J/m³)와 할선 체적 열용량(J/(m³·K))</dd></dl></details><div class="eq" id="eq-1.4"><span>r<sub>store,i</sub> = A C (T<sub>n,i</sub> − T<sub>o,i</sub>) / (3 Δt)</span><a href="#eq-1.4" aria-label="식 1.4">(1.4)</a></div><p class="basis" data-for="1.4">집중 축열항 구현 <a href="#ref-2">[2]</a></p><details class="symbols" data-eq="1.4" open><summary>기호와 단위 (1.4)</summary><dl><dt>r<sub>store,i</sub></dt><dd>절점 i의 축열 잔차(W/m), 축열 시 양</dd><dt>A, C</dt><dd>삼각형 면적(m²)과 체적 열용량(J/(m³·K))</dd><dt>Tₙ,ᵢ, Tₒ,ᵢ, Δt</dt><dd>현재 및 이전 절점온도(°C)와 시간 증분(s)</dd></dl></details><p>열용량은 요소 평균으로 평가하고 온도 증분은 절점별로 유지한다. 식 (1.4)를 합산해 Δt를 곱하면 A ΔH가 된다. 표의 구간 경계를 지나면 각 구간의 기울기를 적분한다. 평균 증분이 0일 때 내부 경계에서는 오른쪽, 최상단에서는 안쪽 기울기를 쓴다.</p>
+<p>강재 기본 물성의 하한은 20 °C이다. 출처 <a href="#ref-4">[4]</a>와 <a href="#ref-5">[5]</a>의 적용 범위를 확인한다. 하한 아래에서 상수나 다항식 연장을 선택하면 그 가정을 기록한다. 역학 물성의 적용 범위는 그대로다. </p></section>
+<section><h2 id="edge">3   대류와 복사</h2>
+<p>RobinRadiation의 복사계수에는 절대온도를 쓴다. S는 변의 평균 표면온도(K), R은 복사온도(K), ε는 유효 방사율이다.</p><div class="eq" id="eq-1.5"><span>h<sub>r</sub> = ε σ (S + R)(S² + R²)</span><a href="#eq-1.5" aria-label="식 1.5">(1.5)</a></div><p class="basis" data-for="1.5">네제곱 차에서 유도 <a href="#ref-3">[3]</a></p><details class="symbols" data-eq="1.5" open><summary>기호와 단위 (1.5)</summary><dl><dt>hᵣ, ε</dt><dd>복사계수(W/(m²·K))와 유효 방사율</dd><dt>σ, S, R</dt><dd>스테판–볼츠만 상수(W/(m²·K⁴)), 평균 표면온도와 복사온도(K)</dd></dl></details><div class="eq" id="eq-1.6"><span>r<sub>edge</sub> = ℓ W [h<sub>c</sub>(T − T<sub>gas</sub> 1) + h<sub>r</sub>(T − T<sub>rad</sub> 1)]</span><a href="#eq-1.6" aria-label="식 1.6">(1.6)</a></div><p class="basis" data-for="1.6">변 적분과 부호 <a href="#ref-3">[3]</a></p><details class="symbols" data-eq="1.6" open><summary>기호와 단위 (1.6)</summary><dl><dt>r<sub>edge</sub>, ℓ</dt><dd>외향 경계 잔차(W/m)와 변 길이(m)</dd><dt>W, 1</dt><dd>정규화된 변 질량행렬과 성분이 모두 1인 2차원 벡터</dd><dt>h<sub>c</sub>, hᵣ</dt><dd>대류계수와 복사계수(W/(m²·K))</dd><dt>T, T<sub>gas</sub>, T<sub>rad</sub></dt><dd>변의 절점온도 벡터, 기체 및 복사온도(같은 °C 또는 K)</dd></dl></details><p>T는 양 끝 절점의 온도, ℓ은 변 길이(m)이다. W의 대각성분은 2/6, 비대각성분은 1/6이다. 온도차에는 같은 척도를 쓴다. 단면에서 나가는 열을 양으로 하여 세 잔차를 W/m 단위로 조립한다. 다른 경계 적분과 공동 모델에는 별도 가정이 있다.</p></section>
+<section><h2 id="check">4   가열 경계의 검산</h2>
+<p>길이 0.1 m인 변이 20 °C이고 기체 온도가 100 °C일 때 h = 25 W/(m²·K), ε = 0으로 놓으면 양 끝 잔차가 각각 −100 W/m이다. 경계항만 분리하기 위해 이전 온도장을 고정한다.</p><pre><code class="python">import numpy as np
+from firethermalpy import MaterialTable, RobinRadiation, ThermalMesh, ThermalSolver
+
+mesh = ThermalMesh([[0, 0], [.1, 0], [0, .1]], [[0, 1, 2]], [0], [[0, 1]])
+table = MaterialTable([0., 200.], [1., 1.], [1000., 1000.], [0., 2.e5])
+edge = RobinRadiation(lambda t: 100., lambda t: 100., 25., 0.)
+solver = ThermalSolver(mesh, {0: table}, edge, relative_conduction=True)
+T = np.full(3, 20.)
+r, _, _ = solver.residual(T, T, 1., 1., True)
+np.testing.assert_allclose(r, [-100., -100., 0.])</code></pre></section>
+
+<h2 id="sources">참고문헌</h2>
+<p>식 번호는 이 매뉴얼의 번호다. 각 식 아래 링크는 원문 출처이며 참고문헌의 식 번호 링크로 본문에 돌아올 수 있다.</p>
+<ol class="refs"><li id="ref-1"><a href="https://doi.org/10.1002/0470014164">Lewis, Nithiarasu &amp; Seetharamu (2004).</a> <i>Fundamentals of the Finite Element Method for Heat and Fluid Flow</i>. Wiley. Linear interpolation and the thermal weak form. <span class="backlinks">매뉴얼 식 <a href="#eq-1.1">(1.1)</a> <a href="#eq-1.2">(1.2)</a></span></li>
+<li id="ref-2"><a href="https://doi.org/10.1002/nme.1620080314">Comini et al. (1974).</a> <i>Finite element solution of non-linear heat conduction problems with special reference to phase change</i>. International Journal for Numerical Methods in Engineering. Background on nonlinear storage. The implemented secant and nodal lumping are identified separately. <span class="backlinks">매뉴얼 식 <a href="#eq-1.3">(1.3)</a> <a href="#eq-1.4">(1.4)</a></span></li>
+<li id="ref-3">CEN (2002). <i>EN 1991-1-2, Actions on structures exposed to fire</i>. §3.1, Eqs. (3.1)–(3.3). Historical basis for the surface terms. The guide uses the outward residual sign and the constants of the identified implementation. <span class="backlinks">매뉴얼 식 <a href="#eq-1.5">(1.5)</a> <a href="#eq-1.6">(1.6)</a></span></li>
+<li id="ref-4"><a href="https://knowledge.bsigroup.com/products/eurocode-3-design-of-steel-structures-structural-fire-design">BSI (2024).</a> <i>BS EN 1993-1-2, Eurocode 3, Structural fire design</i>. §§5.2.1.2–5.2.1.4. Thermal inputs for ordinary structural steel in the specified range. <span class="backlinks">매뉴얼 식 <a href="#eq-1.3">(1.3)</a></span></li>
+<li id="ref-5"><a href="https://knowledge.bsigroup.com/products/eurocode-4-design-of-composite-steel-and-concrete-structures-part-1-2-structural-fire-design">BSI (2026).</a> <i>BS EN 1994-1-2, Eurocode 4, Structural fire design</i>. Eqs. (5.1)–(5.7). Comparison for conductivity, heat capacity and density. These are property references only. The extension below 20 °C is a research assumption. <span class="backlinks">매뉴얼 식 <a href="#eq-1.3">(1.3)</a></span></li></ol>
+<p><a href="implementation.html#chapter-1">제1장 소스 파일과 예제 버전</a></p>
+<p class="scope">제시된 식에 대한 검산이다. 실험 검증 등급은 미지정이며 실무 적용은 보류 중이다.</p>
+</article>
+<footer><a href="implementation.html">소스 색인</a><a href="#top">맨 위로</a><a href="transfer.html">다음 항목 ›</a></footer>
+</main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

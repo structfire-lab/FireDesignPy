@@ -6,11 +6,11 @@
 <title>From a temperature field to frame equilibrium | FireDesignPy Theory Guide</title>
 <link rel="stylesheet" href="manual.css">
 <link rel="stylesheet" href="theory.css">
-</head>
+<link rel="alternate" hreflang="ko" href="ko/equilibrium.html"></head>
 <body id="top">
 <a class="skip" href="#main">Skip to topic</a>
 <header><a class="brand" href="theory.html">FireDesignPy</a><span>Theory Guide</span>
-<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a></header>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a><a class="overview" href="overview.html">Program overview</a><a id="language" hreflang="ko" lang="ko" href="ko/equilibrium.html">한국어</a></header>
 <div class="layout">
 <nav aria-label="Theory contents">
 <input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
@@ -127,6 +127,10 @@
 <tr><td>90</td><td>+0.486537</td><td>2000.047</td></tr>
 <tr><td>120</td><td>+0.715995</td><td>2000.063</td></tr></tbody></table></div>
 <p>The displacement origin is the unloaded position. At 120 s the tip has moved up about 1.185 mm relative to preload. The sign change lies between two samples. There is no measured crossing time in this example.</p></section>
+<h3 id="convergence">How the heated frame reaches equilibrium</h3>
+<p>In the planar fiber solver, <code>NonlinearAnalysis.advance</code> checks both the projected force residual and the next displacement correction. It divides moments by the longest reference member length and uses the maximum absolute component. The force limit is 10⁻³ N plus 10⁻⁹ times the larger of 1 N and the scaled applied load norm. At 10 kN the limit is 0.00101 N.</p>
+<p>The displacement check multiplies rotations by the same length. Its default limit is 10⁻¹⁰ times the sum of 1 m and the scaled displacement norm. The linked example also enables <code>strict_balance=True</code>. With corotational members and direct supports, this option checks free components and overall balance in the current configuration to 10⁻⁶ N and 10⁻⁶ N·m.</p>
+<p>These checks apply to the structural step. Check time discretization separately by reducing the heating increment and comparing displacements and reactions at common temperatures and times. See the <a href="https://github.com/structfire-lab/FireDesignPy/blob/ebd95f58d325eca4f6588ce93a635677c5542772/src/firestructpy/solve/fiber_nonlinear2d.py">planar fiber solver</a>.</p>
 <section><h2 id="check">4 &nbsp; Run the linked example</h2>
 <p>Run from the repository root with the section-history extra installed. The example uses the existing thermal solver, temperature archive and steel section history. It independently checks each accepted fiber temperature, signed support reaction and midchord moment. The eight centroid fibers give a different initial flexural inertia than the continuous rectangle. This coarse demonstration does not establish mesh convergence or fire resistance.</p><pre><code class="python">from math import isclose
 from pathlib import Path
@@ -158,4 +162,12 @@ assert isclose(rows[-1][&quot;tip_mm&quot;], .715995, abs_tol=1e-6)</code></pre>
 <p class="scope">These checks address the stated equations only. Experimental validation is unassigned and production use is on hold.</p>
 </article>
 <footer><a href="history.html">‹ Previous topic</a><a href="#top">Back to top</a><a href="restraint.html">Next topic ›</a></footer>
-</main></div></body></html>
+</main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

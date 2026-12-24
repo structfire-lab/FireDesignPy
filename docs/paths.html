@@ -3,10 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thermal restraint and load order | FireDesignPy</title>
 <link rel="stylesheet" href="manual.css"><link rel="stylesheet" href="theory.css">
-</head><body id="top">
+<link rel="alternate" hreflang="ko" href="ko/paths.html"></head><body id="top">
 <a class="skip" href="#main">Skip to example</a>
 <header><a class="brand" href="verification.html">FireDesignPy</a><span>Verification</span>
-<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a></header>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a><a class="overview" href="overview.html">Program overview</a><a id="language" hreflang="ko" lang="ko" href="ko/paths.html">한국어</a></header>
 <div class="layout"><nav aria-label="Worked verification">
 <input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
 <div class="caption">Thermal restraint</div><div id="topics"><div class="references">
@@ -70,4 +70,12 @@ python -m pytest -q verification/test_thermal_restraint.py</code></pre>
 <li>[2] <a href="heated-steel.html#ref-2">BS EN 1993-1-2:2024, §5.3.1.2, Eqs. (5.7)–(5.9)</a>. Free thermal strain. The <a href="history.html">history rule</a> is a separate implementation choice.</li>
 <li>[3] <a href="restraint.html#ref-1">Strength of Materials, Chapter 5</a>. Restrained thermal expansion.</li>
 <li>[4] <a href="subframe.html#ref-2">TU Delft, Computational Modelling, §4.1</a>. Cubic beam bending stiffness. Equations V1 and V2 are derived here for the stated symmetry and chord kinematics.</li></ol>
-</article><footer><a href="verification.html">Verification index</a><a href="#top">Back to top</a></footer></main></div></body></html>
+</article><footer><a href="verification.html">Verification index</a><a href="#top">Back to top</a></footer></main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

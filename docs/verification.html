@@ -2,10 +2,10 @@
 <html lang="en-US"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verification | FireDesignPy</title>
-<link rel="stylesheet" href="manual.css"><link rel="stylesheet" href="theory.css"></head>
+<link rel="stylesheet" href="manual.css"><link rel="stylesheet" href="theory.css"><link rel="alternate" hreflang="ko" href="ko/verification.html"></head>
 <body id="top"><a class="skip" href="#main">Skip to checks</a>
 <header><a class="brand" href="theory.html">FireDesignPy</a><span>Verification</span>
-<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a></header>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a><a class="overview" href="overview.html">Program overview</a><a id="language" hreflang="ko" lang="ko" href="ko/verification.html">한국어</a></header>
 <div class="layout"><nav aria-label="Verification topics">
 <input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
 <div class="caption">Verification</div><div id="topics"><div class="references">
@@ -43,4 +43,12 @@
 <p>Reverse the temperature gradient. The tip displacement changes sign and the restrained axial force is unchanged.</p>
 <p><a href="gradient.html">Theory</a> · <a href="gradient.html#check">Python check</a> · <a href="implementation.html#chapter-12">Source files</a> · <a href="beam.html#cold">Related beam example</a></p></section><section><h2 id="ch-13">13 &nbsp; Thermal restraint in a beam–column subframe</h2>
 <p>Compare the assembled frame with a three-coordinate calculation. Check support moments and elastic energy.</p>
-<p><a href="subframe.html">Theory</a> · <a href="subframe.html#check">Python check</a> · <a href="implementation.html#chapter-13">Source files</a> · <a href="beam.html#cold">Related beam example</a></p></section></article><footer><a href="theory.html">Theory Guide</a><a href="#top">Back to top</a></footer></main></div></body></html>
+<p><a href="subframe.html">Theory</a> · <a href="subframe.html#check">Python check</a> · <a href="implementation.html#chapter-13">Source files</a> · <a href="beam.html#cold">Related beam example</a></p></section></article><footer><a href="theory.html">Theory Guide</a><a href="#top">Back to top</a></footer></main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

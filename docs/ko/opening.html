@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정사각형 개구부를 통한 복사 | FireDesignPy</title>
+<link rel="stylesheet" href="../manual.css">
+<link rel="stylesheet" href="../theory.css">
+<link rel="alternate" hreflang="en" href="../opening.html"></head>
+<body id="top">
+<a class="skip" href="#main">본문으로</a>
+<header><a class="brand" href="theory.html">FireDesignPy</a><span>이론 매뉴얼</span>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub 저장소</a><a class="overview" href="overview.html">프로그램 구성</a><a id="language" hreflang="en" lang="en" href="../opening.html">English</a></header>
+<div class="layout">
+<nav aria-label="이론 목차">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">목차</label>
+<div class="caption">이론 매뉴얼</div>
+<div id="topics"><details><summary>1   삼각형 요소를 이용한 단면의 비정상 열전달</summary>
+<a class="topic" href="theory.html">개요</a><ol><li><a href="theory.html#field">형상과 열전도</a></li>
+<li><a href="theory.html#storage">시간 증분과 축열</a></li>
+<li><a href="theory.html#edge">대류와 복사</a></li>
+<li><a href="theory.html#check">가열 경계의 검산</a></li>
+<li><a href="theory.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>2   절점 온도를 강재 파이버에 전달하는 방법</summary>
+<a class="topic" href="transfer.html">개요</a><ol><li><a href="transfer.html#mean">같은 삼각형의 평균온도</a></li>
+<li><a href="transfer.html#inertia">평균온도가 맞아도 휨강성이 낮아지는 이유</a></li>
+<li><a href="transfer.html#check">상온 기준값 검산</a></li>
+<li><a href="transfer.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>3   가열 중 콘크리트의 압축 거동</summary>
+<a class="topic" href="concrete.html">개요</a><ol><li><a href="concrete.html#sign">입력과 적용 범위</a></li>
+<li><a href="concrete.html#rise">상승부 응력과 초기 접선</a></li>
+<li><a href="concrete.html#check">동일 온도에서의 검산</a></li>
+<li><a href="concrete.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>4   부재 내부의 축방향 변위</summary>
+<a class="topic" href="axial.html">개요</a><ol><li><a href="axial.html#mode">운동학</a></li>
+<li><a href="axial.html#work">국부 평형과 정적 축약</a></li>
+<li><a href="axial.html#check">축강성이 일정한 경우의 검산</a></li>
+<li><a href="axial.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>5   표면 열교환과 공동 복사</summary>
+<a class="topic" href="cavity.html">개요</a><ol><li><a href="cavity.html#geometry">열을 주고받는 면</a></li>
+<li><a href="cavity.html#walls">폐쇄 공동과 열유속 부호</a></li>
+<li><a href="cavity.html#opening">가상 개구부가 있는 오목부</a></li>
+<li><a href="cavity.html#gas">열용량을 무시한 기체</a></li>
+<li><a href="cavity.html#check">정사각형 공동 검산</a></li>
+<li><a href="cavity.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>6   고온 구조용 강재</summary>
+<a class="topic" href="heated-steel.html">개요</a><ol><li><a href="heated-steel.html#properties">온도에 따른 강도와 강성</a></li>
+<li><a href="heated-steel.html#expansion">자유팽창과 기계적 변형률</a></li>
+<li><a href="heated-steel.html#envelope">일정 온도의 단조재하 포락선</a></li>
+<li><a href="heated-steel.html#check">기준 상태와 전이부 접선 검산</a></li>
+<li><a href="heated-steel.html#sources">참고문헌</a></li>
+</ol></details>
+<details open><summary>7   정사각형 개구부를 통한 복사</summary>
+<a class="topic" aria-current="page" href="opening.html">개요</a><ol><li><a href="opening.html#square">형상과 형상계수</a></li>
+<li><a href="opening.html#power">흑체 벽의 열평형</a></li>
+<li><a href="opening.html#gray">조립 결과와 두 도함수 검산</a></li>
+<li><a href="opening.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>8   온도경사를 받는 비선형 파이버 단면</summary>
+<a class="topic" href="heated-section.html">개요</a><ol><li><a href="heated-section.html#strain">전체 변형률과 온도 이력</a></li>
+<li><a href="heated-section.html#tangent">단면력과 온도 고정 접선</a></li>
+<li><a href="heated-section.html#check">자유 곡률과 구속 상태 검산</a></li>
+<li><a href="heated-section.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>9   첫 가열 중 제하와 재재하</summary>
+<a class="topic" href="history.html">개요</a><ol><li><a href="history.html#state">증분 시작 상태</a></li>
+<li><a href="history.html#steel">변형률 반전 시 강재</a></li>
+<li><a href="history.html#concrete">콘크리트 압축과 개폐</a></li>
+<li><a href="history.html#check">독립 재료점 두 개의 검산</a></li>
+<li><a href="history.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>10   온도장에서 골조 평형까지</summary>
+<a class="topic" href="equilibrium.html">개요</a><ol><li><a href="equilibrium.html#transfer">열해석과 구조해석 단계 구분</a></li>
+<li><a href="equilibrium.html#balance">일정 하중에서의 평형</a></li>
+<li><a href="equilibrium.html#reaction">현재 형상에서 모멘트 검산</a></li>
+<li><a href="equilibrium.html#check">연계 예제 실행</a></li>
+<li><a href="equilibrium.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>11   자유팽창과 축방향 구속</summary>
+<a class="topic" href="restraint.html">개요</a><ol><li><a href="restraint.html#bar">열변형률 지정</a></li>
+<li><a href="restraint.html#balance">양쪽 극한 조건 검산</a></li>
+<li><a href="restraint.html#check">설치 패키지 검산</a></li>
+<li><a href="restraint.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>12   열곡률과 휨 구속</summary>
+<a class="topic" href="gradient.html">개요</a><ol><li><a href="gradient.html#field">두 파이버의 자유열변형률</a></li>
+<li><a href="gradient.html#bend">휨을 허용하거나 구속하는 경우</a></li>
+<li><a href="gradient.html#check">설치 패키지 검산</a></li>
+<li><a href="gradient.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>13   보·기둥 부분골조의 열팽창 구속</summary>
+<a class="topic" href="subframe.html">개요</a><ol><li><a href="subframe.html#model">접합 절점 분리</a></li>
+<li><a href="subframe.html#reduce">수직변위와 회전각 소거</a></li>
+<li><a href="subframe.html#work">반력과 에너지 비교</a></li>
+<li><a href="subframe.html#check">설치 패키지 검산</a></li>
+<li><a href="subframe.html#sources">참고문헌</a></li>
+</ol></details>
+
+<div class="references"><b>예제 매뉴얼</b><a href="index.html">내화피복 강관</a><a href="beam.html">가열 강재 보</a><b>검증</b><a href="verification.html#ch-7">이 장의 검증</a><b>부록</b>
+<a href="implementation.html#chapter-7">소스 코드와 버전</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="theory.html">이론 매뉴얼</a>   /   제7장</div><a href="heated-section.html">다음 항목 ›</a></div>
+<article>
+<h1>정사각형 개구부를 통한 복사</h1>
+<p>개구부의 복사열은 맞은편뿐 아니라 양옆 벽에도 들어간다. 균일 온도의 흑체 해와 조립 결과를 비교한다.</p>
+<section><h2 id="square">1   형상과 형상계수</h2>
+<figure><svg viewBox="0 0 250 140" role="img" aria-label="Square recess with a virtual left edge from node 3 to node 0">
+<g stroke="#34566e" stroke-width="1.6" fill="none"><path fill="#e8f0f4" d="M72 40 H150 V110 H72 V134 H190 V13 H72 Z"></path>
+<path d="M72 40 L190 13 M150 40 L190 13 M150 40 L190 134 M150 110 L190 134 M72 110 L190 134"></path>
+<path stroke="#b14c23" stroke-dasharray="4 3" d="M72 40 V110"></path>
+<path stroke="#b14c23" d="M18 75H96l-7 -4m7 4l-7 4"></path><g font-size="12" fill="#2d485d" stroke="none"><text x="59" y="121">0</text><text x="136" y="105">1</text><text x="136" y="55">2</text><text x="59" y="39">3</text><text x="18" y="65">Jₒ</text><text x="195" y="80">고체</text></g></g></svg>
+<figcaption>개구부에는 메시 변이나 온도 미지수가 없다. 두께는 개념도이다.</figcaption></figure><p>한 변이 a인 정사각형을 0, 1, 2, 3 순서로 돌며 3–0을 확산 복사원으로 둔다. 맞은편 형상계수는 두 대각선 합에서 두 변의 합을 빼고 방사면 길이의 두 배로 나눈 값이다. 양옆 두 면은 나머지를 반씩 받는다.</p><div class="eq" id="eq-7.1"><span>Fₛₒ = [(1 − f)/2, f, (1 − f)/2]ᵀ,   f = √2 − 1</span><a href="#eq-7.1" aria-label="식 7.1">(7.1)</a></div><p class="basis" data-for="7.1">종횡비 1의 교차선법 <a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><details class="symbols" data-eq="7.1" open><summary>기호와 단위 (7.1)</summary><dl><dt>Fₛₒ, f</dt><dd>세 벽에서 개구부로의 형상계수 열벡터와 맞은편 계수. ᵀ는 전치</dd></dl></details></section>
+<section><h2 id="power">2   흑체 벽의 열평형</h2>
+<p>세 벽의 절대온도를 같게 놓고 모두 흑체로 가정한다. 벽 사이 교환은 상쇄된다.</p><div class="eq" id="eq-7.2"><span>qᵢ = Fᵢₒ (E − Jₒ),   Qᵢ = a qᵢ</span><a href="#eq-7.2" aria-label="식 7.2">(7.2)</a></div><p class="basis" data-for="7.2">등온 흑체 벽의 외향 열유속 <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p><details class="symbols" data-eq="7.2" open><summary>기호와 단위 (7.2)</summary><dl><dt>qᵢ, E, Jₒ</dt><dd>외향 순열유속, 벽 흑체 방사능과 지정 개구부 출사 복사량(W/m²)</dd><dt>Fᵢₒ, a, Qᵢ</dt><dd>벽에서 개구부로의 형상계수, 변 길이(m) 및 단위 길이당 벽의 순열전달률(W/m)</dd></dl></details><div class="eq" id="eq-7.3"><span>∑ᵢ Qᵢ + a (Jₒ − E) = 0</span><a href="#eq-7.3" aria-label="식 7.3">(7.3)</a></div><p class="basis" data-for="7.3">부재 단위 길이당 열수지 <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p><details class="symbols" data-eq="7.3" open><summary>기호와 단위 (7.3)</summary><dl><dt>Qᵢ, a</dt><dd>벽 i의 단위 길이당 외향 열전달률(W/m)과 변 길이(m)</dd><dt>Jₒ, E</dt><dd>개구부 출사 복사량과 균일한 벽의 방사능(W/m²)</dd></dl></details><p>열유속은 W/m², 부재 길이당 열전달률은 W/m이다. 균일한 변의 열량을 각 끝에 반씩 배분하며 모서리에서는 인접 변의 기여를 합친다. a = 1 m, 벽 20 °C, 개구부 600 °C일 때 맞은편은 약 41.4%를 흡수한다. 온도차가 반대면 부호가 바뀐다.</p></section>
+<section><h2 id="gray">3   조립 결과와 두 도함수 검산</h2>
+<p>첫 검사는 흑체 해와 메시 조립을 대조하고 등온 평형을 확인한다. 두 번째 검사는 방사율 0.7에서 벽 온도와 개구부 출사 복사량을 따로 변화시킨다. 반사 효과는 식 (5.6)을 따른다. <a href="cavity.html#eq-5.6">Eq. (5.6)</a></p>
+<p>내부 연구용 경계 인터페이스를 쓴다. 세 벽의 일반 외부 복사 조건을 꺼서 이중 가열을 피한다. 볼록 단면과 차폐 없는 개구부, 비참여 기체를 가정하며 복사만 검사한다.</p><pre><code class="python">import numpy as np
+from firethermalpy.section.mesh import ThermalMesh
+from firethermalpy.section._edge_laws import _EdgeLawSet
+from firethermalpy.section.cavity.open_radiation import (
+    prepare_open_cavity_boundaries,
+)
+
+xy = [[0,0], [1,0], [1,1], [0,1],
+      [0,-1], [2,-1], [2,2], [0,2]]
+tri = [[0,4,5], [0,5,1], [1,5,6],
+       [1,6,2], [2,6,7], [2,7,3]]
+edges = [[0,1], [1,2], [2,3]]
+mesh = ThermalMesh(xy, tri, [0]*6, edges)
+laws = _EdgeLawSet([
+    dict(id=f"edge{i}", nodes=e, kind="disabled", parameters={})
+    for i,e in enumerate(edges)
+], [0., 1.])
+
+def boundary(e):
+    return prepare_open_cavity_boundaries(
+        mesh, laws, [np.arange(4)], [3], [np.full(3, e)]
+    )
+
+sigma = 5.670374419e-8
+T = np.full(8, 20.)
+J = sigma * 873.15**4
+E = sigma * 293.15**4
+f = np.sqrt(2.) - 1
+F = np.array([(1-f)/2, f, (1-f)/2])
+q = (E - J) * F
+black = boundary(1.)
+out = black.evaluate(T, [J])
+check = np.testing.assert_allclose
+check(out.group_outward_flux_W_m2[0], q)
+check(out.opening_net_inward_power_W_m[0], J - E)
+check(out.residual_W_m, np.r_[
+    (np.r_[q, 0.] + np.r_[0., q])/2, np.zeros(4)
+])
+check(black.evaluate(T, [E]).residual_W_m, 0., atol=1e-9)
+
+gray = boundary(.7)
+T[:4] = [80., 260., 110., 35.]
+a = gray.evaluate(T, [J])
+assert abs(a.group_balance_W_m[0]) &lt; 1e-8
+v = np.arange(8.) - 1.
+h = .001
+def R(t, j):
+    return gray.evaluate(t, [j]).residual_W_m
+dT = (R(T+h*v, J) - R(T-h*v, J))/(2*h)
+dJ = (R(T, J+1) - R(T, J-1))/2
+check(dT, a.tangent_W_mK @ v, rtol=1e-7, atol=1e-7)
+check(dJ, a.opening_tangent_m[:,0], atol=1e-10)</code></pre></section>
+
+<h2 id="sources">참고문헌</h2>
+<p>식 번호는 이 매뉴얼의 번호다. 각 식 아래 링크는 원문 출처이며 참고문헌의 식 번호 링크로 본문에 돌아올 수 있다.</p>
+<ol class="refs"><li id="ref-1">Hottel, H. C. &amp; Sarofim, A. F. (1967). <i>Radiative Transfer</i>. McGraw-Hill. Direct exchange between surfaces. Hottel’s crossed-string construction for long two-dimensional geometries is used here. <span class="backlinks">매뉴얼 식 <a href="#eq-7.1">(7.1)</a></span></li>
+<li id="ref-2"><a href="https://doi.org/10.1016/j.ijheatmasstransfer.2009.11.013">Wang, Z. H. (2010).</a> <i>Geometric effect of radiative heat exchange in concave structure with application to heating of steel I-sections in fire</i>. International Journal of Heat and Mass Transfer 53, 997–1003. §2.1, Eqs. (1)–(9) and §3.1, Eqs. (12)–(16). The paper takes inward flux as positive. <span class="backlinks">매뉴얼 식 <a href="#eq-7.1">(7.1)</a> <a href="#eq-7.2">(7.2)</a> <a href="#eq-7.3">(7.3)</a></span></li>
+<li id="ref-3"><a href="https://ahtt.mit.edu/">Lienhard IV &amp; Lienhard V (2024).</a> <i>A Heat Transfer Textbook, 6th ed.</i>. Radiation exchange, view factors and enclosure balances. <span class="backlinks">매뉴얼 식 <a href="#eq-7.2">(7.2)</a> <a href="#eq-7.3">(7.3)</a></span></li></ol>
+<p><a href="implementation.html#chapter-7">제7장 소스 파일과 예제 버전</a></p>
+<p class="scope">제시된 식에 대한 검산이다. 실험 검증 등급은 미지정이며 실무 적용은 보류 중이다.</p>
+</article>
+<footer><a href="heated-steel.html">‹ 이전 항목</a><a href="#top">맨 위로</a><a href="heated-section.html">다음 항목 ›</a></footer>
+</main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

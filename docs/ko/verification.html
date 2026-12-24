@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장별 검증 | FireDesignPy</title>
+<link rel="stylesheet" href="../manual.css"><link rel="stylesheet" href="../theory.css"><link rel="alternate" hreflang="en" href="../verification.html"></head>
+<body id="top"><a class="skip" href="#main">검증으로 이동</a>
+<header><a class="brand" href="theory.html">FireDesignPy</a><span>검증</span>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub 저장소</a><a class="overview" href="overview.html">프로그램 구성</a><a id="language" hreflang="en" lang="en" href="../verification.html">English</a></header>
+<div class="layout"><nav aria-label="Verification topics">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">목차</label>
+<div class="caption">검증</div><div id="topics"><div class="references">
+<a href="#ch-1">1   삼각형 요소를 이용한 단면의 비정상 열전달</a><a href="#ch-2">2   절점 온도를 강재 파이버에 전달하는 방법</a><a href="#ch-3">3   가열 중 콘크리트의 압축 거동</a><a href="#ch-4">4   부재 내부의 축방향 변위</a><a href="#ch-5">5   표면 열교환과 공동 복사</a><a href="#ch-6">6   고온 구조용 강재</a><a href="#ch-7">7   정사각형 개구부를 통한 복사</a><a href="#ch-8">8   온도경사를 받는 비선형 파이버 단면</a><a href="#ch-9">9   첫 가열 중 제하와 재재하</a><a href="#ch-10">10   온도장에서 골조 평형까지</a><a href="#ch-11">11   자유팽창과 축방향 구속</a><a href="#ch-12">12   열곡률과 휨 구속</a><a href="#ch-13">13   보·기둥 부분골조의 열팽창 구속</a><a href="implementation.html">소스 코드와 버전</a></div></div></nav>
+<main id="main"><div class="trail"><a href="theory.html">이론 매뉴얼</a></div>
+<article><h1>장별 검증</h1>
+<p>열구속과 재하 순서 예제는 봉, 양단 고정보, 문형 골조에서 6·9·11·13장의 내용을 연결한다. <a href="paths.html">열구속과 재하 순서</a></p>
+<p>각 검사는 명시된 수치적·이론적 특성을 확인한다. 실험 검증 등급은 미지정이며 실무 적용은 보류 중이다.</p>
+<p>해당 버전과 의존성을 설치하고 신뢰하는 저장소 루트에서 아래 명령으로 수식, 기호 정의, 출처와 13개 예제를 확인한다. <a href="implementation.html">휠 및 의존성</a></p>
+<pre><code>python -I -B verification/check_theory.py</code></pre>
+<p>오프라인 매뉴얼에 예제 코드가 있다. 전체 검사에는 저장소가 필요하다. HTML의 Python 코드를 실행하므로 변경사항을 먼저 검토한다. 해시는 원장과의 일치만 보장한다.</p>
+<section><h2 id="ch-1">1   삼각형 요소를 이용한 단면의 비정상 열전달</h2>
+<p>가열 변의 절점 열잔차 부호와 크기를 확인한다.</p>
+<p><a href="theory.html">이론</a> · <a href="theory.html#check">Python 검산</a> · <a href="implementation.html#chapter-1">소스 파일</a> · <a href="index.html#checks">내화피복 강관</a></p></section><section><h2 id="ch-2">2   절점 온도를 강재 파이버에 전달하는 방법</h2>
+<p>온도 매핑 오차와 도심 근사로 인한 휨강성 차이를 구분한다.</p>
+<p><a href="transfer.html">이론</a> · <a href="transfer.html#check">Python 검산</a> · <a href="implementation.html#chapter-2">소스 파일</a> · <a href="beam.html#check">온도 전달</a></p></section><section><h2 id="ch-3">3   가열 중 콘크리트의 압축 거동</h2>
+<p>같은 온도에서 압축 포락선을 비교한다.</p>
+<p><a href="concrete.html">이론</a> · <a href="concrete.html#check">Python 검산</a> · <a href="implementation.html#chapter-3">소스 파일</a></p></section><section><h2 id="ch-4">4   부재 내부의 축방향 변위</h2>
+<p>축강성이 일정한 극한해를 복원한다.</p>
+<p><a href="axial.html">이론</a> · <a href="axial.html#check">Python 검산</a> · <a href="implementation.html#chapter-4">소스 파일</a></p></section><section><h2 id="ch-5">5   표면 열교환과 공동 복사</h2>
+<p>형상계수, 복사 수지 및 온도 도함수를 확인한다.</p>
+<p><a href="cavity.html">이론</a> · <a href="cavity.html#check">Python 검산</a> · <a href="implementation.html#chapter-5">소스 파일</a></p></section><section><h2 id="ch-6">6   고온 구조용 강재</h2>
+<p>기준 물성과 전이부 응력 기울기를 검산한다.</p>
+<p><a href="heated-steel.html">이론</a> · <a href="heated-steel.html#check">Python 검산</a> · <a href="implementation.html#chapter-6">소스 파일</a></p></section><section><h2 id="ch-7">7   정사각형 개구부를 통한 복사</h2>
+<p>개구부 열교환과 두 도함수를 검산한다.</p>
+<p><a href="opening.html">이론</a> · <a href="opening.html#gray">Python 검산</a> · <a href="implementation.html#chapter-7">소스 파일</a></p></section><section><h2 id="ch-8">8   온도경사를 받는 비선형 파이버 단면</h2>
+<p>자유 곡률과 구속 상태의 단면 접선을 확인한다.</p>
+<p><a href="heated-section.html">이론</a> · <a href="heated-section.html#check">Python 검산</a> · <a href="implementation.html#chapter-8">소스 파일</a> · <a href="beam.html#section-checks">단면력</a></p></section><section><h2 id="ch-9">9   첫 가열 중 제하와 재재하</h2>
+<p>제하·반전·재개방과 가열 시행(trial) 폐기를 확인한다.</p>
+<p><a href="history.html">이론</a> · <a href="history.html#check">Python 검산</a> · <a href="implementation.html#chapter-9">소스 파일</a></p></section><section><h2 id="ch-10">10   온도장에서 골조 평형까지</h2>
+<p>가열 캔틸레버의 초기 변위 및 다섯 시점의 반력을 검산한다.</p>
+<p><a href="equilibrium.html">이론</a> · <a href="equilibrium.html#check">Python 검산</a> · <a href="implementation.html#chapter-10">소스 파일</a> · <a href="beam.html#heated-cantilever">가열 캔틸레버</a></p></section><section><h2 id="ch-11">11   자유팽창과 축방향 구속</h2>
+<p>자유팽창 2.400 mm와 완전 구속 시 압축력 1,200 kN을 비교한다.</p>
+<p><a href="restraint.html">이론</a> · <a href="restraint.html#check">Python 검산</a> · <a href="implementation.html#chapter-11">소스 파일</a> · <a href="beam.html#cold">관련 보 예제</a></p></section><section><h2 id="ch-12">12   열곡률과 휨 구속</h2>
+<p>온도경사를 반전하면 끝단 변위 부호가 바뀌고 구속 축력은 같다.</p>
+<p><a href="gradient.html">이론</a> · <a href="gradient.html#check">Python 검산</a> · <a href="implementation.html#chapter-12">소스 파일</a> · <a href="beam.html#cold">관련 보 예제</a></p></section><section><h2 id="ch-13">13   보·기둥 부분골조의 열팽창 구속</h2>
+<p>골조 조립 해를 3자유도 계산과 대조하고 지점모멘트와 탄성에너지를 확인한다.</p>
+<p><a href="subframe.html">이론</a> · <a href="subframe.html#check">Python 검산</a> · <a href="implementation.html#chapter-13">소스 파일</a> · <a href="beam.html#cold">관련 보 예제</a></p></section></article><footer><a href="theory.html">이론 매뉴얼</a><a href="#top">맨 위로</a></footer></main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>
