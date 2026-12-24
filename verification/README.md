@@ -59,3 +59,11 @@ independent spatial and time refinement before quantitative application.
 **NOT_ASSIGNED.** The verification examples use synthetic inputs. Experimental comparisons require a specimen identifier, measurement location, units, time origin, treatment of missing samples, model version and a documented right to redistribute the data. Keep numerical comparisons and laboratory observations in separate series. No experimental acceptance threshold is defined here.
 
 [Offline guide](../docs/index.html) · [Example input](../examples/protected_tube/draft.json) · [AI drafting exercise](../examples/protected_tube/PROMPT.md)
+
+## Bilingual documentation
+
+Run `python -I verification/check_languages.py` from the repository root.
+The check compares English and Korean anchors, examples, equations, symbol
+labels, numeric table cells, and reference links. It also follows local links
+and fragments. A reviewer still needs to check translated explanations and
+the meaning of units and sign conventions.

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내화피복 강관의 가열 | FireDesignPy</title>
+<link rel="stylesheet" href="../manual.css">
+<link rel="alternate" hreflang="en" href="../index.html"></head>
+<body id="top">
+<a class="skip" href="#main">본문으로</a>
+<header><a class="brand" href="index.html">FireDesignPy</a>
+<span>예제 매뉴얼</span><span class="version">0.1.0rc3</span>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub 저장소</a><a class="overview" href="overview.html">프로그램 구성</a><a id="language" hreflang="en" lang="en" href="../index.html">English</a></header>
+<div class="layout">
+<nav aria-label="매뉴얼 목차">
+<input type="checkbox" id="show-contents" aria-controls="topics">
+<label for="show-contents">목차</label>
+<div class="caption">목차</div>
+<div id="topics">
+<details open><summary>단면 열전달</summary><a class="topic" aria-current="page" href="index.html">내화피복 강관</a><ol><li><a href="#setup">1   설치</a></li><li><a href="#review">2   입력 검토</a></li><li><a href="#run">3   열전달해석</a></li><li><a href="#field">4   온도장과 파이버</a></li><li><a href="#checks">5   검증</a></li></ol></details>
+<details><summary>열탄성 응답</summary><a class="topic" href="beam.html">가열 강재 보</a><ol><li><a href="beam.html#cold">1   상온 보 검산</a></li><li><a href="beam.html#heat">2   온도장 전달</a></li><li><a href="beam.html#review">3   응답 검토</a></li><li><a href="beam.html#check">4   온도 전달 검산</a></li><li><a href="beam.html#files">5   결과 파일 읽기</a></li><li><a href="beam.html#section-checks">6   직접 열이력과 단면력 검산</a></li></ol></details>
+
+<div class="references"><b>이론 매뉴얼</b>
+<a href="theory.html">열전달·파이버·부재 응답</a><a href="verification.html">장별 검증</a></div>
+<div class="references"><b>예제 파일</b>
+<a href="beam.html#section-checks">열이력과 단면력</a>
+<a href="https://github.com/structfire-lab/FireDesignPy/blob/main/examples/materials.py">재료 물성</a>
+<a href="https://github.com/structfire-lab/FireDesignPy/blob/main/examples/protected_tube/PROMPT.md">AI 입력 실습</a>
+<a href="https://github.com/structfire-lab/FireDesignPy/blob/main/examples/protected_tube/schema.json">JSON Schema</a>
+<a href="https://github.com/structfire-lab/FireDesignPy/blob/main/examples/protected_tube/draft.json">기준 초안</a>
+<a href="https://github.com/structfire-lab/FireDesignPy/blob/main/verification/README.md">적용 범위와 한계</a></div>
+</div>
+</nav>
+<main id="main">
+<div class="trail"><div class="crumb"><a href="index.html">예제</a>   /   단면 열전달   /   내화피복 강관</div><a href="beam.html">다음 › 가열 강재 보</a></div>
+<article>
+<h1>내화피복 강관의 가열</h1>
+<section>
+<figure>
+<svg viewBox="0 0 210 184" role="img" aria-label="Four heated faces around a hollow square tube. Two midface probes and one corner probe.">
+<defs><path id="flux" d="M105 2v14m-4 -5 4 5 4 -5" fill="none" stroke="#bb5024" stroke-width="2"></path></defs>
+<rect x="36" y="23" width="138" height="138" fill="#ffd292" stroke="#876344"></rect>
+<rect x="45" y="32" width="120" height="120" fill="#284865"></rect>
+<rect x="49" y="36" width="112" height="112" fill="white"></rect>
+<g fill="#087469" stroke="white" stroke-width="1.4"><circle cx="105" cy="34" r="4.3"></circle><circle cx="163" cy="94" r="4.3"></circle><circle cx="163" cy="34" r="4.3"></circle></g>
+<use href="#flux"></use><use href="#flux" transform="rotate(90 105 92)"></use><use href="#flux" transform="rotate(180 105 92)"></use><use href="#flux" transform="rotate(270 105 92)"></use>
+<g text-anchor="middle" fill="#234154" font-size="12"><text x="105" y="86">중공부</text><text x="105" y="105">+y →   +z ↑</text></g>
+</svg>
+<figcaption>파란색은 강재, 주황색은 피복이다. 관측점은 개략 위치이다.</figcaption>
+</figure>
+<p>5분간의 가열 이력을 JSON 입력부터 단면 온도장까지 추적한다. 오프라인 뷰어에서 두 면의 중앙, 모서리 및 강재 파이버의 온도를 확인한다.</p>
+<p>강관의 외측 폭은 240 mm, 두께는 8 mm이며 각 면에 18 mm 뿜칠 내화피복이 있다. 네 면의 가열 조건이 같아 1/4 대칭 모델을 사용하며 내부 중공면은 단열이다.</p>
+<p class="scope">가상 물성표와 가스 온도 이력을 사용한다. 내화성능 등급을 산정하지 않는다.</p>
+</section>
+<h2 id="setup">1   설치</h2>
+<p>저장소를 내려받아 압축을 풀고 새 Python 3.12 환경에서 저장소 루트로 이동해 다음 명령을 실행한다. <a href="https://github.com/structfire-lab/FireDesignPy/archive/refs/heads/main.zip">예제 저장소</a></p>
+<pre>python -m pip install ".[test]"
+python -m pip check
+python -m examples.materials</pre>
+<p>600 °C에서 재료 예제의 강재 항복강도는 166.85 MPa, 콘크리트 압축강도는 13.5 MPa이다. 강관 예제는 별도의 가상 물성표를 사용한다.</p>
+<h2 id="review">2   입력 검토</h2>
+<pre>python -m examples.protected_tube review --preview input.html</pre>
+<p>input.html에서 국부축, 가열면 네 곳, 메시와 가스 온도곡선을 확인한다. 가스 온도는 초기 20 °C에서 120초에 100 °C, 300초에 250 °C가 된다. 이 명령은 입력만 검사한다.</p>
+<p>AI로 입력 초안을 만들 때는 프롬프트와 스키마를 함께 제공한다. 응답을 proposal.json으로 저장하고 검산용 파일과 기준 해시를 그대로 유지한다. <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/examples/protected_tube/PROMPT.md">프롬프트</a> <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/examples/protected_tube/schema.json">스키마</a></p>
+<pre>python -m examples.protected_tube review --draft proposal.json</pre>
+<p>검사기는 기준 입력과도 비교한다. 피복 두께를 19 mm로 입력하면 통과하지 못한다. 모델을 실행하기 전에 검토자와 차이를 확인한다.</p>
+<h2 id="run">3   열전달해석</h2>
+<p>사용하지 않은 출력 폴더를 지정한다. 검토한 제안 파일을 사용하려면 명령 끝에 --draft proposal.json을 추가한다.</p>
+<pre>python -m examples.protected_tube solve tube-results</pre>
+<p>출력된 SHA-256을 따로 보관하고 아래 DIGEST 자리에 입력한다. 검사가 성공한 뒤 결과를 연다.</p>
+<pre>python -m examples.protected_tube verify tube-results DIGEST</pre>
+<h2 id="field">4   온도장과 파이버</h2>
+<p>tube-results/field.html에서 시간 슬라이더나 방향키를 사용한다. Mesh로 삼각형을 표시하고 강재 삼각형의 세 절점 평균과 파이버 온도를 비교한다. 원형 표식은 양의 사분면에서 대응하는 위치이다.</p>
+<div class="table" role="region" aria-label="Reference results" tabindex="0"><table><thead><tr><th>시간(s)</th><th>+z면(°C)</th><th>+y면(°C)</th><th>모서리(°C)</th></tr></thead>
+<tbody><tr><td>0</td><td>20.000000</td><td>20.000000</td><td>20.000000</td></tr>
+<tr><td>300</td><td>21.265111</td><td>21.265111</td><td>21.651876</td></tr></tbody></table></div>
+<p>history.json에는 61개 시점의 관측점 세 곳이 기록된다. fibers.json에는 강재 파이버 210개와 원래 절점, 투영 온도가 있다. 피복은 구조 파이버에 포함하지 않는다.</p>
+<h2 id="checks">5   검증</h2>
+<pre>python -m pytest -q verification</pre>
+<p>열이력을 직접 확인하거나 보 단면력을 복원하려면 두 단면 예제를 각각 실행한다. <a href="beam.html#section-checks">단면 예제 두 개</a></p>
+<p>가열 캔틸레버 예제에서 절점 온도가 강재 파이버를 거쳐 끝단 변위와 지점반력으로 이어지는 과정을 확인할 수 있다. <a href="beam.html#heated-cantilever">가열 캔틸레버</a></p>
+<p>재료점, 잘못된 입력 거절, 온도 대칭성, 면적, 전달과 파일 무결성을 확인한다. 강관 예제에서는 구조해석을 수행하지 않는다. <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/verification/README.md">검증 범위</a></p>
+</article>
+<footer><a href="#top">맨 위로</a><a href="beam.html">다음 › 가열 강재 보</a></footer>
+</main>
+</div>
+<script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body>
+</html>

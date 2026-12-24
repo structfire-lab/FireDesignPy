@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FireDesignPy | Axial restraint during heating</title>
 <link rel="stylesheet" href="manual.css">
-</head>
+<link rel="alternate" hreflang="ko" href="ko/beam.html"></head>
 <body id="top">
 <a class="skip" href="#main">Skip to topic</a>
 <header><a class="brand" href="index.html">FireDesignPy</a>
 <span>Example Manual</span><span class="version">0.1.0rc3</span>
-<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a></header>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a><a class="overview" href="overview.html">Program overview</a><a id="language" hreflang="ko" lang="ko" href="ko/beam.html">한국어</a></header>
 <div class="layout">
 <nav aria-label="Manual contents">
 <input type="checkbox" id="show-contents" aria-controls="topics">
@@ -105,5 +105,13 @@ Additional midspan UY  αSL²/(8I)</pre>
 <footer><a href="#top">Back to top</a><a href="index.html">Previous &nbsp; &lsaquo; &nbsp; Protected steel tube</a></footer>
 </main>
 </div>
-</body>
+<script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body>
 </html>

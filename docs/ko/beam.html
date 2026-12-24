@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가열 중 보의 축방향 구속 | FireDesignPy</title>
+<link rel="stylesheet" href="../manual.css">
+<link rel="alternate" hreflang="en" href="../beam.html"></head>
+<body id="top">
+<a class="skip" href="#main">본문으로</a>
+<header><a class="brand" href="index.html">FireDesignPy</a>
+<span>예제 매뉴얼</span><span class="version">0.1.0rc3</span>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub 저장소</a><a class="overview" href="overview.html">프로그램 구성</a><a id="language" hreflang="en" lang="en" href="../beam.html">English</a></header>
+<div class="layout">
+<nav aria-label="매뉴얼 목차">
+<input type="checkbox" id="show-contents" aria-controls="topics">
+<label for="show-contents">목차</label>
+<div class="caption">목차</div>
+<div id="topics">
+<details><summary>단면 열전달</summary><a class="topic" href="index.html">내화피복 강관</a><ol><li><a href="index.html#setup">1   설치</a></li><li><a href="index.html#review">2   입력 검토</a></li><li><a href="index.html#run">3   열전달해석</a></li><li><a href="index.html#field">4   온도장과 파이버</a></li><li><a href="index.html#checks">5   검증</a></li></ol></details>
+<details open><summary>열탄성 응답</summary><a class="topic" aria-current="page" href="beam.html">가열 강재 보</a><ol><li><a href="#cold">1   상온 보 검산</a></li><li><a href="#heat">2   온도장 전달</a></li><li><a href="#review">3   응답 검토</a></li><li><a href="#check">4   온도 전달 검산</a></li><li><a href="#files">5   결과 파일 읽기</a></li><li><a href="#section-checks">6   직접 열이력과 단면력 검산</a></li></ol></details>
+
+<div class="references"><b>이론 매뉴얼</b>
+<a href="theory.html">열전달·파이버·부재 응답</a><a href="verification.html">장별 검증</a></div>
+<div class="references"><b>소스 파일</b>
+<a href="https://github.com/structfire-lab/FireDesignPy/tree/main/examples/beam">보 예제</a>
+<a href="https://github.com/structfire-lab/FireDesignPy/blob/main/verification/test_beam.py">검증 시험</a>
+<a href="https://github.com/structfire-lab/StructDesignPy">StructDesignPy</a></div>
+</div>
+</nav>
+<main id="main">
+<div class="trail"><div class="crumb"><a href="index.html">예제</a>   /   열탄성 응답   /   가열 강재 보</div><a href="index.html">이전 ‹ 내화피복 강관</a></div>
+<article>
+<h1>가열 중 보의 축방향 구속</h1>
+<section>
+<figure>
+<svg viewBox="0 0 210 160" role="img" aria-label="The top horizontal surface of the I-section is insulated. Heat enters through the remaining perimeter.">
+<path d="M55 20V30H101V130H55V140H155V130H109V30H155V20" fill="#c4d5e1" stroke="#ba4920" stroke-width="3"></path>
+<path d="M55 20H155" stroke="#21577d" stroke-width="3"></path>
+<path d="M26 100V53M22 59L26 53L30 59" stroke="#233c52" fill="none"></path>
+<g text-anchor="middle" font-size="12"><text x="105" y="12" fill="#21577d">단열</text><text x="105" y="155" fill="#a23714">노출면</text><text x="26" y="46">+y</text></g>
+</svg>
+<figcaption>단면과 국부 수직축</figcaption>
+</figure>
+<p>4.5 m 강재 보의 중앙에 하향 집중하중 10 kN을 유지한다. A는 핀, B는 수평 이동을 허용하거나 구속한다. 양단 회전은 자유다. 동일한 가열 이력에서 두 경우를 비교한다.</p>
+<p>단면 높이 240 mm, 폭 120 mm, 웨브 두께 8 mm, 플랜지 두께 12 mm이다. 필릿과 자중은 생략한다.</p>
+<p class="scope">탄성 검산이다. 120초는 지정한 계산시간이며 내화시간을 뜻하지 않는다.</p>
+</section>
+<h2 id="cold">1   상온 보 검산</h2>
+<p>저장소 압축을 풀고 새 Python 3.12 환경에서 저장소 루트로 이동한다. <a href="https://github.com/structfire-lab/FireDesignPy/archive/refs/heads/main.zip">저장소 사본</a></p>
+<pre>python -m pip install ".[test]"
+python -m pip check
+python -m examples.beam.ambient</pre>
+<p>StructDesignPy 0.1.0rc7의 탄성 골조 요소 두 개로 계산한 중앙 변위는 −2.148453 mm, 양쪽 수직반력은 각각 +5 kN이다. 단순보 이론식 −PL³/(48EI)와 일치한다.</p>
+<h2 id="heat">2   온도장 전달</h2>
+<p>초기 온도는 20 °C이며 가스와 복사 온도는 ISO 834를 따른다. 상부 수평면은 단열이다. 나머지 경계의 대류계수는 25 W/(m²·K), 방사율은 0.7이다.</p>
+<p>열전도율 45 W/(m·K), 밀도 7,850 kg/m³, 비열 500 J/(kg·K), E = 200 GPa, 열팽창계수 12 × 10⁻⁶/K를 일정하게 둔다.</p>
+<p>단면의 삼각형 200개를 5초 간격으로 해석한다. 삼각형마다 같은 면적의 파이버 세 개로 선형 온도장과 1차모멘트를 적분한다. 두 보 요소에 같은 600파이버 단면을 사용한다. 각 구조해석은 20 °C 기준에서 시작하며 집중하중을 한 번만 적용한다.</p>
+<pre>python -m examples.beam solve beam-results
+python -m examples.beam verify beam-results DIGEST</pre>
+<p>새 출력 폴더를 지정한다. 첫 명령이 출력한 해시를 별도로 보관하고 두 번째 명령의 DIGEST에 대입한다.</p>
+<h2 id="review">3   응답 검토</h2>
+<p>검증 후 beam-results/beam.html을 연다. 0초에 이미 하중이 작용한다. 120초에서 가스 온도는 약 444.5 °C, 하부와 상부 표면 중앙은 각각 90.23 °C와 63.73 °C이다.</p>
+<div class="table" role="region" aria-label="Reference results" tabindex="0"><table><thead><tr><th>120초</th><th>롤러</th><th>축구속</th></tr></thead>
+<tbody><tr><td>중앙 UY(mm)</td><td>−5.522</td><td>−5.522</td></tr>
+<tr><td>오른쪽 UX(mm)</td><td>+3.678</td><td>0</td></tr>
+<tr><td>축력(kN)</td><td>0</td><td>−753.193</td></tr>
+<tr><td>왼쪽 수평반력(kN)</td><td>0</td><td>+753.193</td></tr>
+<tr><td>오른쪽 수평반력(kN)</td><td>0</td><td>−753.193</td></tr></tbody></table></div>
+<p>Subtract initial deflection을 선택하면 선가력 위치에서 추가로 3.373 mm 내려간 것을 확인할 수 있다. 일정 강성 1차해석이므로 팽창을 막으면 압축력이 생기지만 휨이 증폭되지는 않는다. 항복·좌굴·이력 효과는 제외한다.</p>
+<h2 id="check">4   온도 전달 검산</h2>
+<p>도심에서 위쪽을 양으로 두고 Q = ∫(T − 20) dA, S = ∫y(T − 20) dA를 열해석 절점에서 직접 적분한다. 면적 A, 단면2차모멘트 I, 열팽창계수 α를 이용해 아래와 같이 독립 검산한다.</p>
+<pre>Roller extension       αLQ/A
+Restrained axial force −EαQ
+Additional midspan UY  αSL²/(8I)</pre>
+<pre>python -m pytest -q verification</pre>
+<p>25개 시점을 모두 확인한다. 전체 검증에서는 새 환경에 해당 저장소를 python -m pip install ".[test]"로 설치하고 위 명령을 실행한다. 열이력과 평면 단면력도 검사한다.</p>
+<h3>열전달 오차와 단면 적분 오차의 분리</h3>
+<p>시간 간격을 고정하고 변의 중점을 연결하여 각 삼각형을 네 개로 나눈다. 노출 변은 둘로 나누고 상면 단열은 유지한다. 이어 메시를 고정하고 시간 간격을 절반으로 줄인다. 같은 시점의 면적 평균, S, 구속력과 변위를 비교한다.</p>
+<p>120초에서 시간 간격 1초로 800개를 3,200개로 세분하면 중앙 UY의 차이는 0.00132 mm이다. 3,200개에서 간격을 2초에서 1초로 줄이면 0.01544 mm 차이가 난다. 전달 항등식이 맞아도 온도장의 수렴과 가열 실험의 일치 여부는 별도로 확인해야 한다.</p>
+<h2 id="files">5   결과 파일 읽기</h2>
+<p>강관과 보 예제는 같은 파일 목록 형식을 쓴다. SHA-256으로 무결성을 확인하고 물리 가정은 따로 검토한다.</p>
+<p>beam.json은 fdpy.elastic-beam/1 형식으로 버전, 단면 특성, 상온 해와 시간별 두 지점 조건의 결과를 담는다. history.csv의 행을 연결할 때는 time_s와 support를 함께 사용한다.</p>
+<p>기본 단위는 m, N, °C이다. X는 A에서 B로, Y는 위로 향한다. 음의 축력은 압축이다. 뷰어에서는 mm와 kN으로 표시한다.</p>
+<h2 id="section-checks">6   직접 열이력과 단면력 검산</h2>
+<pre>python -m examples.results.section_checks</pre>
+<p>합성 예제 두 개를 별도로 실행한다. 첫 예제는 강재 삼각형을 10 °C에서 2초간 가열한다. 20 °C 미만의 다항식 연장은 연구 가정이다. 경계조건과 설정 확인을 위해 출력 해시를 따로 보관한다.</p>
+<p>둘째 예제는 절점하중을 받는 4 m 보의 중앙에서 인장 10 kN, 전단 2 kN, 정모멘트 6 kN·m를 복원한다. 전단력은 현재 현을 따라 모멘트를 미분한 값이다. 집중하중 양쪽의 부재 단부를 구분한다.</p>
+<p>단면 재료에서 구한 합력과 평형에서 복원한 절단력을 구분한다. 관련 식과 API의 적용 범위를 참고한다. <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/docs/SECTION_CHECKS.md">수식 및 API 범위</a></p>
+<h3 id="heated-cantilever">선가력한 캔틸레버에 온도장 전달</h3>
+<pre>python -m examples.results.heated_cantilever</pre>
+<p>별도 예제의 2 m 캔틸레버는 20 °C에서 하향 끝단하중 1 kN을 받는다. 하면만 가열한다. 삼각형 세 절점을 ID로 연결하고 평균온도를 세 적분 위치의 수락된 재료 온도와 비교한다.</p>
+<div class="table" role="region" aria-label="Cantilever response" tabindex="0"><table><thead><tr><th>시간(s)</th><th>파이버 온도 범위(°C)</th><th>끝단 UY(mm)</th></tr></thead>
+<tbody><tr><td>0</td><td>20.000–20.000</td><td>−0.468750</td></tr>
+<tr><td>30</td><td>20.035–21.751</td><td>−0.094089</td></tr>
+<tr><td>60</td><td>20.131–23.236</td><td>+0.219419</td></tr>
+<tr><td>90</td><td>20.283–24.555</td><td>+0.486537</td></tr>
+<tr><td>120</td><td>20.489–25.755</td><td>+0.715995</td></tr></tbody></table></div>
+<p>UY는 위쪽이 양이다. 하부가 상부보다 더 팽창한다. 도심 파이버 8개를 쓰면 연속 직사각형 단면보다 초기 처짐 크기가 20% 커진다. 메시를 세분하기 전에 단면2차모멘트와 단면력을 확인한다. <a href="https://github.com/structfire-lab/FireDesignPy/blob/main/docs/HEATED_CANTILEVER.md">단면 관성 및 힘 검산</a></p>
+<p>이론 매뉴얼의 축구속, 열곡률 및 유연한 골조 구속을 비교한다. 각 선형 예제에는 별도의 형상과 지정 온도를 사용한다. <a href="restraint.html">축구속</a> <a href="gradient.html">열곡률</a> <a href="subframe.html">유연한 골조 구속</a></p>
+<p>열구속과 재하 순서 예제에서 선형 기하와 Corotational 정식화를 비교하고 가열된 골조를 제하한다. <a href="paths.html">열구속과 재하 순서</a></p>
+</article>
+<footer><a href="#top">맨 위로</a><a href="index.html">이전 ‹ 내화피복 강관</a></footer>
+</main>
+</div>
+<script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body>
+</html>

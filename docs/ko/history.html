@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>첫 가열 중 제하와 재재하 | FireDesignPy</title>
+<link rel="stylesheet" href="../manual.css">
+<link rel="stylesheet" href="../theory.css">
+<link rel="alternate" hreflang="en" href="../history.html"></head>
+<body id="top">
+<a class="skip" href="#main">본문으로</a>
+<header><a class="brand" href="theory.html">FireDesignPy</a><span>이론 매뉴얼</span>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub 저장소</a><a class="overview" href="overview.html">프로그램 구성</a><a id="language" hreflang="en" lang="en" href="../history.html">English</a></header>
+<div class="layout">
+<nav aria-label="이론 목차">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">목차</label>
+<div class="caption">이론 매뉴얼</div>
+<div id="topics"><details><summary>1   삼각형 요소를 이용한 단면의 비정상 열전달</summary>
+<a class="topic" href="theory.html">개요</a><ol><li><a href="theory.html#field">형상과 열전도</a></li>
+<li><a href="theory.html#storage">시간 증분과 축열</a></li>
+<li><a href="theory.html#edge">대류와 복사</a></li>
+<li><a href="theory.html#check">가열 경계의 검산</a></li>
+<li><a href="theory.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>2   절점 온도를 강재 파이버에 전달하는 방법</summary>
+<a class="topic" href="transfer.html">개요</a><ol><li><a href="transfer.html#mean">같은 삼각형의 평균온도</a></li>
+<li><a href="transfer.html#inertia">평균온도가 맞아도 휨강성이 낮아지는 이유</a></li>
+<li><a href="transfer.html#check">상온 기준값 검산</a></li>
+<li><a href="transfer.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>3   가열 중 콘크리트의 압축 거동</summary>
+<a class="topic" href="concrete.html">개요</a><ol><li><a href="concrete.html#sign">입력과 적용 범위</a></li>
+<li><a href="concrete.html#rise">상승부 응력과 초기 접선</a></li>
+<li><a href="concrete.html#check">동일 온도에서의 검산</a></li>
+<li><a href="concrete.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>4   부재 내부의 축방향 변위</summary>
+<a class="topic" href="axial.html">개요</a><ol><li><a href="axial.html#mode">운동학</a></li>
+<li><a href="axial.html#work">국부 평형과 정적 축약</a></li>
+<li><a href="axial.html#check">축강성이 일정한 경우의 검산</a></li>
+<li><a href="axial.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>5   표면 열교환과 공동 복사</summary>
+<a class="topic" href="cavity.html">개요</a><ol><li><a href="cavity.html#geometry">열을 주고받는 면</a></li>
+<li><a href="cavity.html#walls">폐쇄 공동과 열유속 부호</a></li>
+<li><a href="cavity.html#opening">가상 개구부가 있는 오목부</a></li>
+<li><a href="cavity.html#gas">열용량을 무시한 기체</a></li>
+<li><a href="cavity.html#check">정사각형 공동 검산</a></li>
+<li><a href="cavity.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>6   고온 구조용 강재</summary>
+<a class="topic" href="heated-steel.html">개요</a><ol><li><a href="heated-steel.html#properties">온도에 따른 강도와 강성</a></li>
+<li><a href="heated-steel.html#expansion">자유팽창과 기계적 변형률</a></li>
+<li><a href="heated-steel.html#envelope">일정 온도의 단조재하 포락선</a></li>
+<li><a href="heated-steel.html#check">기준 상태와 전이부 접선 검산</a></li>
+<li><a href="heated-steel.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>7   정사각형 개구부를 통한 복사</summary>
+<a class="topic" href="opening.html">개요</a><ol><li><a href="opening.html#square">형상과 형상계수</a></li>
+<li><a href="opening.html#power">흑체 벽의 열평형</a></li>
+<li><a href="opening.html#gray">조립 결과와 두 도함수 검산</a></li>
+<li><a href="opening.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>8   온도경사를 받는 비선형 파이버 단면</summary>
+<a class="topic" href="heated-section.html">개요</a><ol><li><a href="heated-section.html#strain">전체 변형률과 온도 이력</a></li>
+<li><a href="heated-section.html#tangent">단면력과 온도 고정 접선</a></li>
+<li><a href="heated-section.html#check">자유 곡률과 구속 상태 검산</a></li>
+<li><a href="heated-section.html#sources">참고문헌</a></li>
+</ol></details>
+<details open><summary>9   첫 가열 중 제하와 재재하</summary>
+<a class="topic" aria-current="page" href="history.html">개요</a><ol><li><a href="history.html#state">증분 시작 상태</a></li>
+<li><a href="history.html#steel">변형률 반전 시 강재</a></li>
+<li><a href="history.html#concrete">콘크리트 압축과 개폐</a></li>
+<li><a href="history.html#check">독립 재료점 두 개의 검산</a></li>
+<li><a href="history.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>10   온도장에서 골조 평형까지</summary>
+<a class="topic" href="equilibrium.html">개요</a><ol><li><a href="equilibrium.html#transfer">열해석과 구조해석 단계 구분</a></li>
+<li><a href="equilibrium.html#balance">일정 하중에서의 평형</a></li>
+<li><a href="equilibrium.html#reaction">현재 형상에서 모멘트 검산</a></li>
+<li><a href="equilibrium.html#check">연계 예제 실행</a></li>
+<li><a href="equilibrium.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>11   자유팽창과 축방향 구속</summary>
+<a class="topic" href="restraint.html">개요</a><ol><li><a href="restraint.html#bar">열변형률 지정</a></li>
+<li><a href="restraint.html#balance">양쪽 극한 조건 검산</a></li>
+<li><a href="restraint.html#check">설치 패키지 검산</a></li>
+<li><a href="restraint.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>12   열곡률과 휨 구속</summary>
+<a class="topic" href="gradient.html">개요</a><ol><li><a href="gradient.html#field">두 파이버의 자유열변형률</a></li>
+<li><a href="gradient.html#bend">휨을 허용하거나 구속하는 경우</a></li>
+<li><a href="gradient.html#check">설치 패키지 검산</a></li>
+<li><a href="gradient.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>13   보·기둥 부분골조의 열팽창 구속</summary>
+<a class="topic" href="subframe.html">개요</a><ol><li><a href="subframe.html#model">접합 절점 분리</a></li>
+<li><a href="subframe.html#reduce">수직변위와 회전각 소거</a></li>
+<li><a href="subframe.html#work">반력과 에너지 비교</a></li>
+<li><a href="subframe.html#check">설치 패키지 검산</a></li>
+<li><a href="subframe.html#sources">참고문헌</a></li>
+</ol></details>
+
+<div class="references"><b>예제 매뉴얼</b><a href="index.html">내화피복 강관</a><a href="beam.html">가열 강재 보</a><b>검증</b><a href="verification.html#ch-9">이 장의 검증</a><b>부록</b>
+<a href="implementation.html#chapter-9">소스 코드와 버전</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="theory.html">이론 매뉴얼</a>   /   제9장</div><a href="equilibrium.html">다음 항목 ›</a></div>
+<article>
+<h1>첫 가열 중 제하와 재재하</h1>
+<p>응력은 전체 변형률이나 온도 변화로 달라진다. 같은 온도와 변형률이라도 이전 재하 경로가 다르면 응력이 달라질 수 있다.</p>
+<section><h2 id="state">1   증분 시작 상태</h2>
+<p>이 장의 단축 재료점에는 전체 변형률과 온도를 입력한다. 자유열변형률을 내부에서 한 번 뺀다.</p><div class="eq" id="eq-9.1"><span>m = ε − ε<sup>th</sup>(T)</span><a href="#eq-9.1" aria-label="식 9.1">(9.1)</a></div><p class="basis" data-for="9.1">전체 변형률 규약과 자유열팽창 <a href="#ref-1">[1]</a> <a href="#ref-3">[3]</a> <a href="#ref-4">[4]</a></p><details class="symbols" data-eq="9.1" open><summary>기호와 단위 (9.1)</summary><dl><dt>m, ε, ε<sup>th</sup></dt><dd>기계적·전체·자유열변형률(무차원)</dd><dt>T</dt><dd>재료점 온도(°C)</dd></dl></details><p>변형률은 무차원이며 예제는 20 °C에서 무응력이다. 시행 상태(trial)는 직전 확정 상태(committed)를 바꾸지 않는다. 여러 후보를 같은 상태에서 평가하고 선택한 결과만 확정한다. 단면과 골조에서는 모든 재료점의 수락(accepted)을 함께 관리한다.</p></section>
+<section><h2 id="steel">2   변형률 반전 시 강재</h2>
+<p>p는 부호 있는 소성변형률, a는 누적 소성변형률, E는 현재 초기 탄성계수(Pa)이다. 강재 포락선에서 현재 저항 R을 구한다. 다음 이력 규칙은 이 구현에서 정한 가정이다. <a href="heated-steel.html#envelope">강재 포락선</a></p><div class="eq" id="eq-9.2"><span>σ* = E (m − pₙ),   x = aₙ + |σ*|/E</span><a href="#eq-9.2" aria-label="식 9.2">(9.2)</a></div><p class="basis" data-for="9.2">강재의 시행응력과 국부 등가변형률 <a href="#ref-2">[2]</a></p><details class="symbols" data-eq="9.2" open><summary>기호와 단위 (9.2)</summary><dl><dt>σ*, E</dt><dd>탄성 시행응력과 현재 탄성계수(Pa)</dd><dt>m, pₙ, aₙ, x</dt><dd>기계적 변형률, 이전의 부호 있는 소성변형률 및 누적 소성변형률과 포락선 입력(무차원)</dd></dl></details><div class="eq" id="eq-9.3"><span>R = s(min(x, 0.02), T)</span><a href="#eq-9.3" aria-label="식 9.3">(9.3)</a></div><p class="basis" data-for="9.3">단조 포락선에 적용한 상한 <a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p><details class="symbols" data-eq="9.3" open><summary>기호와 단위 (9.3)</summary><dl><dt>R, s</dt><dd>현재 저항과 포락선 응력 크기(Pa)</dd><dt>x, T</dt><dd>상한 0.02의 시행 변형률 및 온도(°C)</dd></dl></details><p>|σ*| ≤ R이면 pₙ과 aₙ을 유지하고 탄성 예측값을 쓴다. 초과하면 h = sign(σ*)로 두고 다음과 같이 보정한다.</p><div class="eq" id="eq-9.4"><span>Δa = (|σ*| − R)/E,   σ = h R</span><a href="#eq-9.4" aria-label="식 9.4">(9.4)</a></div><p class="basis" data-for="9.4">응력 보정량을 탄성계수로 나눈 국부 소성 보정 <a href="#ref-2">[2]</a></p><details class="symbols" data-eq="9.4" open><summary>기호와 단위 (9.4)</summary><dl><dt>Δa, h</dt><dd>누적 소성변형률 증분과 시행응력의 부호</dd><dt>σ*, σ, R, E</dt><dd>시행응력, 보정 응력, 저항과 현재 탄성계수(Pa)</dd></dl></details><div class="eq" id="eq-9.5"><span>p = pₙ + h Δa,   a = aₙ + Δa</span><a href="#eq-9.5" aria-label="식 9.5">(9.5)</a></div><p class="basis" data-for="9.5">부호 있는 증분과 누적 증분 <a href="#ref-2">[2]</a></p><details class="symbols" data-eq="9.5" open><summary>기호와 단위 (9.5)</summary><dl><dt>p, a</dt><dd>갱신한 부호 있는 소성변형률과 누적 소성변형률. n은 직전 수락 상태(accepted)</dd><dt>h, Δa</dt><dd>시행응력 부호와 0 이상의 소성변형률 증분(무차원)</dd></dl></details><p>반전 시 p는 감소해도 a는 증가할 수 있다. 접선은 활성 포락선의 기울기를 따르며 평탄부에서는 0이다. 온도는 20~1100 °C에서 감소하지 않아야 하고 |m|과 a는 각각 0.15 이하이다. 하강부는 제외한다.</p></section>
+<section><h2 id="concrete">3   콘크리트 압축과 개폐</h2>
+<p>H는 현재 시행을 포함한 최고온도이다. 과도크리프 계수 φ는 3장의 매개변수를 쓴다. 콘크리트 압축응력 σ ≤ 0, 부호 있는 과도크리프 변형률 c, 양의 상온 강도 f₀를 사용하며 단계 종료 응력으로 증분을 계산한다. <a href="concrete.html#rise">제3장</a></p><div class="eq" id="eq-9.6"><span>Δφ = φ(H) − φ(Hₙ),   c = cₙ + (σ/f₀) Δφ</span><a href="#eq-9.6" aria-label="식 9.6">(9.6)</a></div><p class="basis" data-for="9.6">문헌 식 (8)의 인장 양 부호와 최고온도 적용 <a href="#ref-3">[3]</a></p><details class="symbols" data-eq="9.6" open><summary>기호와 단위 (9.6)</summary><dl><dt>H, Hₙ, φ</dt><dd>시행 온도, 이전 최고온도(°C)와 과도크리프 계수(무차원)</dd><dt>Δφ, c, cₙ</dt><dd>계수 증분, 갱신 전후 과도변형률</dd><dt>σ, f₀</dt><dd>종료 응력(압축 음)과 양의 기준 강도(Pa)</dd></dl></details><p>압축에서 탄성 복귀 시 제하계수 Eᵤ와 잔류 소성변형률 pₙ을 쓴다. m = pₙ + c + σ/Eᵤ에 식 (9.6)을 대입하면 다음 예측식을 얻는다.</p><div class="eq" id="eq-9.7"><span>σ* = (m − pₙ − cₙ) / (1/Eᵤ + Δφ/f₀)</span><a href="#eq-9.7" aria-label="식 9.7">(9.7)</a></div><p class="basis" data-for="9.7">종료 응력을 유지한 탄성 예측 <a href="#ref-3">[3]</a> <a href="#ref-4">[4]</a></p><details class="symbols" data-eq="9.7" open><summary>기호와 단위 (9.7)</summary><dl><dt>σ*, Eᵤ, f₀</dt><dd>응력 예측값, 제하계수와 기준 압축강도(Pa)</dd><dt>m, pₙ, cₙ, Δφ</dt><dd>기계적 변형률, 직전 잔류 소성변형률과 과도변형률, 계수 증분</dd></dl></details><p>인장 예측 시 응력은 0이고 닫히는 경계에서는 압축 측 접선을 택한다. 탄성 복귀 접선은 식 (9.7) 분모의 역수이다. 한계를 넘으면 종료 응력과 크리프를 연계해 상승부를 푼다. 등온 제하에서 과도크리프는 유지되고 압축 상태에서 최고온도가 올라갈 때만 크기가 증가한다.</p>
+<p>예제는 20~800 °C의 첫 가열에 한정한다. 압축 최대강도 이후의 거동, 인장균열과 냉각 가정의 변경은 다루지 않는다.</p></section>
+<section><h2 id="check">4   독립 재료점 두 개의 검산</h2>
+<p>아래 함수는 기계적 변형률 e를 전체 변형률로 변환한다. 500 °C에서 강재를 제하·재재하한 뒤 e = 0으로 복귀한다. 300 °C에서 콘크리트를 열고 닫은 뒤 더 높은 온도의 시행을 폐기한다. 반복 실험에 맞춰 보정한 결과는 아니다.</p><pre><code class="python">from math import isclose
+from firestructpy.materials.history import (
+    SteelHistoryPoint, ConcreteHistoryPoint,
+)
+from firestructpy.materials.steel import thermal_strain
+from firestructpy.materials.concrete import thermal_strain_relative
+
+steel = SteelHistoryPoint(355e6)
+th = thermal_strain(500.)
+def take(e):
+    steel.trial(e + th, 500.)
+    return steel.commit()
+
+a = take(.004)
+b = take(.0035)
+assert (a.branch, b.branch) == ("plastic", "elastic")
+assert a.plastic == b.plastic
+assert isclose((a.stress-b.stress)/.0005, b.tangent)
+c = take(.0042)
+d = take(0.)
+assert d.stress &lt; 0 and d.plastic &lt; c.plastic
+assert d.accumulated &gt; c.accumulated &gt; b.accumulated
+try:
+    steel.trial(0., 490.)
+except ValueError:
+    assert steel.pending is None and steel.committed is d
+else:
+    raise AssertionError("unexpected steel cooling")
+
+fc = 30e6
+point = ConcreteHistoryPoint(fc)
+def load(T, e):
+    old = point.committed
+    s = point.trial(e + thermal_strain_relative(T), T)
+    assert isclose(s.creep, old.creep + s.stress*s.delta_phi/fc,
+                   abs_tol=1e-15)
+    return point.commit()
+
+load(20., -.0003)
+hot = load(300., -.0015)
+unload = load(300., -.001)
+opened = load(300., .0005)
+closed = load(300., -.001)
+assert hot.creep &lt; 0 and hot.creep == closed.creep
+assert unload.branch == closed.branch == "elastic_cycle"
+assert opened.stress == 0 and closed.stress &lt; 0
+assert isclose(unload.stress, closed.stress)
+trial = point.trial(thermal_strain_relative(400.)-.002, 400.)
+assert trial.creep &lt; closed.creep
+assert point.rollback() is closed and point.pending is None</code></pre></section>
+
+<h2 id="sources">참고문헌</h2>
+<p>식 번호는 이 매뉴얼의 번호다. 각 식 아래 링크는 원문 출처이며 참고문헌의 식 번호 링크로 본문에 돌아올 수 있다.</p>
+<ol class="refs"><li id="ref-1"><a href="https://knowledge.bsigroup.com/products/eurocode-3-design-of-steel-structures-structural-fire-design">BSI (2024).</a> <i>BS EN 1993-1-2, Eurocode 3 — Design of steel structures — Structural fire design</i>. Section 5.3.1.1, Tables 5.2 and 5.3 and Fig. 5.3. Section 5.3.1.2, Eqs. (5.7)–(5.9) for thermal elongation. <span class="backlinks">매뉴얼 식 <a href="#eq-9.1">(9.1)</a> <a href="#eq-9.3">(9.3)</a></span></li>
+<li id="ref-2">Yaw, L. L. (2017). <i>Nonlinear Static — 1D Plasticity — Isotropic and Kinematic Hardening</i>. Walla Walla University, January 18 draft, §§3.2–3.3. Background on uniaxial prediction and return. The capped envelope and accumulated-strain update here are local choices. <span class="backlinks">매뉴얼 식 <a href="#eq-9.2">(9.2)</a> <a href="#eq-9.3">(9.3)</a> <a href="#eq-9.4">(9.4)</a> <a href="#eq-9.5">(9.5)</a></span></li>
+<li id="ref-3"><a href="https://doi.org/10.1016/j.firesaf.2012.02.001">Gernay &amp; Franssen (2012).</a> <i>A formulation of the Eurocode 2 concrete model at elevated temperature that includes an explicit term for transient creep</i>. Fire Safety Journal 51, 1–9. Table 1, Eqs. (8)–(11). First heating, transient creep and instantaneous strain. <span class="backlinks">매뉴얼 식 <a href="#eq-9.1">(9.1)</a> <a href="#eq-9.6">(9.6)</a> <a href="#eq-9.7">(9.7)</a></span></li>
+<li id="ref-4"><a href="https://knowledge.bsigroup.com/products/eurocode-4-design-of-composite-steel-and-concrete-structures-part-1-2-structural-fire-design">BSI (2026).</a> <i>BS EN 1994-1-2, Eurocode 4, Part 1-2, Structural fire design</i>. Table 5.5 and Eqs. (5.29)–(5.30). Concrete parameters and thermal expansion. The code subtracts the reference value at 20 °C. <span class="backlinks">매뉴얼 식 <a href="#eq-9.1">(9.1)</a> <a href="#eq-9.7">(9.7)</a></span></li></ol>
+<p><a href="implementation.html#chapter-9">제9장 소스 파일과 예제 버전</a></p>
+<p class="scope">제시된 식에 대한 검산이다. 실험 검증 등급은 미지정이며 실무 적용은 보류 중이다.</p>
+</article>
+<footer><a href="heated-section.html">‹ 이전 항목</a><a href="#top">맨 위로</a><a href="equilibrium.html">다음 항목 ›</a></footer>
+</main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

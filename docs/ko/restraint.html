@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자유팽창과 축방향 구속 | FireDesignPy</title>
+<link rel="stylesheet" href="../manual.css">
+<link rel="stylesheet" href="../theory.css">
+<link rel="alternate" hreflang="en" href="../restraint.html"></head>
+<body id="top">
+<a class="skip" href="#main">본문으로</a>
+<header><a class="brand" href="theory.html">FireDesignPy</a><span>이론 매뉴얼</span>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub 저장소</a><a class="overview" href="overview.html">프로그램 구성</a><a id="language" hreflang="en" lang="en" href="../restraint.html">English</a></header>
+<div class="layout">
+<nav aria-label="이론 목차">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">목차</label>
+<div class="caption">이론 매뉴얼</div>
+<div id="topics"><details><summary>1   삼각형 요소를 이용한 단면의 비정상 열전달</summary>
+<a class="topic" href="theory.html">개요</a><ol><li><a href="theory.html#field">형상과 열전도</a></li>
+<li><a href="theory.html#storage">시간 증분과 축열</a></li>
+<li><a href="theory.html#edge">대류와 복사</a></li>
+<li><a href="theory.html#check">가열 경계의 검산</a></li>
+<li><a href="theory.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>2   절점 온도를 강재 파이버에 전달하는 방법</summary>
+<a class="topic" href="transfer.html">개요</a><ol><li><a href="transfer.html#mean">같은 삼각형의 평균온도</a></li>
+<li><a href="transfer.html#inertia">평균온도가 맞아도 휨강성이 낮아지는 이유</a></li>
+<li><a href="transfer.html#check">상온 기준값 검산</a></li>
+<li><a href="transfer.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>3   가열 중 콘크리트의 압축 거동</summary>
+<a class="topic" href="concrete.html">개요</a><ol><li><a href="concrete.html#sign">입력과 적용 범위</a></li>
+<li><a href="concrete.html#rise">상승부 응력과 초기 접선</a></li>
+<li><a href="concrete.html#check">동일 온도에서의 검산</a></li>
+<li><a href="concrete.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>4   부재 내부의 축방향 변위</summary>
+<a class="topic" href="axial.html">개요</a><ol><li><a href="axial.html#mode">운동학</a></li>
+<li><a href="axial.html#work">국부 평형과 정적 축약</a></li>
+<li><a href="axial.html#check">축강성이 일정한 경우의 검산</a></li>
+<li><a href="axial.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>5   표면 열교환과 공동 복사</summary>
+<a class="topic" href="cavity.html">개요</a><ol><li><a href="cavity.html#geometry">열을 주고받는 면</a></li>
+<li><a href="cavity.html#walls">폐쇄 공동과 열유속 부호</a></li>
+<li><a href="cavity.html#opening">가상 개구부가 있는 오목부</a></li>
+<li><a href="cavity.html#gas">열용량을 무시한 기체</a></li>
+<li><a href="cavity.html#check">정사각형 공동 검산</a></li>
+<li><a href="cavity.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>6   고온 구조용 강재</summary>
+<a class="topic" href="heated-steel.html">개요</a><ol><li><a href="heated-steel.html#properties">온도에 따른 강도와 강성</a></li>
+<li><a href="heated-steel.html#expansion">자유팽창과 기계적 변형률</a></li>
+<li><a href="heated-steel.html#envelope">일정 온도의 단조재하 포락선</a></li>
+<li><a href="heated-steel.html#check">기준 상태와 전이부 접선 검산</a></li>
+<li><a href="heated-steel.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>7   정사각형 개구부를 통한 복사</summary>
+<a class="topic" href="opening.html">개요</a><ol><li><a href="opening.html#square">형상과 형상계수</a></li>
+<li><a href="opening.html#power">흑체 벽의 열평형</a></li>
+<li><a href="opening.html#gray">조립 결과와 두 도함수 검산</a></li>
+<li><a href="opening.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>8   온도경사를 받는 비선형 파이버 단면</summary>
+<a class="topic" href="heated-section.html">개요</a><ol><li><a href="heated-section.html#strain">전체 변형률과 온도 이력</a></li>
+<li><a href="heated-section.html#tangent">단면력과 온도 고정 접선</a></li>
+<li><a href="heated-section.html#check">자유 곡률과 구속 상태 검산</a></li>
+<li><a href="heated-section.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>9   첫 가열 중 제하와 재재하</summary>
+<a class="topic" href="history.html">개요</a><ol><li><a href="history.html#state">증분 시작 상태</a></li>
+<li><a href="history.html#steel">변형률 반전 시 강재</a></li>
+<li><a href="history.html#concrete">콘크리트 압축과 개폐</a></li>
+<li><a href="history.html#check">독립 재료점 두 개의 검산</a></li>
+<li><a href="history.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>10   온도장에서 골조 평형까지</summary>
+<a class="topic" href="equilibrium.html">개요</a><ol><li><a href="equilibrium.html#transfer">열해석과 구조해석 단계 구분</a></li>
+<li><a href="equilibrium.html#balance">일정 하중에서의 평형</a></li>
+<li><a href="equilibrium.html#reaction">현재 형상에서 모멘트 검산</a></li>
+<li><a href="equilibrium.html#check">연계 예제 실행</a></li>
+<li><a href="equilibrium.html#sources">참고문헌</a></li>
+</ol></details>
+<details open><summary>11   자유팽창과 축방향 구속</summary>
+<a class="topic" aria-current="page" href="restraint.html">개요</a><ol><li><a href="restraint.html#bar">열변형률 지정</a></li>
+<li><a href="restraint.html#balance">양쪽 극한 조건 검산</a></li>
+<li><a href="restraint.html#check">설치 패키지 검산</a></li>
+<li><a href="restraint.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>12   열곡률과 휨 구속</summary>
+<a class="topic" href="gradient.html">개요</a><ol><li><a href="gradient.html#field">두 파이버의 자유열변형률</a></li>
+<li><a href="gradient.html#bend">휨을 허용하거나 구속하는 경우</a></li>
+<li><a href="gradient.html#check">설치 패키지 검산</a></li>
+<li><a href="gradient.html#sources">참고문헌</a></li>
+</ol></details>
+<details><summary>13   보·기둥 부분골조의 열팽창 구속</summary>
+<a class="topic" href="subframe.html">개요</a><ol><li><a href="subframe.html#model">접합 절점 분리</a></li>
+<li><a href="subframe.html#reduce">수직변위와 회전각 소거</a></li>
+<li><a href="subframe.html#work">반력과 에너지 비교</a></li>
+<li><a href="subframe.html#check">설치 패키지 검산</a></li>
+<li><a href="subframe.html#sources">참고문헌</a></li>
+</ol></details>
+
+<div class="references"><b>예제 매뉴얼</b><a href="index.html">내화피복 강관</a><a href="beam.html">가열 강재 보</a><b>검증</b><a href="verification.html#ch-11">이 장의 검증</a><b>부록</b>
+<a href="implementation.html#chapter-11">소스 코드와 버전</a></div>
+</div></nav>
+<main id="main"><div class="trail"><div><a href="theory.html">이론 매뉴얼</a>   /   제11장</div><a href="gradient.html">다음 항목 ›</a></div>
+<article>
+<h1>자유팽창과 축방향 구속</h1>
+<p>같은 온도 상승에서도 축방향 경계조건에 따라 부재 신장과 압축력의 크기가 달라진다.</p>
+<section><h2 id="bar">1   열변형률 지정</h2>
+<figure><svg viewBox="0 0 250 140" role="img" aria-label="Two bars with a free or restrained right end">
+<g stroke="#34566e" stroke-width="1.6" fill="none"><path d="M22 14V57M22 36H196M196 36H225l-8 -5m8 5l-8 5M22 81V126M22 103H196M196 81V126"></path><path stroke="#ac4921" d="M46 91H83l-7 -4m7 4l-7 4M173 91H136l7 -4m-7 4l7 4"></path><g font-size="12" fill="#2d485d" stroke="none"><text x="62" y="22">자유팽창</text><text x="48" y="121">축구속</text></g></g></svg>
+<figcaption>왼쪽은 고정하고 오른쪽 수평 구속만 바꾼다.</figcaption></figure><p>무재하 초기 위치에서 오른쪽 끝의 수평변위를 잰다. 오른쪽 이동과 인장을 양으로 한다. 일정한 재료 물성과 균일한 온도 상승을 가정한다.</p><div class="eq" id="eq-11.1"><span>εᵗʰ = α (T − T₀),   uᶠ = L εᵗʰ</span><a href="#eq-11.1" aria-label="식 11.1">(11.1)</a></div><p class="basis" data-for="11.1">일정 물성의 균일 팽창 <a href="#ref-1">[1]</a></p><details class="symbols" data-eq="11.1" open><summary>기호와 단위 (11.1)</summary><dl><dt>T, T₀, α</dt><dd>현재 및 기준 온도(°C)와 일정한 열팽창계수(K⁻¹)</dd><dt>εᵗʰ, L, uᶠ</dt><dd>자유열변형률, 길이(m)와 자유 신장량(m)</dd></dl></details><div class="eq" id="eq-11.2"><span>N = EA (u/L − εᵗʰ)</span><a href="#eq-11.2" aria-label="식 11.2">(11.2)</a></div><p class="basis" data-for="11.2">열변형률을 한 번 뺀 축 적합조건 <a href="#ref-1">[1]</a></p><details class="symbols" data-eq="11.2" open><summary>기호와 단위 (11.2)</summary><dl><dt>N, E, A</dt><dd>축력(N, 인장 양), 탄성계수(Pa)와 면적(m²)</dd><dt>u, L, εᵗʰ</dt><dd>우향 끝단 변위(m), 초기 길이(m)와 자유열변형률</dd></dl></details></section>
+<section><h2 id="balance">2   양쪽 극한 조건 검산</h2>
+<p>자유팽창은 N = 0, 완전 축구속은 끝단의 상대변위 0을 적용한다. 양단에 별도 축하중이 없으면 수평반력의 합은 0이다.</p><div class="eq" id="eq-11.3"><span>Rₓᴬ = −N,   Rₓᴮ = N</span><a href="#eq-11.3" aria-label="식 11.3">(11.3)</a></div><p class="basis" data-for="11.3">외부 축하중이 없는 양단 반력 <a href="#ref-2">[2]</a></p><details class="symbols" data-eq="11.3" open><summary>기호와 단위 (11.3)</summary><dl><dt>Rₓᴬ, Rₓᴮ, N</dt><dd>A와 B의 우향 수평반력과 인장 양의 축력(N)</dd></dl></details><p>길이 4 m에서 50 K 상승하면 자유 이동량은 2.400 mm이다. 완전 구속하면 N = −1,200 kN, 응력은 −120 MPa이다. 이 가정에서 축력은 길이에 무관하다.</p><p>강재 물성이 온도에 따라 변하면 일정한 열팽창계수 대신 각 온도에서의 자유열변형률 차를 쓴다. <a href="heated-steel.html">열변형률 함수</a></p></section>
+<section><h2 id="check">3   설치 패키지 검산</h2>
+<p>연구용 평면 모델에서 ±0.1 m의 동일한 점 파이버 두 개로 A = 0.01 m², I = 0.0001 m⁴를 구성한다. E = 200 GPa, α = 12 × 10⁻⁶ K⁻¹이고 작은 변위를 가정한다. 별도 역학 하중은 없다.</p><pre><code class="python">import numpy as np
+from firestructpy.model import Node, Restraint
+from firestructpy.sections import Fiber, FiberSection
+from firestructpy.thermoelastic import (
+    ThermalMember, ThermalModel, solve_thermal,
+)
+
+E, alpha, A, c = 200e9, 12e-6, 0.01, 0.1
+I = A*c**2
+def section(rise, gradient=0.):
+    return FiberSection(tuple(
+        Fiber(str(y), y, A/2, E, alpha,
+              20. + rise + gradient*y, 20.)
+        for y in (-c, c)
+    ))
+
+def fixed(*nodes):
+    return tuple(Restraint(i,j) for i in nodes for j in range(3))
+
+def check(actual, expected, tol=1e-8):
+    np.testing.assert_allclose(actual, expected, rtol=1e-10, atol=tol)
+
+L, rise = 4., 50.
+nodes = (Node(0,0), Node(L,0))
+members = (ThermalMember(0,1,section(rise)),)
+for restrained in (False, True):
+    supports = fixed(0) + ((Restraint(1,0),) if restrained else ())
+    r = solve_thermal(ThermalModel(nodes, members, supports))
+    u = 0. if restrained else L*alpha*rise
+    N = -E*A*alpha*rise if restrained else 0.
+    check(r.displacement[1], [u,0,0], 1e-13)
+    check(r.gauss_force[0,:,0], N)
+    check(r.reaction[:,0], [-N,N])
+    check(r.gauss_stress[0], N/A, 1e-6)</code></pre></section>
+
+<h2 id="sources">참고문헌</h2>
+<p>식 번호는 이 매뉴얼의 번호다. 각 식 아래 링크는 원문 출처이며 참고문헌의 식 번호 링크로 본문에 돌아올 수 있다.</p>
+<ol class="refs"><li id="ref-1"><a href="https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/05%3A_Axial_Loading">Engineering LibreTexts.</a> <i>Strength of Materials, Chapter 5, Axial Loading</i>. Thermal deformation, compatibility and the restrained-bar example. Here compression is negative. <span class="backlinks">매뉴얼 식 <a href="#eq-11.1">(11.1)</a> <a href="#eq-11.2">(11.2)</a></span></li>
+<li id="ref-2"><a href="https://engineeringstatics.org/Chapter_05-equations-of-equilibrium.html">Baker &amp; Haynes.</a> <i>Engineering Statics, Chapter 5, Equations of Equilibrium</i>. Planar force and moment balance applied here to the current tip location. <span class="backlinks">매뉴얼 식 <a href="#eq-11.3">(11.3)</a></span></li></ol>
+<p><a href="implementation.html#chapter-11">제11장 소스 파일과 예제 버전</a></p>
+<p class="scope">제시된 식에 대한 검산이다. 실험 검증 등급은 미지정이며 실무 적용은 보류 중이다.</p>
+</article>
+<footer><a href="equilibrium.html">‹ 이전 항목</a><a href="#top">맨 위로</a><a href="gradient.html">다음 항목 ›</a></footer>
+</main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

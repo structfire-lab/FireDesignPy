@@ -76,3 +76,27 @@ th:first-child, td:first-child { text-align: left; }
   pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   .table { overflow: visible; }
 }
+
+/* Shared navigation and program overview. */
+header { flex-wrap: wrap; }
+header .overview, header #language { font-size: 13px; }
+header #language { padding: 2px 10px; border-left: 1px solid #858f94; font-weight: 600; }
+:lang(ko) body, html[lang="ko"] :is(h1,h2,h3,svg) { font-family: "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif; }
+html[lang="ko"] :is(article p,td,dd,li,summary,h1,h2,h3) { word-break: keep-all; overflow-wrap: anywhere; }
+html[lang="ko"] article p { line-height: 1.8; }
+html[lang="ko"] :is(h1,h2) { font-weight: 600; }
+html[lang="ko"] :is(code,pre) { word-break: normal; }
+.sequence { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:20px 0 14px; padding:0; gap:16px; border:0; list-style:none; }
+.sequence li { position:relative; background:#f2f5f7; border-top:3px solid #446a80; }
+.sequence a { text-decoration:none; display:block; padding:10px 10px 13px; color:#213f53; }
+.sequence small { font: 12px Consolas,monospace; color:#516570; }
+.sequence strong, .sequence span { display:block; }
+.sequence strong { margin:4px 0; font-size:14px; }
+.sequence span { font-size:12px; color:#354957; }
+.sequence a:hover strong { text-decoration:underline; }
+.sequence li:not(:last-child)::after { content:"›"; position:absolute; right:-13px; top:28%; font-size:22px; color:#41647a; }
+header a, footer a { overflow-wrap:anywhere; }
+@media(max-width: 1100px){ .sequence { grid-template-columns:repeat(2,minmax(0,1fr)); } .sequence li::after {display:none;} }
+@media(max-width: 550px){ .sequence { grid-template-columns:1fr; gap:7px; } header .overview {margin-left:0;} }
+@media print { .sequence {break-inside:avoid;} }
+.sequence ~ .table :is(th,td) { text-align:left; }

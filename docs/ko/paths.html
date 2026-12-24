@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>열구속과 재하 순서 | FireDesignPy</title>
+<link rel="stylesheet" href="../manual.css"><link rel="stylesheet" href="../theory.css">
+<link rel="alternate" hreflang="en" href="../paths.html"></head><body id="top">
+<a class="skip" href="#main">예제로 이동</a>
+<header><a class="brand" href="verification.html">FireDesignPy</a><span>검증</span>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub 저장소</a><a class="overview" href="overview.html">프로그램 구성</a><a id="language" hreflang="en" lang="en" href="../paths.html">English</a></header>
+<div class="layout"><nav aria-label="검산 예제">
+<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">목차</label>
+<div class="caption">열구속</div><div id="topics"><div class="references">
+<a href="#bar">1   팽창 구속</a><a href="#beam">2   양단 고정보</a>
+<a href="#portal">3   재하 순서</a><a href="#run">4   검사 실행</a>
+<a href="#sources">참고문헌</a>
+<b>관련 자료</b><a href="verification.html">검증 색인</a>
+<a href="restraint.html">이론 매뉴얼</a><a href="beam.html">예제 매뉴얼</a>
+</div></div></nav>
+<main id="main"><div class="trail"><a href="verification.html">검증</a> / 지정 온도</div>
+<article><h1>열구속과 재하 순서</h1>
+<p>같은 골조에 최종 온도 500 °C와 하중 100 kN을 적용해도 이력에 따라 중앙점 변위의 방향이 달라질 수 있다. 재료와 기하의 영향을 먼저 구분한다.</p>
+<p>20 °C에서 항복강도 355 MPa, 탄성계수 200 GPa, 면적 0.01 m²를 사용한다. 보와 기둥은 ±0.1 m에 동일한 파이버 두 개를 두고 요소마다 가우스 3점을 사용한다. 온도는 직접 지정하며 시간은 재하 경로를 나타낸다.</p>
+<h2 id="bar">1   강재 재료점의 팽창 구속</h2>
+<p>전체 변형률을 0으로 유지하고 20 °C에서 600 °C까지 10 K씩 높인다. 응력과 면적을 곱한 축력에서 압축은 음이다. 열별로 가정 하나씩을 바꾼다.</p>
+<div class="table"><table><caption>축력(kN)</caption>
+<thead><tr><th>강재 온도(°C)</th><th>상수</th><th>팽창</th><th>탄성</th><th>이력</th></tr></thead><tbody><tr><td>70</td><td>-1,200.0</td><td>-1,236.0</td><td>-1,236.0</td><td>-1,236.0</td></tr><tr><td>160</td><td>-3,360.0</td><td>-3,561.6</td><td>-3,347.9</td><td>-3,179.9</td></tr><tr><td>400</td><td>-9,120.0</td><td>-10,396.8</td><td>-7,277.8</td><td>-2,711.6</td></tr><tr><td>500</td><td>-11,520.0</td><td>-13,516.8</td><td>-8,110.1</td><td>-2,314.4</td></tr><tr><td>600</td><td>-13,920.0</td><td>-16,796.8</td><td>-5,207.0</td><td>-1,433.2</td></tr></tbody></table></div>
+<p>상수 모델은 12 × 10⁻⁶ K⁻¹와 기준 탄성계수를 쓴다. 팽창 모델은 자유변형률만 바꾸고 탄성 모델은 탄성계수도 바꾼다. 세 탄성 외삽은 항복강도를 넘을 수 있다. 이력 모델은 비탄성 갱신을 거치며 이 단조 경로에서는 포락선과 일치한다. 처음 누적 소성변형률이 관측된 표본은 160 °C이다.</p>
+<p>저감계수, 자유열변형률, 적합조건 및 재료 이력을 함께 확인한다. <a href="heated-steel.html#eq-6.1">저감계수</a> <a href="heated-steel.html#eq-6.2">자유변형률</a> <a href="restraint.html#eq-11.2">적합조건</a> <a href="history.html#eq-9.2">재료 이력</a></p>
+<h2 id="beam">2   변형된 형상 고려</h2>
+<p>4 m 보를 중앙에서 둘로 나누고 양단을 고정한다. 30초 동안 하향 집중하중을 10 kN까지 늘린 뒤 유지하며 다음 30초간 100 °C까지 균일 가열한다. 모두 탄성 범위이다. 60초의 선형 기하 해는 −0.166667 mm, Corotational 정식화는 −0.172404 mm이다. 압축으로 하향 변위가 3.44% 커졌다.</p>
+<p>대칭이므로 양단 회전은 0이다. 현재 반현 길이 ℓ은 반경간 a와 수직변위 v가 만드는 빗변이다. 현에 대한 상대회전의 크기는 |atan(v/a)|이다. 양쪽 변형에너지의 합을 미분해 수직 평형을 독립 검산한다.</p>
+<div class="eq" id="eq-V1"><span>N = EA [(ℓ − a)/a − εᵗʰ]</span><a href="#eq-V1">(V1)</a></div>
+<p class="basis">보 절반의 축력</p>
+<details class="symbols" open><summary>기호와 단위 (V1)</summary><dl>
+<dt>N, E, A</dt><dd>현 축력(N, 인장 양), 탄성계수(Pa)와 면적(m²)</dd>
+<dt>ℓ, a, εᵗʰ</dt><dd>현재와 초기 반현 길이(m), 자유열변형률</dd></dl></details>
+<div class="eq" id="eq-V2"><span>P + 2 [Nv/ℓ + 12EI atan(v/a)/ℓ²] = 0</span><a href="#eq-V2">(V2)</a></div>
+<p class="basis">이산 모델의 수직 평형</p>
+<details class="symbols" open><summary>기호와 단위 (V2)</summary><dl>
+<dt>P, v, N</dt><dd>하향 하중 크기(N), 상향 변위(m)와 인장 양의 현 축력(N)</dd>
+<dt>E, I</dt><dd>탄성계수(Pa)와 파이버 단면2차모멘트(0.0001 m⁴)</dd>
+<dt>ℓ, a, atan</dt><dd>현재 및 초기 반현 길이(m), 역탄젠트(rad)</dd></dl></details>
+<p>대칭인 두 요소에 대한 검산이다. 연속 보·기둥 해로의 수렴은 별도 문제다.</p>
+<h2 id="portal">3   재하와 가열 순서 반전</h2>
+<figure><svg viewBox="0 0 250 148" role="img" aria-label="Portal with two fixed column bases and a central load">
+<g stroke="#355974" fill="none" stroke-width="2"><path d="M20 126h46M43 126V44H207V126M184 126h46M125 9V42l-5 -8m5 8l5 -8"></path></g>
+<path stroke="#b2481f" stroke-width="4" d="M43 49H207"></path>
+<g fill="#23435a" font-size="13"><text x="22" y="141">A</text><text x="26" y="40">B</text><text x="212" y="40">C</text><text x="220" y="141">D</text><text x="109" y="38">E</text><text x="135" y="20">P</text><text x="61" y="90">3 m</text><text x="113" y="68">4 m</text></g></svg><figcaption>보만 가열하며 기둥은 20 °C로 유지한다.</figcaption></figure>
+<p>3 m 높이의 기둥 두 개에 보를 강접한다. 각 기둥은 한 요소이며 기둥 하부는 고정한다. Corotational 정식화를 사용하고 무재하 원위치에서 E의 상향 변위를 양으로 둔다.</p>
+<p>각 구간은 30초, 증분은 3초이다. 가열 시 20 °C에서 목표 온도까지 선형 증가시킨다. 펄스 재하 시 15초 동안 400 kN까지 올렸다가 남은 15초 동안 100 kN까지 제하한다. 두 번째 구간 동안 첫 구간의 종료값은 유지한다.</p>
+<div class="table" style="clear:both"><table><caption>최종 중앙 변위(mm)</caption>
+<thead><tr><th>온도</th><th>최대 → 종료(kN)</th><th>선재하</th><th>선가열</th></tr></thead>
+<tbody><tr><td>100 °C</td><td>10 → 10</td><td>+0.411577</td><td>+0.411577</td></tr>
+<tr><td>500 °C</td><td>400 → 400</td><td>−15.424353</td><td>−15.424353</td></tr>
+<tr><td>500 °C</td><td>400 → 100</td><td>+1.040950</td><td>−1.964087</td></tr></tbody></table></div>
+<figure style="float:none;width:100%;max-width:600px;margin:14px 0"><svg viewBox="0 0 525 290" role="img" aria-label="Pulse paths. Load first ends above zero. Heat first reaches minus 15.42 mm and ends below zero."><g fill="#294152" font-size="13">
+<path stroke="#234f78" stroke-width="2" d="M63 14H94"></path><text x="100" y="19">선재하</text>
+<path stroke="#ab4520" stroke-width="2" stroke-dasharray="6 3" d="M218 14H249"></path><text x="255" y="19">선가열</text>
+<text x="8" y="41">mm</text><path stroke="#d1d9de" d="M54 232H498"></path><text x="45" y="236" text-anchor="end">-15</text><path stroke="#d1d9de" d="M54 187H498"></path><text x="45" y="191" text-anchor="end">-10</text><path stroke="#d1d9de" d="M54 142H498"></path><text x="45" y="146" text-anchor="end">-5</text><path stroke="#7b8f98" d="M54 97H498"></path><text x="45" y="101" text-anchor="end">0</text><path stroke="#d1d9de" d="M54 52H498"></path><text x="45" y="56" text-anchor="end">5</text><path stroke="#ccd5db" d="M54.0 43V241"></path><text x="54.0" y="259" text-anchor="middle">0</text><path stroke="#ccd5db" d="M165.0 43V241"></path><text x="165.0" y="259" text-anchor="middle">15</text><path stroke="#ccd5db" d="M276.0 43V241"></path><text x="276.0" y="259" text-anchor="middle">30</text><path stroke="#ccd5db" d="M387.0 43V241"></path><text x="387.0" y="259" text-anchor="middle">45</text><path stroke="#ccd5db" d="M498.0 43V241"></path><text x="498.0" y="259" text-anchor="middle">60</text><polyline fill="none" stroke="#234f78" stroke-width="2.2" points="54.000,97.000 76.200,119.420 98.400,141.867 120.600,164.342 142.800,186.845 165.000,209.376 187.200,192.475 209.400,175.590 231.600,158.721 253.800,141.867 276.000,125.029 298.200,121.195 320.400,117.507 342.600,114.211 364.800,110.769 387.000,107.185 409.200,103.468 431.400,99.631 453.600,95.693 475.800,91.680 498.000,87.631"></polyline><polyline fill="none" stroke="#ab4520" stroke-width="2.2" stroke-dasharray="6 3" points="54.000,97.000 76.200,93.134 98.400,89.113 120.600,84.827 142.800,80.301 165.000,75.525 187.200,70.488 209.400,65.178 231.600,59.584 253.800,53.694 276.000,47.494 298.200,79.596 320.400,111.762 342.600,143.994 364.800,177.161 387.000,235.819 409.200,211.518 431.400,187.254 453.600,163.025 475.800,138.833 498.000,114.677"></polyline><text x="275" y="283" text-anchor="middle">시간(s)</text></g></svg>
+<figcaption>최대값과 종료값이 같은 펄스 하중 두 개. 아래쪽 변위는 음이다.</figcaption></figure>
+<p>상온 펄스 후에는 재료점 24개 모두 누적 소성변형률이 0이나 고온 펄스 후에는 8개에 남는다. 이 예제에서 단조 증가 경로의 최종 변위가 같아도 모든 이력에 대해 경로 독립적이라는 뜻은 아니다.</p>
+<p>두 펄스 모두 각 지점의 최종 수직반력이 50 kN이다. 왼쪽 수평반력은 +66.515 kN에서 +66.953 kN으로 달라진다. 기둥 유연성에 따른 수평 구속의 차이는 부분골조 예제에서 확인한다. <a href="subframe.html">단일 기둥 검산</a></p>
+<h2 id="run">4   검사 실행</h2>
+<p>해당 버전과 시험 의존성을 설치한 뒤 저장소 루트에서 다음 명령을 실행한다. <a href="implementation.html">설치 패키지 확인</a></p>
+<pre><code>python -m examples.results.thermal_restraint
+python -m pytest -q verification/test_thermal_restraint.py</code></pre>
+<p>해석식으로 구한 힘과 이산 평형, 재하 순서별 반력, 수락 단계(accepted step)와 재료 이력을 확인한다. 가상 입력에 대한 검산으로 내화시간이나 불안정 한계를 판정할 수 없다.</p>
+<h2 id="sources">참고문헌과 유도</h2>
+<ol class="refs"><li>[1] <a href="heated-steel.html#ref-1">EN 1993-1-2:2005, §3.2.1, Table 3.1 and Fig. 3.1</a>. Reduction factors and envelope.</li>
+<li>[2] <a href="heated-steel.html#ref-2">BS EN 1993-1-2:2024, §5.3.1.2, Eqs. (5.7)–(5.9)</a>. Free thermal strain. The <a href="history.html">history rule</a> is a separate implementation choice.</li>
+<li>[3] <a href="restraint.html#ref-1">Strength of Materials, 제5장</a>. Restrained thermal expansion.</li>
+<li>[4] <a href="subframe.html#ref-2">TU Delft, Computational Modelling, §4.1</a>. Cubic beam bending stiffness. Equations V1 and V2 are derived here for the stated symmetry and chord kinematics.</li></ol>
+</article><footer><a href="verification.html">검증 색인</a><a href="#top">맨 위로</a></footer></main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

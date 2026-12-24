@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How FireDesignPy and StructDesignPy work together | FireDesignPy</title><link rel="stylesheet" href="manual.css"><link rel="alternate" hreflang="ko" href="ko/overview.html"></head><body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html">FireDesignPy</a><span>Program overview</span><a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub</a><a class="overview" href="theory.html">Theory Guide</a><a id="language" hreflang="ko" lang="ko" href="ko/overview.html">한국어</a></header>
+<div class="layout"><nav aria-label="Contents"><input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label><div class="caption">Program overview</div><div id="topics">
+<details open><summary>Using both packages</summary><ol><li><a href="#flow">Analysis sequence</a></li><li><a href="#roles">Packages and modules</a></li><li><a href="#state">Transfer and state</a></li><li><a href="#check">First checks</a></li><li><a href="#limits">Scope</a></li></ol></details>
+<div class="references"><b>Examples</b><a href="index.html">Protected tube</a><a href="beam.html">Heated beam</a><a href="paths.html">Thermal restraint and load order</a></div>
+<div class="references"><b>Theory and checks</b><a href="theory.html">Theory Guide</a><a href="verification.html">Verification by chapter</a><a href="https://structfire-lab.github.io/StructDesignPy/index.html">SDPy Theory Guide</a></div></div></nav>
+<main id="main"><div class="trail"><span>FireDesignPy &nbsp; / &nbsp; StructDesignPy</span><span>FDPy 0.1.0rc3 · SDPy 0.1.0rc7</span></div><article>
+<h1>How FireDesignPy and StructDesignPy work together</h1>
+<p>Start with StructDesignPy (SDPy) for beam deflection and reactions at room temperature. Add FireDesignPy (FDPy) to examine how exposure changes the temperature across a section and how the member bends. For a thermal analysis alone, stop at the section field.</p>
+<h2 id="flow">1 &nbsp; Analysis sequence</h2><p>Specify gas and radiant temperatures, convection, emissivity and exposed faces. Choose the section mesh and time increment separately.</p>
+<ol class="sequence"><li><a href="index.html#review"><small>01</small><strong>Exposure</strong><span>Time and faces</span></a></li><li><a href="theory.html"><small>02</small><strong>Section heat flow</strong><span>Nodal T(t)</span></a></li><li><a href="transfer.html"><small>03</small><strong>Field transfer</strong><span>Fiber IDs and stations</span></a></li><li><a href="equilibrium.html"><small>04</small><strong>Member response</strong><span>Movement, reactions, forces</span></a></li></ol>
+<p>Select a stage to open its worked example. The coupling shown is one-way. Structural deformation does not change the thermal boundary. A prescribed temperature history must still match the coordinates, times and materials of the receiving section.</p>
+<h2 id="roles">2 &nbsp; Packages and modules</h2><p>Install both distributions in one Python environment. The first row is the separate SDPy distribution. The remaining four imports come with FDPy.</p>
+<pre><code>python -m pip install "firedesignpy[section-history]==0.1.0rc3" "structdesignpy==0.1.0rc7"
+python -m pip check</code></pre><div class="table"><table><tr><th>Python import</th><th>Responsibility</th><th>What to check</th></tr><tr><td><code>structdesignpy</code></td><td>Ambient analysis and shared structural calculations</td><td>Section, material, supports, loads and member axes</td></tr><tr><td><code>firedesign</code></td><td>Geometry, analysis coordination and results</td><td>Coordinates, units, exposed faces and stages</td></tr><tr><td><code>firethermalpy</code></td><td>Fire curves, thermal properties and section heat flow</td><td>Boundaries, heat balance, mesh and time step</td></tr><tr><td><code>fireexchange</code></td><td>Field histories, identifiers and consistency checks</td><td>Member, section, station, fiber ID and time</td></tr><tr><td><code>firestructpy</code></td><td>Material, section and member response to temperatures</td><td>Free thermal strain, restraint, equilibrium and history</td></tr></table></div>
+<p>Run examples and checks from the matching repository checkout. Use m, N, s, Pa and °C. Radiation terms involving the fourth power use K.</p>
+<h2 id="state">3 &nbsp; Transfer and state</h2>
+<p>Match each thermal triangle to the structural fibers it supplies. For a matching triangle with a linear temperature field, the area mean equals the average of its three nodal temperatures. The section mean alone can conceal a different gradient or bending stiffness. Check the first moment of temperature and the second moment of area separately.</p>
+<p>In a history analysis, each trial starts from the previous committed state. Keep accepted steps separate from failed iterations. Distinguish support reactions from residuals on free coordinates and subtract free thermal strain only once.</p>
+<h2 id="check">4 &nbsp; First checks</h2>
+<p>Apply 10 kN downward at midspan of a simply supported 4.5 m beam before heating. Check the ambient solution, then change only the horizontal restraint at the right support under the same temperature history.</p>
+<div class="table"><table><tr><th>Stage</th><th>Expected result</th><th>Interpretation</th></tr><tr><td>After preload</td><td>UY = −2.148453 mm</td><td>Upward positive, +5 kN at each support</td></tr><tr><td>After 120 s</td><td>90.23 °C / 63.73 °C</td><td>Bottom and top surface centers</td></tr><tr><td>Change from preload</td><td>ΔUY ≈ −3.373 mm</td><td>Both cases have the same additional deflection in this constant-stiffness first-order check. Axial forces differ.</td></tr></table></div>
+<p><a href="beam.html">Beam inputs and commands</a> · <a href="transfer.html">Temperature transfer</a> · <a href="restraint.html">Axial restraint</a></p>
+<h2 id="limits">5 &nbsp; Scope</h2><p>These values check the supplied example. They do not establish a fire resistance time or structural safety. Independently review exposure, spatial and temporal resolution, material history and supports before applying the method.</p>
+<p><a href="implementation.html">Implementation and chapter sources</a> · <a href="https://github.com/structfire-lab/StructDesignPy">StructDesignPy</a></p>
+</article><footer><a href="#top">Back to top</a><a href="index.html">Protected steel tube example ›</a></footer></main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

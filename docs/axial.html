@@ -6,11 +6,11 @@
 <title>An internal axial displacement | FireDesignPy Theory Guide</title>
 <link rel="stylesheet" href="manual.css">
 <link rel="stylesheet" href="theory.css">
-</head>
+<link rel="alternate" hreflang="ko" href="ko/axial.html"></head>
 <body id="top">
 <a class="skip" href="#main">Skip to topic</a>
 <header><a class="brand" href="theory.html">FireDesignPy</a><span>Theory Guide</span>
-<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a></header>
+<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a><a class="overview" href="overview.html">Program overview</a><a id="language" hreflang="ko" lang="ko" href="ko/axial.html">한국어</a></header>
 <div class="layout">
 <nav aria-label="Theory contents">
 <input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
@@ -136,4 +136,12 @@ np.testing.assert_allclose(w @ (g*g) * EA, 16 * EA / (3 * L))</code></pre></sect
 <p class="scope">These checks address the stated equations only. Experimental validation is unassigned and production use is on hold.</p>
 </article>
 <footer><a href="concrete.html">‹ Previous topic</a><a href="#top">Back to top</a><a href="cavity.html">Next topic ›</a></footer>
-</main></div></body></html>
+</main></div><script>
+(function () {
+  const link = document.getElementById("language");
+  const target = link.getAttribute("href");
+  function sync() { link.href = target + location.hash; }
+  sync();
+  window.addEventListener("hashchange", sync);
+})();
+</script></body></html>

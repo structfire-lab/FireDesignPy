@@ -54,6 +54,7 @@ jobs:
           "$py" -m pytest -q verification
           "$py" -m examples.results.section_checks
           "$py" -I -B verification/check_theory.py
+          "$py" -I -B verification/check_languages.py
       - name: Check the independent ambient installation
         if: github.event.repository.name == 'StructDesignPy'
         run: |
