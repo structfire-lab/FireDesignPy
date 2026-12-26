@@ -12,7 +12,7 @@
 <body id="top">
 <a class="skip" href="#main">Skip to topic</a>
 <header><a class="brand" href="index.html"><img class="lab-mark" src="assets/structfire-lab.png" alt="StructFire Lab" width="50" height="50">FireDesignPy</a>
-<span>Example Manual</span><span class="version">0.1.0rc4</span>
+<span>Example Manual</span><span class="version">0.1.0rc5</span>
 <a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a><a class="overview" href="overview.html">Program overview</a><a id="language" hreflang="ko" lang="ko" href="ko/beam.html">한국어</a></header>
 <div class="layout">
 <nav aria-label="Manual contents">
@@ -53,10 +53,10 @@ Both ends rotate freely. Compare the two supports under exactly the same heating
 </section>
 <h2 id="cold">1 &nbsp; Check the beam at room temperature</h2>
 <p>Extract the <a href="https://github.com/structfire-lab/FireDesignPy/archive/refs/heads/main.zip">repository snapshot</a>. Use a fresh Python 3.12 environment and run the commands from its root.</p>
-<pre>python -m pip install ".[test]"
+<pre>python -m pip install "structdesignpy @ https://github.com/structfire-lab/StructDesignPy/archive/5d3f67365e75d43e6758af505f2a1877db1c1b22.zip" ".[test,section-history]"
 python -m pip check
 python -m examples.beam.ambient</pre>
-<p>The installation includes StructDesignPy 0.1.0rc8. Its two elastic frame elements give a midspan displacement of −2.148 mm and a vertical reaction of +5.000 kN at each support. The displacement agrees with −PL³/(48EI) for a simply supported beam.</p>
+<p>The installation includes StructDesignPy 0.1.0rc9. Its two elastic frame elements give a midspan displacement of −2.148 mm and a vertical reaction of +5.000 kN at each support. The displacement agrees with −PL³/(48EI) for a simply supported beam.</p>
 <h2 id="heat">2 &nbsp; Transfer temperatures to the beam</h2>
 <p>The initial temperature is 20 °C. The gas and radiant temperatures follow the ISO 834 curve. The top horizontal face is adiabatic. All remaining edges receive convection at 25 W/(m² K) and radiation with emissivity 0.7.</p>
 <p>The example holds conductivity at 45 W/(m K), density at 7,850 kg/m³ and specific heat at 500 J/(kg K). It uses E = 200 GPa and a thermal expansion coefficient of 12 × 10⁻⁶/K.</p>
@@ -80,7 +80,7 @@ python -m examples.beam verify beam-results DIGEST</pre>
 Restrained axial force −EαQ
 Additional midspan UY  αSL²/(8I)</pre>
 <pre>python -m pytest -q verification</pre>
-<p>These transfer checks cover all 25 snapshots. To run the complete verification suite, install the matching checkout in a clean environment with <code>python -m pip install ".[test]"</code> before running the command above. The complete suite also checks thermal records and planar section forces.</p>
+<p>These transfer checks cover all 25 snapshots. To run the complete verification suite, install the matching checkout in a clean environment using the installation commands above before running the command above. The complete suite also checks thermal records and planar section forces.</p>
 <h3>Separate heat transfer error from section integration error</h3>
 <p>Keep the time step fixed and split each triangle into four by joining edge midpoints. Split each exposed edge in two and keep the top face insulated. Then keep the mesh fixed and halve the time step. Compare the area average, the first moment S, and the restrained force and displacement at the same time.</p>
 <p>For this synthetic example, at 120 s and a 1 s step, refining from 800 to 3,200 triangles changes midspan UY by 1.32 µm in magnitude. On the 3,200-triangle mesh, changing from a 2 s step to a 1 s step changes UY by 15.44 µm. The transfer identities hold on both meshes. They do not establish convergence of the temperature field or agreement with a furnace test.</p>

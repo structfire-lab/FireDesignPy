@@ -12,7 +12,7 @@
 <body id="top">
 <a class="skip" href="#main">본문으로</a>
 <header><a class="brand" href="index.html"><img class="lab-mark" src="../assets/structfire-lab.png" alt="StructFire Lab" width="50" height="50">FireDesignPy</a>
-<span>예제 매뉴얼</span><span class="version">0.1.0rc4</span>
+<span>예제 매뉴얼</span><span class="version">0.1.0rc5</span>
 <a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub 저장소</a><a class="overview" href="overview.html">프로그램 구성</a><a id="language" hreflang="en" lang="en" href="../index.html">English</a></header>
 <div class="layout">
 <nav aria-label="매뉴얼 목차">
@@ -57,7 +57,7 @@
 </section>
 <h2 id="setup">1   설치</h2>
 <p>저장소를 내려받아 압축을 풀고 새 Python 3.12 환경에서 저장소 루트로 이동해 다음 명령을 실행한다. <a href="https://github.com/structfire-lab/FireDesignPy/archive/refs/heads/main.zip">예제 저장소</a></p>
-<pre>python -m pip install ".[test]"
+<pre>python -m pip install "structdesignpy @ https://github.com/structfire-lab/StructDesignPy/archive/5d3f67365e75d43e6758af505f2a1877db1c1b22.zip" ".[test,section-history]"
 python -m pip check
 python -m examples.materials</pre>
 <p>600 °C에서 재료 예제의 강재 항복강도는 166.85 MPa, 콘크리트 압축강도는 13.50 MPa이다. 강관 예제는 별도의 가상 물성표를 사용한다.</p>

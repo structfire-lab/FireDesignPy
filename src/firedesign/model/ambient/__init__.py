@@ -8,7 +8,6 @@ from fireexchange.ambient_results import AmbientResultPacket
 from structdesignpy.elements.frame3d import ReferenceFrame3D
 from structdesignpy.elements.stateful import FiberBowingAdapter, FiberForceBasedAdapter
 from structdesignpy.solvers.ambient_session import AmbientSession
-from structdesignpy.solvers.mixed import MixedAmbientSession
 from structdesignpy.solvers.spatial_nonlinear import SpatialModel
 
 from .. import ModelGeometry
@@ -79,21 +78,13 @@ def associate(model, session, point, *, run_id, expected_sections):
 
 def _associated_result(model, session, point, *, run_id, expected_sections):
     """Return the receipt and the exact detached body checked in the same read."""
-    if type(model) is not ModelGeometry or type(session) not in (
-        AmbientSession,
-        MixedAmbientSession,
-    ):
+    if type(model) is not ModelGeometry or type(session) is not AmbientSession:
         raise TypeError("exact geometry and session required")
     with session._lock:
         if point is None or session.current is not point or session._advancing:
             raise ValueError("current root required")
-        if type(session) is AmbientSession:
-            elements = {m.element_id: m.element for _, g in session._model._groups for m in g}
-            body = session.result(point)
-        else:
-            elements = {m.definition.element_id: m.definition for m in point.chart.graph.members}
-            elements.update({m.element_id: m.element for m in session._members})
-            body = session.result(point, run_id=run_id)
+        elements = {m.element_id: m.element for _, g in session._model._groups for m in g}
+        body = session.result(point)
         packet = AmbientResultPacket.from_body(body)
         actual = {n["node_id"]: tuple(n["reference_position_m"]) for n in body["nodes"]}
         if (

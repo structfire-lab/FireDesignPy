@@ -1,7 +1,7 @@
 # Check an end-loaded beam heated from below
 
 Run `python -m examples.results.heated_cantilever` from the repository root with
-the matching packages available. The example works with FireDesignPy 0.1.0rc4
+the matching packages available. The example works with FireDesignPy 0.1.0rc5
 and the section-history extra. Use the script from this checkout. The earlier
 `section_checks` command runs two independent calculations.
 
