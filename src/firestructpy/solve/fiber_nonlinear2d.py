@@ -204,9 +204,11 @@ class NonlinearAnalysis:
         max_iterations: int = 40,
         max_backtracks: int = 24,
         strict_balance: bool = False,
+        refine_once: bool = False,
     ) -> NonlinearStep:
         """Solve from the committed state and atomically publish only at equilibrium."""
         validate_bool(strict_balance, "strict_balance")
+        validate_bool(refine_once, "refine_once")
         if strict_balance and (
             len(self._independent) != len(self._domain.dofs.free_dofs)
             or not all(m.corotational for m in self._initial.members.values())
@@ -262,6 +264,7 @@ class NonlinearAnalysis:
                 max_iterations=max_iterations,
                 max_backtracks=max_backtracks,
                 strict_balance=strict_balance,
+                refine_once=refine_once,
             )
             self._publish(parent, step.state)
             return step
@@ -280,6 +283,7 @@ class NonlinearAnalysis:
         max_iterations,
         max_backtracks,
         strict_balance=False,
+        refine_once=False,
     ):
         transform = self._domain.transformation
         reduced = parent.displacement_glb[self._independent]
@@ -313,7 +317,7 @@ class NonlinearAnalysis:
                 raise ArithmeticError("Newton evaluation omitted its requested tangent")
             tangent = reduce_tangent(assembled.tangent_glb, transform)
             try:
-                correction = solve_reduced(tangent, residual)
+                correction = solve_reduced(tangent, residual, refine_once=refine_once)
             except MechanismError as exc:
                 raise StructuralEquilibriumError("unresolved reduced tangent") from exc
             displacement_scale = 1.0 + norm(reduced / self._scale)

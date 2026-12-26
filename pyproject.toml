@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 name = "firedesignpy"
-version = "0.1.0rc6"
+version = "0.1.0rc7"
 requires-python = ">=3.12"
 classifiers = ["Development Status :: 4 - Beta"]
 readme = "README.md"

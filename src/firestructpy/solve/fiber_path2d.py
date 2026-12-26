@@ -38,6 +38,7 @@ class StepPolicy:
     max_iterations: int = 40
     require_positive_tangent: bool = True
     strict_balance: bool = False
+    refine_once: bool = False
 
     def __post_init__(self) -> None:
         for key in (
@@ -52,6 +53,7 @@ class StepPolicy:
             object.__setattr__(self, key, validate_integer(getattr(self, key), key))
         validate_bool(self.require_positive_tangent, "require_positive_tangent")
         validate_bool(self.strict_balance, "strict_balance")
+        validate_bool(self.refine_once, "refine_once")
         if not (
             0 < self.error_tolerance < 1
             and 0 < self.minimum_fraction < self.maximum_fraction <= 1
@@ -228,6 +230,7 @@ class Stepper:
                     dt_s=dt_s,
                     max_iterations=self.policy.max_iterations,
                     strict_balance=self.policy.strict_balance,
+                    refine_once=self.policy.refine_once,
                 )
                 if self.policy.require_positive_tangent:
                     self._require_stable(result, point)
