@@ -25,7 +25,7 @@ Use firedesign.response.screen to check signed displacements (mm, positive upwar
 
 ## Installation
 
-Use Python 3.12 or later in a clean environment. Run these commands in the FireDesignPy rc6 checkout to install the matching StructDesignPy rc10 source and the example dependencies.
+Use Python 3.12 or later in a clean environment. Run these commands in the FireDesignPy rc7 checkout to install the matching StructDesignPy rc10 source and the example dependencies.
 
 ```console
 python -m pip install "structdesignpy @ https://github.com/structfire-lab/StructDesignPy/archive/35ca64b19e1f85648825373bf375c03ce51294ba.zip" ".[test,section-history]"
@@ -35,11 +35,16 @@ python -m examples.results.two_bay
 
 | FireDesignPy | StructDesignPy | Environment |
 |---|---|---|
-| 0.1.0rc6 source | 0.1.0rc10 | This checkout with the companion above |
+| 0.1.0rc7 source | 0.1.0rc10 | This checkout with the companion above |
+| 0.1.0rc6 | 0.1.0rc10 | Previous fire package with the same structural dependency |
 | 0.1.0rc5 | 0.1.0rc9 | Previous pair in a separate environment |
 | 0.1.0rc4 | 0.1.0rc8 | Earlier PyPI pair in a separate environment |
 
 For the earlier release use `python -m pip install "firedesignpy==0.1.0rc4" "structdesignpy==0.1.0rc8"` and its matching examples. Do not discard a seventh coordinate to migrate a model.
+
+## Interval data and heating steps
+
+See the [interval example](docs/overview.html#flux) for inward-positive flux across uneven time intervals. The planar heating step also accepts an optional linear residual correction. Both features work independently.
 
 ## Getting started
 
@@ -73,7 +78,7 @@ import fireexchange
 import firestructpy
 import firethermalpy
 
-assert version("firedesignpy") == "0.1.0rc6"
+assert version("firedesignpy") == "0.1.0rc7"
 assert version("structdesignpy") == "0.1.0rc10"
 ```
 

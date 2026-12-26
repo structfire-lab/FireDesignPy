@@ -52,14 +52,18 @@ def advance_heating(
     parent: NonlinearState,
     trials_per_target: int = 512,
     strict_balance: bool = False,
+    refine_once: bool = False,
 ) -> PlanarHeating:
     """Hold the accepted load and publish once, after all thermal targets succeed.
 
     Failed requests retain trial counts and rejection diagnostics. Brackets
     describe the discarded branch, not the frame's visible generation.
+    With refine_once=True each failed finite linear solve may retry its
+    residual once using the same LU. The option lasts only for this request.
     """
     policy = StepPolicy(
-        max_iterations=30, max_trials=trials_per_target, strict_balance=strict_balance
+        max_iterations=30, max_trials=trials_per_target, strict_balance=strict_balance,
+        refine_once=refine_once,
     )
     if not 1 <= policy.max_trials <= StepPolicy().max_trials:
         raise ValueError("trial budget must be positive and within the default limit")

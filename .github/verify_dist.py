@@ -116,6 +116,6 @@ if __name__ == "__main__":
     package = os.environ["GITHUB_REPOSITORY"].split("/")[-1].lower()
     selected = {
         "structdesignpy": ("0.1.0rc10", 92),
-        "firedesignpy": ("0.1.0rc6", 339),
+        "firedesignpy": ("0.1.0rc7", 340),
     }
     verify(Path.cwd(), Path("dist"), package, *selected[package])

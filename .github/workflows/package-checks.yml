@@ -52,7 +52,7 @@ jobs:
           import firedesign, fireexchange, firestructpy, firethermalpy, structdesignpy
 
           assert version("structdesignpy") == "0.1.0rc10"
-          assert version("firedesignpy") == firethermalpy.__version__ == "0.1.0rc6"
+          assert version("firedesignpy") == firethermalpy.__version__ == "0.1.0rc7"
           for module in (firedesign, fireexchange, firestructpy, firethermalpy, structdesignpy):
               assert Path(module.__file__).is_relative_to(sys.prefix)
           lib = Path(firedesign.__file__).parents[1]

@@ -43,8 +43,10 @@ def reduce_tangent(matrix: CSRMatrix, transformation: Transformation) -> CSRMatr
     return CSRMatrix(reduced.data, reduced.indices, reduced.indptr, reduced.shape)
 
 
-def solve_reduced(tangent: CSRMatrix, rhs: np.ndarray) -> np.ndarray:
-    """Solve a reduced system using SuperLU, including indefinite tangents."""
+def solve_reduced(tangent: CSRMatrix, rhs: np.ndarray, *, refine_once: bool = False) -> np.ndarray:
+    """Allow one optional LU correction only on a finite failed residual check."""
+    if type(refine_once) is not bool:
+        raise ValueError("refine_once must be a boolean")
     size = tangent.shape[0]
     if tangent.shape != (size, size) or rhs.shape != (size,) or not np.isfinite(rhs).all():
         raise ValueError("a square reduced tangent and matching finite force are required")
@@ -84,9 +86,22 @@ def solve_reduced(tangent: CSRMatrix, rhs: np.ndarray) -> np.ndarray:
         not np.isfinite(balance).all()
         or not np.isfinite(scale).all()
         or not np.isfinite(solution).all()
-        or (balance > pivot_floor * scale).any()
     ):
         raise ArithmeticError("sparse solve failed the scaled residual check")
+    if (balance > pivot_floor * scale).any():
+        if not refine_once or not np.isfinite(scaled_solution).all():
+            raise ArithmeticError("sparse solve failed the scaled residual check")
+        # One step of iterative refinement using the same factorization.
+        # The componentwise test applies before and after undoing column scaling.
+        updated = scaled_solution + factor.solve(scaled_rhs - scaled @ scaled_solution)
+        solution = updated / col_max
+        for matrix, x, b in ((scaled, updated, scaled_rhs), (reduced, solution, rhs)):
+            error = abs(matrix @ x - b)
+            magnitude = abs(matrix) @ abs(x) + abs(b)
+            if not all(np.isfinite(v).all() for v in (x, error, magnitude)) or (
+                error > pivot_floor * magnitude
+            ).any():
+                raise ArithmeticError("sparse correction failed the residual check")
     return solution
 
 
