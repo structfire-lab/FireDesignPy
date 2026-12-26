@@ -1,9 +1,27 @@
 # Verification and validation
 
-Use a clean Python 3.12 environment with StructDesignPy 0.1.0rc8. Install the
-current checkout with `python -m pip install ".[test]"` from the repository root before
-running the tests. Record the commit SHA. Version 0.1.0rc2 includes the tabulated
-storage fix covered by the three regression checks.
+Follow the [source installation](../README.md#installation) for rc5 and rc9. Include the section-history extra for the full suite.
+
+### Selective heating and event diagnostics
+
+Run `python -m examples.results.two_bay`. The two 2 m bays carry 10 and 8 kN at midspan. The left beam and shared column are heated. No exposure is applied to the right beam or the outside columns. Check 18 kN of total vertical reaction at each step. Compare midspan motion with the current chord, positive upwards. This short manufactured history does not establish a fire rating.
+
+```python
+from firedesign.response import Status, crossing, index, paired, scores
+
+reference = index([(0, 0), (10, -1), (20, -3)])
+model = index([(0, 0), (10, -2), (20, -4), (30, -5)])
+times = paired(reference, [model])
+assert scores("beam", "midspan", reference, model, times)["bias_mm"] == -1
+event = crossing(reference, 2, completed=True)
+assert event.status == Status.REACHED and event.time_s == 15
+```
+
+For a positive limit L (mm), the event is the first observation bracket containing a transition from above −L to at or below −L. Interpolate only within that interval. If the series begins at or below −L, ALREADY_AT_LIMIT gives an upper bound without an inferred event time. NOT_REACHED applies only to a completed series. INTERRUPTED denotes an incomplete series without an observed crossing. A later stop does not erase an observed crossing. Use the solver's actual completion flag. Invalid values, including nonfinite limits, raise ValueError. Use index before constructing a mapping to catch duplicate times.
+
+The free-section check compares the strain and curvature from zero axial force and moment with an independent stiffness-weighted calculation. Two fields can preserve both temperature moments while changing local stresses. See [the test](response/test_projection.py).
+
+### Existing checks
 
 The storage tests cover zero increments at knots, heating and cooling across
 a knot, and a common shift of the enthalpy reference. For a linear segment

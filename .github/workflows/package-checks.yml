@@ -28,14 +28,22 @@ jobs:
           python -m pip wheel --no-index --no-build-isolation --no-deps --no-cache-dir -w rebuilt dist/*.tar.gz
           cmp dist/*.whl rebuilt/*.whl
           python -I .github/verify_dist.py
+      - name: Check out the companion used for the source candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: structfire-lab/StructDesignPy
+          ref: 5d3f67365e75d43e6758af505f2a1877db1c1b22
+          path: companion-src
+          persist-credentials: false
       - name: Verify the installed fire package on Linux
         if: github.event.repository.name == 'FireDesignPy'
         env:
           OPENBLAS_NUM_THREADS: '1'
         run: |
+          python -m pip wheel --no-deps --no-build-isolation --no-index -w "$RUNNER_TEMP/companion" ./companion-src
           python -m venv "$RUNNER_TEMP/fire-check"
           py="$RUNNER_TEMP/fire-check/bin/python"
-          "$py" -m pip install --only-binary=:all: rebuilt/*.whl numpy==2.3.5 scipy==1.18.1 shapely==2.1.2 pytest==9.0.2
+          "$py" -m pip install --only-binary=:all: rebuilt/*.whl "$RUNNER_TEMP"/companion/*.whl numpy==2.3.5 scipy==1.18.1 shapely==2.1.2 pytest==9.0.2
           "$py" -m pip check
           "$py" -I - <<'PY'
           import sys
@@ -43,7 +51,7 @@ jobs:
           from importlib.metadata import version
           import firedesign, fireexchange, firestructpy, firethermalpy, structdesignpy
 
-          assert version("structdesignpy") == "0.1.0rc8"
+          assert version("structdesignpy") == "0.1.0rc9"
           assert version("firedesignpy") == firethermalpy.__version__
           for module in (firedesign, fireexchange, firestructpy, firethermalpy, structdesignpy):
               assert Path(module.__file__).is_relative_to(sys.prefix)
@@ -52,7 +60,9 @@ jobs:
               assert source.read_bytes() == (lib / source.relative_to("src")).read_bytes()
           PY
           "$py" -m pytest -q verification
+          "$py" -m examples.results.two_bay
           "$py" -m examples.results.section_checks
+          "$py" -I -B docs/_tools/search_index.py --check
           "$py" -I -B verification/check_theory.py
           "$py" -I -B verification/check_languages.py
       - name: Check the independent ambient installation

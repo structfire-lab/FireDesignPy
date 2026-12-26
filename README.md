@@ -21,18 +21,31 @@ Use `importlib.metadata.version("firedesignpy")` to identify an installed combin
 
 ## Installation
 
-Use a clean environment with Python 3.12 or later. To install this release from PyPI, run
+Use Python 3.12 or later in a clean environment. The following commands install the rc5 source candidate with the exact rc9 source used in CI. Run them from this checkout.
 
 ```console
-python -m pip install "firedesignpy==0.1.0rc4"
-```
-
-For a source checkout with tests, run the following commands from the repository root.
-
-```console
-python -m pip install ".[test]"
+python -m pip install "structdesignpy @ https://github.com/structfire-lab/StructDesignPy/archive/5d3f67365e75d43e6758af505f2a1877db1c1b22.zip" ".[test,section-history]"
 python -m pip check
+python -m examples.results.two_bay
 ```
+
+| FireDesignPy | StructDesignPy | Environment |
+|---|---|---|
+| 0.1.0rc5 source | 0.1.0rc9 | This checkout with the companion above |
+| 0.1.0rc4 | 0.1.0rc8 | Earlier PyPI pair in a separate environment |
+
+For the earlier release use `python -m pip install "firedesignpy==0.1.0rc4" "structdesignpy==0.1.0rc8"` and its matching examples. Do not discard a seventh coordinate to migrate a model.
+
+## Getting started
+
+| Task | Entry point | Scope |
+|---|---|---|
+| Compare observations | `firedesign.response.paired` and `scores` | Exact positive common times in seconds, signed errors in mm |
+| Detect an event | `firedesign.response.crossing` | Recorded downward response, no extrapolation |
+| Check thermal transfer | `python -m examples.results.two_bay` | Synthetic first heating of a beam and a shared column |
+| Record accepted states | `verification/test_force_based_mesh.py` | Six-coordinate ambient sessions, sealed archive verification |
+
+[Changes](CHANGELOG.md) · [Worked checks](verification/README.md) · [한국어 검산](docs/ko/verification.html)
 
 ## Section histories and cuts
 
@@ -40,7 +53,7 @@ See [section checks](https://github.com/structfire-lab/FireDesignPy/blob/main/do
 
 ## Installation checks
 
-This candidate requires the matching `structdesignpy==0.1.0rc8` distribution.
+This candidate requires the matching `structdesignpy==0.1.0rc9` distribution.
 Check the installed versions with the following imports.
 
 ```python
@@ -51,8 +64,8 @@ import fireexchange
 import firestructpy
 import firethermalpy
 
-assert version("firedesignpy") == "0.1.0rc4"
-assert version("structdesignpy") == "0.1.0rc8"
+assert version("firedesignpy") == "0.1.0rc5"
+assert version("structdesignpy") == "0.1.0rc9"
 ```
 
 The thermal material functions have individual temperature ranges and modeling

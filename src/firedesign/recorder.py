@@ -6,19 +6,16 @@ from threading import RLock
 
 from fireexchange.accepted_journal import SCHEMA, _json, check_sample, verify_prefix
 from fireexchange.ambient_results import (
-    EQUILIBRIUM,
     SPATIAL_EQUILIBRIUM,
     SPATIAL_RIGID_EQUILIBRIUM,
     AmbientResultPacket,
     _require,
     _text,
 )
-from fireexchange.mixed_reactions import MixedReactionPacket
 from fireexchange.publication import publish_bytes, sync_directory
 from fireexchange.result_archive import SCHEMA as ARCHIVE
 from fireexchange.result_archive import check_archive_layout, check_sidecars, sample_path
 from structdesignpy.solvers.ambient_session import AmbientSession
-from structdesignpy.solvers.mixed import MixedAmbientSession
 
 
 def publish(path, obj, cap):
@@ -37,13 +34,10 @@ class CommonAmbientRecorder:
         if type(session) is AmbientSession:
             _require(session._run_id == run_id, 'session run identity mismatch')
             schema = SPATIAL_RIGID_EQUILIBRIUM if session._model._bindings else SPATIAL_EQUILIBRIUM
-        elif type(session) is MixedAmbientSession:
-            schema = EQUILIBRIUM
         else:
             raise ValueError('exact installed ambient session required')
         self._session, self._root = session, Path(directory).absolute()
         self._directory = self._root / 'journal'
-        self._side_tip = None
         self._header = dict(schema=SCHEMA, run_id=run_id, result_schema=schema)
         self._cap, self._lock = max_record_bytes, RLock()
         self._count, self._last = 0, None
@@ -78,27 +72,8 @@ class CommonAmbientRecorder:
                 and point.generation == self._count + 1,
                 'current consecutive accepted root required',
             )
-            mixed = self._header['result_schema'] == EQUILIBRIUM
-            _require(mixed or energy is None, 'spatial energy producer unsupported')
-            if mixed:
-                run_id = self._header['run_id']
-                read_pair = getattr(session, 'equilibrium_and_reactions', None)
-                if read_pair is None:
-                    body = session.result(point, run_id=run_id)
-                    reactions = session.reactions(point, run_id=run_id)
-                else:
-                    pair = read_pair(point, run_id=run_id)
-                    body, reactions = pair['equilibrium'], pair['reactions']
-            else:
-                body = session.result(point)
-            eq = AmbientResultPacket.from_body(body)
-            if energy is not None:
-                _require(type(energy) is AmbientResultPacket, "detached energy packet required")
-                energy = AmbientResultPacket.from_json(
-                    energy.to_json(), expected_sha256=energy.sha256
-                )
-            if mixed:
-                side = MixedReactionPacket.from_body(eq, reactions)
+            _require(energy is None, 'spatial energy producer unsupported')
+            eq = AmbientResultPacket.from_body(session.result(point))
             previous, roster = check_sample(
                 eq, energy, self._header, self._count, self._previous, self._roster
             )
@@ -106,15 +81,9 @@ class CommonAmbientRecorder:
                 index=self._count,
                 previous_sha256=self._tip,
                 equilibrium=json.loads(eq.to_json()),
-                energy=None if energy is None else json.loads(energy.to_json()),
+                energy=None,
             )
             try:
-                if mixed:
-                    self._side_tip = publish(
-                        sample_path(self._root / 'reactions', self._count),
-                        dict(previous_sha256=self._side_tip, reaction=json.loads(side.to_json())),
-                        self._cap,
-                    )
                 tip = publish(sample_path(self._directory, self._count), row, self._cap)
             except BaseException:
                 self._failed = True
@@ -143,9 +112,9 @@ class CommonAmbientRecorder:
                 check_archive_layout(self._root, sealed=False)
                 verify_prefix(self._directory, terminal, self._cap, completed=False)
                 side = check_sidecars(
-                    self._root, self._count, self._cap, self._header['result_schema'] == EQUILIBRIUM
+                    self._root, self._count, self._cap, False
                 )
-                _require(side == self._side_tip, 'reaction chain altered')
+                _require(side is None, 'reaction chain altered')
                 pin = publish(self._directory / 'terminal.json', terminal, self._cap)
                 pin = publish(
                     self._root / 'seal.json',
