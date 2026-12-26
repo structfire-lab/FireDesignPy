@@ -1,6 +1,12 @@
 # Changes
 
-## 0.1.0rc5 candidate
+## 0.1.0rc6 candidate
+
+- Requires StructDesignPy 0.1.0rc10. Added a recorded-interval check for downward displacement and rate, including strict comparison and incomplete histories.
+- Added a synthetic beam heating example with fixed half-metre windows. A four-element beam with two elements per column can stop at the first heating request. The example records the interruption separately from threshold crossing.
+- The solver and its acceptance tolerances are unchanged. No regulatory classification is assigned.
+
+## 0.1.0rc5
 
 - Requires StructDesignPy 0.1.0rc9. The ambient recorder and model association accept six-coordinate sessions. The former mixed session is unsupported. Keep a separate rc4/rc8 environment for its historical models. Review loads, constraints, section assumptions and requested outputs before rebuilding a model.
 - Added signed displacement comparisons at exact common times and a diagnostic for first downward threshold crossing. Invalid measurements raise an exception. Missing and interrupted histories are distinct.

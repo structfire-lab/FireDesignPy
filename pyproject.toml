@@ -6,12 +6,12 @@ build-backend = "setuptools.build_meta"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 name = "firedesignpy"
-version = "0.1.0rc5"
+version = "0.1.0rc6"
 requires-python = ">=3.12"
 classifiers = ["Development Status :: 4 - Beta"]
 readme = "README.md"
 description = "Fire modeling, heat transfer, structural fire analysis and field exchange"
-dependencies = ["numpy>=1.26,<3", "scipy>=1.17,<2", "structdesignpy==0.1.0rc9"]
+dependencies = ["numpy>=1.26,<3", "scipy>=1.17,<2", "structdesignpy==0.1.0rc10"]
 
 [project.urls]
 "Documentation" = "https://structfire-lab.github.io/FireDesignPy/"

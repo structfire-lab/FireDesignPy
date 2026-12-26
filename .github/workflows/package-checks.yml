@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: structfire-lab/StructDesignPy
-          ref: 5d3f67365e75d43e6758af505f2a1877db1c1b22
+          ref: 35ca64b19e1f85648825373bf375c03ce51294ba
           path: companion-src
           persist-credentials: false
       - name: Verify the installed fire package on Linux
@@ -43,7 +43,7 @@ jobs:
           python -m pip wheel --no-deps --no-build-isolation --no-index -w "$RUNNER_TEMP/companion" ./companion-src
           python -m venv "$RUNNER_TEMP/fire-check"
           py="$RUNNER_TEMP/fire-check/bin/python"
-          "$py" -m pip install --only-binary=:all: rebuilt/*.whl "$RUNNER_TEMP"/companion/*.whl numpy==2.3.5 scipy==1.18.1 shapely==2.1.2 pytest==9.0.2
+          "$py" -m pip install --only-binary=:all: rebuilt/*.whl "$RUNNER_TEMP"/companion/*.whl numpy==2.3.5 scipy==1.18.1 shapely==2.1.2 pytest==9.0.2 jsonschema==4.26.0
           "$py" -m pip check
           "$py" -I - <<'PY'
           import sys
@@ -51,8 +51,8 @@ jobs:
           from importlib.metadata import version
           import firedesign, fireexchange, firestructpy, firethermalpy, structdesignpy
 
-          assert version("structdesignpy") == "0.1.0rc9"
-          assert version("firedesignpy") == firethermalpy.__version__
+          assert version("structdesignpy") == "0.1.0rc10"
+          assert version("firedesignpy") == firethermalpy.__version__ == "0.1.0rc6"
           for module in (firedesign, fireexchange, firestructpy, firethermalpy, structdesignpy):
               assert Path(module.__file__).is_relative_to(sys.prefix)
           lib = Path(firedesign.__file__).parents[1]
@@ -60,6 +60,7 @@ jobs:
               assert source.read_bytes() == (lib / source.relative_to("src")).read_bytes()
           PY
           "$py" -m pytest -q verification
+          "$py" -m verification.window_trial "$RUNNER_TEMP"
           "$py" -m examples.results.two_bay
           "$py" -m examples.results.section_checks
           "$py" -I -B docs/_tools/search_index.py --check
