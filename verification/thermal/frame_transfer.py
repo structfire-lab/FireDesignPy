@@ -4,6 +4,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
+from structdesignpy.elements.spatial import SPATIAL_DOFS
+
+from examples.results.heated_cantilever import TIMES
 from firedesign.model import Member, ModelGeometry, ReferenceNode
 from firedesign.model.ambient_mesh import AmbientMemberRun, AmbientMesh, FiberMemberSpec
 from firedesign.model.member_temperature import SpanExposure
@@ -21,9 +24,7 @@ from firestructpy.domain import Dof, Support
 from firestructpy.materials.steel_batch import SteelHistoryMaterial
 from firethermalpy import RobinRadiation, ThermalSolver
 from firethermalpy.section.history import solve_history, verify_history
-from structdesignpy.elements.spatial import SPATIAL_DOFS
 
-from examples.results.heated_cantilever import TIMES
 from .frame_case import FrameCase
 from .h_profile import HGrid
 from .section_resolution import (
@@ -63,8 +64,10 @@ def prepare(case, *, donor=4, target=2, dt_s=2.0, times_s=TIMES, emissivity=0.0)
     )
     cuts = {
         k: tuple(
-            (3 if k.startswith("C") else 1) * j / case.parts
-            for j in range(1, case.parts)
+            (3 if k.startswith("C") else (1 if case.windows_m is None else 0.5))
+            * j
+            / case.subdivisions(k)
+            for j in range(1, case.subdivisions(k))
         )
         for k in lines
     }
@@ -212,6 +215,10 @@ def audit(case, means, response, index, *, target=None):
                 gas = case.beams_C[i // 2]
                 pair = None if gas is None else gas[i % 2 : i % 2 + 2]
                 fraction = x - i
+                if case.windows_m is not None:
+                    span = case.windows_m[i // 2]
+                    if span is None or not span[0] <= x - 2 * (i // 2) <= span[1]:
+                        pair = None
             else:
                 pair = case.columns_C[round(x / 2)]
                 fraction = y / 3
@@ -247,7 +254,9 @@ def audit(case, means, response, index, *, target=None):
         target.append(expected.pop((p.element, p.station, p.source_fiber_id)))
         actual.append(p.temperature_C)
         thermal.append(p.strain_thermal)
-    if expected or len(actual) != nf * 3 * case.parts * (3 * len(case.loads_N) + 1):
+    if expected or len(actual) != nf * 3 * sum(
+        case.subdivisions(k) for k in case.geometry()[1]
+    ):
         raise ValueError("Incomplete fiber roster")
     err = np.abs(np.subtract(actual, target))
     diff = np.abs(np.subtract(thermal, strain(np.asarray(target))))

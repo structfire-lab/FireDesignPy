@@ -10,15 +10,15 @@
 <details open><summary>두 프로그램의 연결</summary><ol><li><a href="#flow">해석 흐름</a></li><li><a href="#roles">패키지와 모듈</a></li><li><a href="#state">온도 전달과 상태</a></li><li><a href="#check">첫 검산</a></li><li><a href="#limits">적용 범위</a></li></ol></details>
 <div class="references"><b>계산 예제</b><a href="index.html">내화피복 강관</a><a href="beam.html">가열 보</a><a href="paths.html">열구속과 재하 순서</a></div>
 <div class="references"><b>이론과 검산</b><a href="theory.html">이론 매뉴얼</a><a href="verification.html">장별 검증</a><a href="https://structfire-lab.github.io/StructDesignPy/index.html">SDPy 이론 매뉴얼 (영어)</a></div></div></nav>
-<main id="main"><div class="trail"><span>FireDesignPy &nbsp; / &nbsp; StructDesignPy</span><span>FDPy 0.1.0rc5 · SDPy 0.1.0rc9</span></div><article>
+<main id="main"><div class="trail"><span>FireDesignPy &nbsp; / &nbsp; StructDesignPy</span><span>FDPy 0.1.0rc6 · SDPy 0.1.0rc10</span></div><article>
 <h1>FireDesignPy와 StructDesignPy의 구성</h1>
 <p>상온에서 보의 처짐과 지점반력을 계산하려면 StructDesignPy(SDPy)에서 시작한다. 가열면에 따라 단면의 온도와 휨이 어떻게 달라지는지 확인하려면 FireDesignPy(FDPy)를 함께 사용한다. 열전달만 필요한 경우 단면 온도장에서 계산을 마칠 수 있다.</p>
 <h2 id="flow">1 &nbsp; 해석 흐름</h2><p>가스 온도와 복사 온도, 대류계수, 방사율, 가열면을 먼저 정한다. 단면 메시와 시간 간격은 별도 입력이다.</p>
 <ol class="sequence"><li><a href="index.html#review"><small>01</small><strong>화재 노출</strong><span>시간 · 가열면</span></a></li><li><a href="theory.html"><small>02</small><strong>단면 열전달</strong><span>절점온도 T(t)</span></a></li><li><a href="transfer.html"><small>03</small><strong>온도 전달</strong><span>파이버 ID · 위치</span></a></li><li><a href="equilibrium.html"><small>04</small><strong>구조 응답</strong><span>변위 · 반력 · 단면력</span></a></li></ol>
 <p>각 단계를 선택하면 해당 계산 예제로 이동한다. 이 예제의 열·구조 연계는 단방향이다. 구조 변형이 열해석 경계를 바꾸지는 않는다. 온도 이력을 직접 주는 경우에도 좌표·시간·재료가 일치해야 한다.</p>
 <h2 id="roles">2 &nbsp; 패키지와 모듈</h2><p>두 배포판을 같은 Python 환경에 설치한다. 아래 표의 첫 행은 독립 패키지 SDPy이다. 나머지 네 경로는 FDPy를 설치하면 함께 제공된다.</p>
-<p>다음 명령은 FDPy rc5 소스 폴더에서 실행한다. 기존 PyPI 조합인 FDPy rc4와 SDPy rc8은 별도 환경에 유지한다. rc9는 6자유도 골조를 사용하므로 7번째 자유도를 생략해 기존 모델을 변환할 수 없다.</p>
-<pre><code>python -m pip install "structdesignpy @ https://github.com/structfire-lab/StructDesignPy/archive/5d3f67365e75d43e6758af505f2a1877db1c1b22.zip" ".[test,section-history]"
+<p>다음 명령은 FDPy rc6 소스 폴더에서 실행한다. 기존 PyPI 조합인 FDPy rc5와 SDPy rc9은 별도 환경에 유지한다. rc10은 6자유도 골조를 사용하므로 7번째 자유도를 생략해 기존 모델을 변환할 수 없다.</p>
+<pre><code>python -m pip install "structdesignpy @ https://github.com/structfire-lab/StructDesignPy/archive/35ca64b19e1f85648825373bf375c03ce51294ba.zip" ".[test,section-history]"
 python -m pip check</code></pre><div class="table"><table><tr><th>가져오기 경로</th><th>담당 범위</th><th>확인할 항목</th></tr><tr><td><code>structdesignpy</code></td><td>상온 구조해석과 공통 구조 계산</td><td>단면, 재료, 지점, 하중과 부재축</td></tr><tr><td><code>firedesign</code></td><td>형상과 해석 절차 연결, 결과 검토</td><td>좌표계, 단위, 가열면, 해석 단계</td></tr><tr><td><code>firethermalpy</code></td><td>화재곡선, 열물성, 단면 열전달</td><td>경계조건, 열수지, 메시와 시간 증분</td></tr><tr><td><code>fireexchange</code></td><td>온도 이력과 식별자 전달, 일관성 확인</td><td>부재·단면·적분 위치·파이버 ID와 시간</td></tr><tr><td><code>firestructpy</code></td><td>온도에 따른 재료·단면·부재 응답</td><td>자유열변형률, 구속, 평형과 이력</td></tr></table></div>
 <p>예제와 검증 스크립트는 해당 버전의 저장소에서 실행한다. 기본 단위는 m, N, s, Pa, °C이며 복사의 네제곱 항에서는 K를 사용한다.</p>
 <h2 id="state">3 &nbsp; 온도 전달과 상태</h2>

@@ -1,6 +1,6 @@
 # Verification and validation
 
-Follow the [source installation](../README.md#installation) for rc5 and rc9. Include the section-history extra for the full suite.
+Follow the [source installation](../README.md#installation) for FireDesignPy rc6 and StructDesignPy rc10. Include the section-history extra for the full suite.
 
 ### Selective heating and event diagnostics
 

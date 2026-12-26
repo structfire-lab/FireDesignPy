@@ -19,19 +19,24 @@ The companion StructDesignPy distribution provides the structural engine. Use a 
 
 Use `importlib.metadata.version("firedesignpy")` to identify an installed combined distribution. The historical `firestructpy.__version__` value belongs to the protected engine snapshot.
 
+## Displacement and rate screening
+
+Use firedesign.response.screen to check signed displacements (mm, positive upward) at recorded times (s). Supply a limit in mm and rate in mm/min. Set strict=True for simultaneous strict exceedance. The slope belongs to an interval. This does not determine a regulatory fire rating. See verification/window_trial.py for a synthetic fixed-grid case.
+
 ## Installation
 
-Use Python 3.12 or later in a clean environment. The following commands install the rc5 source candidate with the exact rc9 source used in CI. Run them from this checkout.
+Use Python 3.12 or later in a clean environment. Run these commands in the FireDesignPy rc6 checkout to install the matching StructDesignPy rc10 source and the example dependencies.
 
 ```console
-python -m pip install "structdesignpy @ https://github.com/structfire-lab/StructDesignPy/archive/5d3f67365e75d43e6758af505f2a1877db1c1b22.zip" ".[test,section-history]"
+python -m pip install "structdesignpy @ https://github.com/structfire-lab/StructDesignPy/archive/35ca64b19e1f85648825373bf375c03ce51294ba.zip" ".[test,section-history]"
 python -m pip check
 python -m examples.results.two_bay
 ```
 
 | FireDesignPy | StructDesignPy | Environment |
 |---|---|---|
-| 0.1.0rc5 source | 0.1.0rc9 | This checkout with the companion above |
+| 0.1.0rc6 source | 0.1.0rc10 | This checkout with the companion above |
+| 0.1.0rc5 | 0.1.0rc9 | Previous pair in a separate environment |
 | 0.1.0rc4 | 0.1.0rc8 | Earlier PyPI pair in a separate environment |
 
 For the earlier release use `python -m pip install "firedesignpy==0.1.0rc4" "structdesignpy==0.1.0rc8"` and its matching examples. Do not discard a seventh coordinate to migrate a model.
@@ -51,9 +56,13 @@ For the earlier release use `python -m pip install "firedesignpy==0.1.0rc4" "str
 
 See [section checks](https://github.com/structfire-lab/FireDesignPy/blob/main/docs/SECTION_CHECKS.md) for the direct thermal history, equilibrium cut forces and their limits. Run the [verification suite](https://github.com/structfire-lab/FireDesignPy/blob/main/verification/README.md) from the matching checkout.
 
+## Displacement and rate screening
+
+Use firedesign.response.screen to check signed displacements (mm, positive upward) at recorded times (s). Supply a limit in mm and rate in mm/min. Set strict=True for simultaneous strict exceedance. The slope belongs to an interval. This does not determine a regulatory fire rating. See verification/window_trial.py for a synthetic fixed-grid case.
+
 ## Installation checks
 
-This candidate requires the matching `structdesignpy==0.1.0rc9` distribution.
+This candidate requires the matching `structdesignpy==0.1.0rc10` distribution.
 Check the installed versions with the following imports.
 
 ```python
@@ -64,8 +73,8 @@ import fireexchange
 import firestructpy
 import firethermalpy
 
-assert version("firedesignpy") == "0.1.0rc5"
-assert version("structdesignpy") == "0.1.0rc9"
+assert version("firedesignpy") == "0.1.0rc6"
+assert version("structdesignpy") == "0.1.0rc10"
 ```
 
 The thermal material functions have individual temperature ranges and modeling

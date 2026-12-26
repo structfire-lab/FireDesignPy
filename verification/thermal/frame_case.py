@@ -32,8 +32,21 @@ class FrameCase:
 
     outer_gravity_N: float = 0.0
     vertical_guides: bool = False
+    # Distance from the physical left of each bay, regardless of member order.
+    # Use a fixed 0.5 m grid and uniform gas within each nonempty interval.
+    windows_m: tuple[tuple[float, float] | None, ...] | None = None
+    column_parts: int | None = None
+
+    def subdivisions(self, line):
+        if line.startswith("C") and self.column_parts is not None:
+            return self.column_parts
+        return self.parts
 
     def __post_init__(self):
+        if self.column_parts is not None and (
+            type(self.column_parts) is not int or self.column_parts not in (1, 2, 4)
+        ):
+            raise ValueError("Unsupported column subdivision")
         _check(self.outer_gravity_N, 0, 50000)
         if type(self.vertical_guides) is not bool:
             raise ValueError("Expected a Boolean vertical guide flag")
@@ -44,6 +57,27 @@ class FrameCase:
         n = len(self.loads_N)
         if n not in (1, 2) or len(self.beams_C) != n or len(self.columns_C) != n + 1:
             raise ValueError("Assign each bay and each column explicitly")
+        if self.windows_m is not None:
+            if type(self.windows_m) is not tuple or len(self.windows_m) != n:
+                raise ValueError("Specify one heating window per bay")
+            for span, gas in zip(self.windows_m, self.beams_C, strict=True):
+                if span is None and gas is None:
+                    continue
+                if type(span) is not tuple or len(span) != 2:
+                    raise ValueError("Heated beams require a bounded interval")
+                for x in span:
+                    _check(x, 0, 2)
+                    if x * 2 != int(x * 2):
+                        raise ValueError(
+                            "Heating edges must coincide with the 0.5 m grid"
+                        )
+                if (
+                    span[0] >= span[1]
+                    or type(gas) is not tuple
+                    or len(gas) != 3
+                    or not gas[0] == gas[1] == gas[2]
+                ):
+                    raise ValueError("Use an increasing interval and uniform gas")
         if self.vertical_guides and n != 2:
             raise ValueError("Vertical guides require a fixed center column")
         if self.connection != "rigid" or type(self.reverse) is not bool:
@@ -73,6 +107,20 @@ class FrameCase:
         for i, temp in enumerate(self.beams_C):
             mid = f"M{i}"
             nodes[mid] = (2 * i + 1, 0, 3)
+            if self.windows_m is not None:
+                span = self.windows_m[i]
+                ids = (f"R{i}", f"Q{i}a", mid, f"Q{i}b", f"R{i + 1}")
+                for j in (1, 3):
+                    nodes[ids[j]] = (2 * i + j / 2, 0, 3)
+                for j in range(4):
+                    a, b = ids[j : j + 2]
+                    hot = (
+                        span is not None and span[0] <= j / 2 and (j + 1) / 2 <= span[1]
+                    )
+                    if self.reverse:
+                        a, b = b, a
+                    lines[f"H{i}_{j}"] = (a, b, temp[:2] if hot else None)
+                continue
             for j, (a, b) in enumerate(((f"R{i}", mid), (mid, f"R{i + 1}"))):
                 gas = None if temp is None else temp[j : j + 2]
                 if self.reverse:
