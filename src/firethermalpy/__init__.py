@@ -13,7 +13,7 @@ from .thermal_properties_float64 import (
     Float64ThermalPropertyPoint,
 )
 
-__version__ = "0.1.0rc7"
+__version__ = "0.1.0rc8"
 
 __all__ = [
     "Float64ThermalPropertyKernel",

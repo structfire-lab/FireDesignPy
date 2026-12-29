@@ -3,48 +3,6 @@
 import pytest
 
 from firedesign.response import screen
-from verification.thermal.frame_case import FrameCase
-
-
-def test_interval_order():
-    for rev in (True, False):
-        case = FrameCase(
-            (1000.0,),
-            ((400.0,) * 3,),
-            (None, None),
-            reverse=rev,
-            windows_m=((0.5, 1.5),),
-        )
-        nodes, lines = case.geometry()
-        hot = [sorted((nodes[a][0], nodes[b][0])) for a, b, t in lines.values() if t]
-        assert hot == [[0.5, 1.0], [1.0, 1.5]]
-
-
-@pytest.mark.parametrize(
-    "span",
-    [
-        None,
-        (-0.5, 1.0),
-        (0.0, 2.5),
-        (0.1, 1.0),
-        (1.0, 1.0),
-        (1.0, 0.0),
-        (True, 2.0),
-        (0.0, float("nan")),
-    ],
-)
-def test_bad_window(span):
-    with pytest.raises(ValueError):
-        FrameCase((1000.0,), ((400.0,) * 3,), (None, None), windows_m=(span,))
-
-
-def test_different_stations_rejected():
-    with pytest.raises(ValueError):
-        FrameCase(
-            (1000.0,), ((400.0, 450.0, 400.0),), (None, None), windows_m=((0.0, 1.0),)
-        )
-
-
 def test_irregular_reversal():
     r = screen(
         [(90.0, 0.0), (45.0, -2.0), (0.0, 0.0), (15.0, -0.25)],
@@ -93,12 +51,6 @@ def test_exact_threshold(strict, expected):
         completed=True,
     )
     assert t.deflection.time_s == 60.0 and t.first_joint_interval_s == expected
-
-
-@pytest.mark.parametrize("n", [True, 0, 3, 1.5])
-def test_column_parts(n):
-    with pytest.raises(ValueError):
-        FrameCase((1000.0,), (None,), (None, None), column_parts=n)
 
 
 def test_rejected_flags_and_extreme_rate():

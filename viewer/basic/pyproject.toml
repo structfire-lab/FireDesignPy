@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "structfire-view-basic"
+version = "0.1.0.dev4"
+description = "Heated beam input and one temperature history"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+png = ["Pillow>=10"]
+
+[tool.setuptools.package-data]
+structfire_view_basic = ["fdpy.svg", "screen.css", "plot.css", "rules.json"]

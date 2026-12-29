@@ -6,7 +6,7 @@ import io
 import json
 from pathlib import Path
 
-from examples.protected_tube.run_files import encode, publish, verify
+from .run_files import encode, publish, verify
 
 from .model import history
 

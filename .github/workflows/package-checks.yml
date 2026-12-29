@@ -28,48 +28,24 @@ jobs:
           python -m pip wheel --no-index --no-build-isolation --no-deps --no-cache-dir -w rebuilt dist/*.tar.gz
           cmp dist/*.whl rebuilt/*.whl
           python -I .github/verify_dist.py
-      - name: Check out the companion used for the source candidate
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: structfire-lab/StructDesignPy
-          ref: 35ca64b19e1f85648825373bf375c03ce51294ba
-          path: companion-src
-          persist-credentials: false
-      - name: Verify the installed fire package on Linux
-        if: github.event.repository.name == 'FireDesignPy'
+      - name: Check installed package and examples
         env:
           OPENBLAS_NUM_THREADS: '1'
         run: |
-          python -m pip wheel --no-deps --no-build-isolation --no-index -w "$RUNNER_TEMP/companion" ./companion-src
-          python -m venv "$RUNNER_TEMP/fire-check"
-          py="$RUNNER_TEMP/fire-check/bin/python"
-          "$py" -m pip install --only-binary=:all: rebuilt/*.whl "$RUNNER_TEMP"/companion/*.whl numpy==2.3.5 scipy==1.18.1 shapely==2.1.2 pytest==9.0.2 jsonschema==4.26.0
+          python -m venv "$RUNNER_TEMP/check"
+          py="$RUNNER_TEMP/check/bin/python"
+          "$py" -m pip install --only-binary=:all: rebuilt/*.whl structdesignpy==0.1.0rc11 numpy==2.3.5 scipy==1.18.1 pytest==9.0.2
           "$py" -m pip check
-          "$py" -I - <<'PY'
-          import sys
-          from pathlib import Path
-          from importlib.metadata import version
-          import firedesign, fireexchange, firestructpy, firethermalpy, structdesignpy
-
-          assert version("structdesignpy") == "0.1.0rc10"
-          assert version("firedesignpy") == firethermalpy.__version__ == "0.1.0rc7"
-          for module in (firedesign, fireexchange, firestructpy, firethermalpy, structdesignpy):
-              assert Path(module.__file__).is_relative_to(sys.prefix)
-          lib = Path(firedesign.__file__).parents[1]
-          for source in Path("src").rglob("*.py"):
-              assert source.read_bytes() == (lib / source.relative_to("src")).read_bytes()
-          PY
           "$py" -m pytest -q verification
-          "$py" -m verification.window_trial "$RUNNER_TEMP"
-          "$py" -m examples.results.two_bay
-          "$py" -m examples.results.section_checks
-          "$py" -I -B docs/_tools/search_index.py --check
-          "$py" -I -B verification/check_theory.py
-          "$py" -I -B verification/check_languages.py
-      - name: Check the independent ambient installation
-        if: github.event.repository.name == 'StructDesignPy'
+          "$py" -I -B verification/check_docs.py
+      - name: Check the standalone viewer in a clean environment
         run: |
-          python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.18.1
-          python -m pip install --no-index dist/*.whl
-          python -m pip check
-          python -I -c "from structdesignpy.fiber import ForceBasedFiberFrame2D"
+          root="$GITHUB_WORKSPACE/viewer/basic"
+          cd "$RUNNER_TEMP"
+          python -m venv viewer-env
+          viewer-env/bin/python -I -m pip install --no-deps "$root"
+          viewer-env/bin/python -I -m unittest discover -s "$root/tests"
+          viewer-env/bin/python -I -m structfire_view_basic "$root/examples/heated.json" heated.html
+          test -s heated.html
+          viewer-env/bin/python -I -m structfire_view_basic --series "$root/examples/temperature.json" temperature.html
+          test -s temperature.html

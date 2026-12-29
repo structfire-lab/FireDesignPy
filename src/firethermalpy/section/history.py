@@ -1,4 +1,4 @@
-"""Read-only accepted records for direct TRI3 solves with deterministic Robin data.
+"""Read-only accepted records for direct ThermalT3 solves with deterministic Robin data.
 
 The external digest must be retained separately. This is a content check, not a
 signature, restart format or extension to the facet and contact sessions.
@@ -94,9 +94,9 @@ def _snapshot(solver):
         or type(solver.mesh) is not ThermalMesh
         or type(solver.boundary) is not RobinRadiation
         or type(solver._relative_conduction) is not bool
-        or solver._facet_factory_admission is not None
+        or getattr(solver, "_facet_factory_admission", None) is not None
     ):
-        raise ValueError("expected a direct TRI3 solver and Robin boundary")
+        raise ValueError("expected ThermalSolver with a ThermalT3 mesh and Robin boundary")
     mesh = solver.mesh
     args = mesh.node_loc_xy_m, mesh.tri_nodes, mesh.tri_material_id, mesh.boundary_edge_nodes
     copy = ThermalMesh(*args)
