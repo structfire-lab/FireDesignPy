@@ -1,46 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="374" height="646" viewBox="0 0 374 646" role="img" aria-labelledby="title desc">
-<title id="title">FireDesignPy and StructDesignPy packages</title><desc id="desc">FireDesignPy contains four modules and requires StructDesignPy.</desc>
-<defs><linearGradient id="heat" x2="0" y2="1"><stop stop-color="#ffecb3"/><stop offset="1" stop-color="#e97032"/></linearGradient></defs>
-<g font-family="Segoe UI, Arial, Malgun Gothic, sans-serif" font-size="16" fill="#112f46">
-<rect x="0" y="0" width="374" height="646" fill="white" stroke="none"/>
-<rect x="1" y="1" width="372" height="443" fill="#fffefa" stroke="#102f46"/>
-<rect x="1" y="1" width="372" height="62" fill="#102f46" stroke="none"/>
-<g transform="translate(14 9) scale(1.1)">
-  <path fill="none" stroke="#82E0D8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M6 34V6H34V34"/>
-  <path fill="none" stroke="#47C5C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M6 14 14 6M26 6 34 14"/>
-  <path d="M1.6 34.5h8.8" stroke="#F6FCFF" stroke-width="3.2" stroke-linecap="round"/>
-  <path d="M29.6 34.5h8.8" stroke="#F6FCFF" stroke-width="3.2" stroke-linecap="round"/>
-  <circle cx="6" cy="6" r="2.35" fill="#F6FCFF"/>
-  <circle cx="34" cy="6" r="2.35" fill="#F6FCFF"/>
-  <path fill="#FF8041" d="M19.6 36.2C13.5 36.2 10 32.6 10 27.6c0-3.3 1.8-6 4.7-8.8-.2 2.6.3 4.1 1.4 5.1-.4-5.1 1.9-9.9 7.1-13.7-1.6 6.7 6.8 10.7 6.8 17.4 0 5-4.3 8.6-10.4 8.6Z"/>
-  <path fill="#FFE49B" d="M20 36.2c-2.8 0-4.6-1.9-4.6-4.2 0-2.2 1.7-4 3.3-5.8.1 1.6.6 2.3 1.1 2.9 1.2-1.9 1.8-4.1 1.4-6.3 2.5 2.6 4 5.6 3.7 8.4-.3 3.1-2.3 5-4.9 5Z"/>
-</g>
-<text x="70" y="31" text-anchor="start" font-size="23" font-weight="700" fill="white">FireDesignPy</text>
-<text x="70" y="51" text-anchor="start" font-family="Consolas, monospace" fill="#f7d5b6" font-size="14">firedesignpy 0.1.0rc8</text>
-<g transform="translate(14 86)" fill="none" stroke="#102f46" stroke-width="1.7" stroke-linejoin="round"><path d="M4 42h44M7 43V6"/><path d="M8 30H20V13H33V34H46" stroke="#a74311" stroke-width="2.7"/><path d="M20 13v29m13-8v8" stroke-dasharray="2 3"/><path d="M5 30h5M5 13h5"/></g>
-<text x="81" y="91" text-anchor="start" font-size="18" font-weight="700">FireExchangePy</text>
-<text x="81" y="113" text-anchor="start" fill="#a34b1b" font-family="Consolas, monospace" font-size="15">fireexchange</text>
-<text x="81" y="137" text-anchor="start" font-size="14" fill="#304e64">Mean heat flux by face and interval</text>
-<path d="M15 160h344" stroke="#bccbd1"/>
-<g transform="translate(14 180)" fill="none" stroke="#102f46" stroke-width="1.7" stroke-linejoin="round"><path d="M6 4h40v7H30v28h16v7H6v-7h16V11H6Z" fill="url(#heat)"/><path stroke-width="1" d="M6 4l13 7 13-7 14 7M22 11l8 14-8 14M6 39l13 7 13-7 14 7"/></g>
-<text x="81" y="185" text-anchor="start" font-size="18" font-weight="700">FireThermalPy</text>
-<text x="81" y="207" text-anchor="start" fill="#a34b1b" font-family="Consolas, monospace" font-size="15">firethermalpy</text>
-<text x="81" y="231" text-anchor="start" font-size="14" fill="#304e64">Heat transfer and nodal temperatures</text>
-<path d="M15 254h344" stroke="#bccbd1"/>
-<g transform="translate(14 274)" fill="none" stroke="#102f46" stroke-width="1.7" stroke-linejoin="round"><path d="M5 18h42M5 18l-5 8h10zM47 18l-5 8h10zM41 30h12M26 3v11m-4-5 4 5 4-5"/><path d="M5 18Q26 57 47 18" stroke="#b34912" stroke-width="2.5"/></g>
-<text x="81" y="279" text-anchor="start" font-size="18" font-weight="700">FireStructPy</text>
-<text x="81" y="301" text-anchor="start" fill="#a34b1b" font-family="Consolas, monospace" font-size="15">firestructpy</text>
-<text x="81" y="325" text-anchor="start" font-size="14" fill="#304e64">Thermal strain and beam response</text>
-<path d="M15 348h344" stroke="#bccbd1"/>
-<g transform="translate(14 368)" fill="none" stroke="#102f46" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5v38h46"/><path d="M4 10 16 19 27 15 38 32 49 36" stroke="#007069" stroke-width="2.3"/><path d="M4 14 16 15 27 24 38 28 49 41" stroke="#b34912" stroke-dasharray="4 2" stroke-width="2"/></g>
-<text x="81" y="373" text-anchor="start" font-size="18" font-weight="700">Response comparison</text>
-<text x="81" y="395" text-anchor="start" fill="#a34b1b" font-family="Consolas, monospace" font-size="15">firedesign</text>
-<text x="81" y="419" text-anchor="start" font-size="14" fill="#304e64">Displacement errors at shared times</text>
-<path d="M28 444v54" stroke="#102f46" stroke-width="1.8"/><path d="M23 495l5 12 5-12z" fill="#102f46"/>
-<text x="42" y="482" text-anchor="start" fill="#3a586d" font-size="15">Package dependency</text>
-<rect x="1" y="508" width="372" height="137" fill="#f0f9f8" stroke="#006f72"/>
-<rect x="1" y="508" width="372" height="61" fill="#0b414c" stroke="none"/>
-<g transform="translate(14 517) scale(1.1)">
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="950" viewBox="0 0 380 950" xml:lang="en" role="img" aria-labelledby="title desc"><title id="title">StructFire software architecture</title>
+<desc id="desc">StructDesignPy provides the ambient reference. FireExchangePy and FireThermalPy compare boundary energy at a reference temperature. FireThermalPy supplies fiber temperatures to FireStructPy through interpolation.</desc>
+<defs><linearGradient id="heat" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e88a42"/><stop offset=".5" stop-color="#ffedbe"/><stop offset="1" stop-color="#e88a42"/></linearGradient></defs>
+<rect width="380" height="950" fill="white"/><g font-family="Segoe UI, Malgun Gothic, Arial, sans-serif">
+<text x="190" y="29" font-size="21" fill="#142f46" font-weight="650" text-anchor="middle">StructFire software architecture</text>
+<rect x="4" y="45" width="372" height="65" fill="#f5f8fa" stroke="#91a5b3" stroke-width="1.3"/>
+<text x="190" y="70" font-size="18" fill="#142f46" font-weight="650" text-anchor="middle">Shared model definition</text>
+<text x="190" y="96" font-size="15" fill="#41596c" font-weight="400" text-anchor="middle">Geometry, materials, sections, loads, supports</text>
+<rect x="4" y="126" width="372" height="178" fill="white" stroke="#204f7e" stroke-width="1.3"/>
+<rect x="4" y="126" width="372" height="62" fill="#204f7e" stroke="none" stroke-width="1.3"/>
+<g transform="translate(16 137)">
   <path fill="none" stroke="#82E0D8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M4.8 28.8V10.8L20 3.6L35.2 10.8V28.8M4.8 10.8L20 18V36L35.2 28.8M4.8 28.8L20 36M20 18L35.2 10.8"/>
   <path fill="none" stroke="#47C5C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4.8 10.8 20 36 35.2 10.8"/>
   <circle cx="4.8" cy="10.8" r="2.35" fill="#F6FCFF"/>
@@ -50,8 +18,76 @@
   <circle cx="4.8" cy="28.8" r="2.35" fill="#F6FCFF"/>
   <circle cx="35.2" cy="28.8" r="2.35" fill="#F6FCFF"/>
 </g>
-<text x="70" y="537" text-anchor="start" font-size="23" font-weight="700" fill="white">StructDesignPy</text>
-<text x="70" y="558" text-anchor="start" font-family="Consolas, monospace" fill="#bceae4" font-size="14">structdesignpy 0.1.0rc11</text>
-<text x="187.0" y="599" text-anchor="middle" font-size="16">Frames · Trusses · Springs</text>
-<text x="187.0" y="623" text-anchor="middle" font-size="16">Linear statics · Free vibration</text>
-</g></svg>
+<text x="68" y="152" font-size="21" fill="white" font-weight="650" text-anchor="start">StructDesignPy</text>
+<text x="68" y="175" font-size="16" fill="white" font-weight="400" text-anchor="start">Ambient structural analysis</text>
+<text x="18" y="217" font-size="17" fill="#204f7e" font-weight="600" text-anchor="start" font-family="Consolas, monospace">structdesignpy</text>
+<text x="18" y="242" font-size="16" fill="#142f46" font-weight="400" text-anchor="start">Frames, trusses, springs</text>
+<text x="18" y="266" font-size="16" fill="#142f46" font-weight="400" text-anchor="start">Displacements, reactions</text>
+<text x="18" y="289" font-size="16" fill="#142f46" font-weight="400" text-anchor="start">Frequencies, mode shapes</text>
+<g transform="translate(236 65) scale(.38)"><path d="M112 542V388H294V542M112 464H294" fill="none" stroke="#204f7e" stroke-width="4" />
+<rect x="108" y="384" width="8" height="8" fill="#204f7e" stroke="none" stroke-width="1.4"/>
+<rect x="290" y="384" width="8" height="8" fill="#204f7e" stroke="none" stroke-width="1.4"/>
+<rect x="108" y="460" width="8" height="8" fill="#204f7e" stroke="none" stroke-width="1.4"/>
+<rect x="290" y="460" width="8" height="8" fill="#204f7e" stroke="none" stroke-width="1.4"/>
+<path d="M92 542h40" fill="none" stroke="#142f46" stroke-width="3" />
+<path d="M98 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M105 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M112 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M119 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M126 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M274 542h40" fill="none" stroke="#142f46" stroke-width="3" />
+<path d="M280 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M287 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M294 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M301 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M308 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M112 542C112 499 133 494 133 464S151 420 151 388H333C333 420 315 433 315 464S294 499 294 542M133 464H315" fill="none" stroke="#b14a22" stroke-width="2.4" stroke-dasharray="7 5"/>
+<path d="M60 388H102" fill="none" stroke="#142f46" stroke-width="2" />
+<path d="M106 388l-11 -5v10Z" fill="#142f46" stroke="none" stroke-width="0" />
+<text x="70" y="378" font-size="21" font-weight="500" text-anchor="start" fill="#142f46" font-family="Georgia, serif" font-style="italic">F</text>
+<path d="M112 377v-11m39 11v-11m-39 5h39" fill="none" stroke="#b14a22" stroke-width="1.6" />
+<text x="159" y="378" font-size="22" font-weight="500" text-anchor="start" fill="#b14a22" font-family="Georgia, serif" font-style="italic">u</text>
+</g>
+<rect x="4" y="321" width="372" height="620" fill="white" stroke="#006664" stroke-width="1.3"/>
+<rect x="4" y="321" width="372" height="62" fill="#006664" stroke="none" stroke-width="1.3"/>
+<g transform="translate(16 332)">
+  <path fill="none" stroke="#82E0D8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M6 34V6H34V34"/>
+  <path fill="none" stroke="#47C5C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M6 14 14 6M26 6 34 14"/>
+  <path d="M1.6 34.5h8.8" stroke="#F6FCFF" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M29.6 34.5h8.8" stroke="#F6FCFF" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="6" cy="6" r="2.35" fill="#F6FCFF"/>
+  <circle cx="34" cy="6" r="2.35" fill="#F6FCFF"/>
+  <path fill="#FF8041" d="M19.6 36.2C13.5 36.2 10 32.6 10 27.6c0-3.3 1.8-6 4.7-8.8-.2 2.6.3 4.1 1.4 5.1-.4-5.1 1.9-9.9 7.1-13.7-1.6 6.7 6.8 10.7 6.8 17.4 0 5-4.3 8.6-10.4 8.6Z"/>
+  <path fill="#FFE49B" d="M20 36.2c-2.8 0-4.6-1.9-4.6-4.2 0-2.2 1.7-4 3.3-5.8.1 1.6.6 2.3 1.1 2.9 1.2-1.9 1.8-4.1 1.4-6.3 2.5 2.6 4 5.6 3.7 8.4-.3 3.1-2.3 5-4.9 5Z"/>
+</g>
+<text x="68" y="347" font-size="21" fill="white" font-weight="650" text-anchor="start">FireDesignPy</text>
+<text x="68" y="370" font-size="16" fill="white" font-weight="400" text-anchor="start">Heat transfer and structural response</text>
+<rect x="18" y="398" width="173" height="98" fill="#f0f5fa"/>
+<text x="104" y="421" font-size="18" text-anchor="middle" fill="#204f7e" font-weight="650">FireExchangePy</text>
+<text x="104" y="443" font-size="15" text-anchor="middle" fill="#204f7e" font-weight="400">fireexchange</text>
+<text x="104" y="466" font-size="15" text-anchor="middle" fill="#142f46" font-weight="400">Mean flux by face</text>
+<text x="104" y="486" font-size="15" text-anchor="middle" fill="#142f46" font-weight="400">Energy check</text>
+<text x="280" y="426" font-size="18" text-anchor="middle" fill="#006664" font-weight="650">Fire exposure</text>
+<text x="280" y="455" font-size="15" text-anchor="middle" fill="#142f46" font-weight="400">Gas temperature</text>
+<text x="280" y="480" font-size="15" text-anchor="middle" fill="#142f46" font-weight="400">Convection, radiation</text>
+<g fill="#204f7e" stroke="#204f7e"><path stroke-width="2.7" fill="none" stroke-dasharray="3 4" d="M104 496V530"/><circle cx="104" cy="496" r="3.2"/><circle cx="104" cy="530" r="3.2"/></g>
+<path fill="#006664" d="M279 496h2v24h5l-6 10-6-10h5Z"/><g transform="translate(0 84)"><rect x="18" y="446" width="344" height="85" fill="#eff9f7" stroke="#85b6b1" stroke-width="1.3"/>
+<text x="30" y="471" font-size="19" fill="#006664" font-weight="650" text-anchor="start">FireThermalPy</text>
+<text x="30" y="494" font-size="16" fill="#41596c" font-weight="400" text-anchor="start" font-family="Consolas, monospace">firethermalpy</text>
+<text x="30" y="518" font-size="16" fill="#142f46" font-weight="400" text-anchor="start">Transient heat transfer</text>
+<rect x="18" y="616" width="344" height="85" fill="#eff9f7" stroke="#85b6b1" stroke-width="1.3"/>
+<text x="30" y="641" font-size="19" fill="#006664" font-weight="650" text-anchor="start">FireStructPy</text>
+<text x="30" y="664" font-size="16" fill="#41596c" font-weight="400" text-anchor="start" font-family="Consolas, monospace">firestructpy</text>
+<text x="30" y="688" font-size="16" fill="#142f46" font-weight="400" text-anchor="start">Thermoelastic beam response</text>
+<g transform="translate(-725 59)"><path d="M1010 402h50v9h-20v35h20v9h-50v-9h20v-35h-20Z" fill="url(#heat)" stroke="#142f46" stroke-width="1.6" />
+<path d="M1010 402l16 9 18-9 16 9M1030 411l10 17-10 18M1010 446l16 9 18-9 16 9" fill="none" stroke="#142f46" stroke-width="1" /></g>
+<g transform="translate(-719 56)"><path d="M999 582h62m-62 0-6 9h12ZM1061 582l-6 9h12ZM1053 595h16" fill="none" stroke="#142f46" stroke-width="1.7" /><path d="M999 582q31 41 62 0" fill="none" stroke="#b14a22" stroke-width="2.3" /></g>
+<text x="190" y="556" font-size="17" fill="#006664" font-weight="600" text-anchor="middle">Section temperature  T(x, y, t)</text>
+<text x="190" y="580" font-size="16" fill="#41596c" font-weight="400" text-anchor="middle">Interpolation at fiber locations</text>
+<path fill="#006664" d="M189 587h2v13h5l-6 8-6-8h5Z"/>
+<text x="190" y="729" font-size="16" fill="#142f46" font-weight="600" text-anchor="middle">Deflection, axial force, reactions</text>
+</g>
+<rect x="18" y="832" width="344" height="100" fill="#f3f7f8"/><g transform="translate(0 -11)"><text x="30" y="871" font-size="17" fill="#006664" font-weight="650" text-anchor="start">Response comparison</text>
+<text x="30" y="896" font-size="16" fill="#41596c" font-weight="400" text-anchor="start" font-family="Consolas, monospace">firedesign<tspan>.response</tspan></text>
+<text x="30" y="922" font-size="15" fill="#142f46" font-weight="400" text-anchor="start">Displacement errors and threshold times</text>
+</g></g></svg>
