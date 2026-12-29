@@ -1,6 +1,7 @@
 """Check bilingual links and run manual examples against installed code."""
 from html.parser import HTMLParser
 import json
+from xml.etree import ElementTree
 from pathlib import Path
 import subprocess
 import sys
@@ -44,7 +45,14 @@ for path in core:
     assert 'href="overview.html"' in body
     if path.stem == "overview":
         assert '<ol class="flow">' in body and 'http-equiv="refresh"' not in body
-        assert {"flow", "roles", "check"} <= pages[path].ids
+        assert {"packages", "flow", "roles", "check"} <= pages[path].ids
+        for asset in ("packages.svg", "packages-narrow.svg"):
+            assert f'"{asset}"' in body
+            diagram = ElementTree.parse(path.parent / asset)
+            labels = set(diagram.getroot().itertext())
+            for module in ("structdesignpy", "firethermalpy", "fireexchange", "firestructpy", "firedesign"):
+                assert f"<code>{module}</code>" in body
+                assert module in labels or any(t.startswith(module + " ") for t in labels)
     assert 'verification.html' not in body and 'id="grid"' not in body
     assert '</aside><svg' not in body
     assert 'class="brand"' in path.read_text(encoding="utf8")
@@ -53,7 +61,7 @@ lookup=json.loads((docs/"lookup.js").read_text(encoding="utf-8").split("=",1)[1]
 assert set(lookup)=={"en","ko"}
 for lang, rows in lookup.items():
     folder=docs/"ko" if lang=="ko" else docs
-    assert len(rows)==11
+    assert len(rows)==12
     assert {row["href"] for row in rows} == {
         f.name + "#" + i for f in core if f.parent == folder
         for i in pages[f].ids if i.startswith("s") and i[1:].isdigit()
