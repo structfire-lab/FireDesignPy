@@ -1,0 +1,104 @@
+{
+  "length": [
+    "mm",
+    {
+      "mm": 1,
+      "cm": 10,
+      "m": 1000,
+      "미터": 1000
+    }
+  ],
+  "force": [
+    "N",
+    {
+      "N": 1,
+      "kN": 1000,
+      "MN": 1000000,
+      "뉴턴": 1
+    }
+  ],
+  "time": [
+    "s",
+    {
+      "s": 1,
+      "sec": 1,
+      "second": 1,
+      "seconds": 1,
+      "초": 1,
+      "min": 60,
+      "minute": 60,
+      "minutes": 60,
+      "분": 60,
+      "h": 3600,
+      "hr": 3600,
+      "hour": 3600,
+      "hours": 3600,
+      "시간": 3600
+    }
+  ],
+  "temperature": [
+    "degC",
+    {
+      "degC": 1,
+      "°C": 1,
+      "℃": 1,
+      "섭씨": 1
+    }
+  ],
+  "section": {
+    "depth": 240,
+    "width": 120,
+    "web": 8,
+    "flange": 12
+  },
+  "faces": [
+    "left",
+    "right",
+    "bottom",
+    "recess",
+    "top"
+  ],
+  "supports": {
+    "left_x": "blocked",
+    "left_y": "blocked",
+    "left_rz": "free",
+    "right_y": "blocked",
+    "right_rz": "free"
+  },
+  "groups": {
+    "left": [
+      "left_x",
+      "left_y",
+      "left_rz"
+    ],
+    "right": [
+      "right_x",
+      "right_y",
+      "right_rz"
+    ],
+    "span": [
+      "span"
+    ],
+    "load": [
+      "fx",
+      "fy",
+      "position",
+      "magnitude",
+      "direction"
+    ],
+    "section": [
+      "depth",
+      "width",
+      "web",
+      "flange",
+      "heat"
+    ],
+    "fire": [
+      "gas",
+      "initial",
+      "duration",
+      "step",
+      "output_interval"
+    ]
+  }
+}

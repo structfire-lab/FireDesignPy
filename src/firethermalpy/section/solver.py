@@ -1,4 +1,4 @@
-"""Backward-Euler TRI3 section heat solver with a consistent storage tangent."""
+"""Backward-Euler ThermalT3 section heat solver with a consistent storage tangent."""
 from __future__ import annotations
 
 import math
@@ -8,9 +8,7 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 
 from ..material_registry import ContractError
-from ._edge_laws import _EdgeLawSet
 from .boundary import RobinRadiation
-from .facets.lifetime import _data_seal
 from .material_table import MaterialTable
 from .mesh import ThermalMesh
 
@@ -33,80 +31,6 @@ def _finite(*arrays: object) -> bool:
     return all(np.isfinite(np.asarray(value)).all() for value in arrays)
 
 
-class _FacetFactoryAdmission:
-    """Single-use, process-local receipt of the admitted R09 configuration.
-
-    This private serial contract is not a capability against arbitrary Python code.
-    The completed review retains responsibility for its full configuration lifetime.
-    """
-
-    def __init__(self, review, mesh, materials, boundary):
-        from .facets.transient import _FacetTransientReview
-
-        if type(review) is not _FacetTransientReview or hasattr(review, "_base"):
-            raise ValueError("HT_FACET_FACTORY_ADMISSION")
-        network = review._network
-        if (mesh is not review._mesh or boundary is not review._boundary
-                or type(boundary) is not _EdgeLawSet or not boundary._ast_schedule
-                or network.admitted_contact is None or network.open_radiation is not None
-                or review._has_nested_contact
-                or review._constraint is not network.admitted_contact.matching_constraint
-                or any(table.kernel is None for table in materials.values())):
-            raise ValueError("HT_FACET_FACTORY_ADMISSION")
-        self._review = review
-        self._mesh = mesh
-        self._materials = materials
-        self._boundary = boundary
-        self._network = network
-        self._constraint = review._constraint
-        self._owners = review._edge_owners
-        self._seal = self._configuration_seal()
-        self._solver = None
-        self._solver_materials = None
-
-    def _configuration_seal(self):
-        return _data_seal((self._mesh, self._materials, self._boundary, self._network,
-                           self._constraint, self._owners))
-
-    def _check_owner(self):
-        if (getattr(self._review, "_invalidated", False)
-                or self._review._factory_admission is not self
-                or self._review._mesh is not self._mesh
-                or self._review._boundary is not self._boundary
-                or self._review._network is not self._network
-                or self._review._constraint is not self._constraint
-                or self._review._edge_owners is not self._owners):
-            raise ValueError("HT_FACET_FACTORY_ADMISSION")
-
-    def consume(self, solver, mesh, materials, boundary):
-        self._check_owner()
-        if (self._solver is not None or mesh is not self._mesh
-                or materials is not self._materials or boundary is not self._boundary
-                or self._configuration_seal() != self._seal):
-            raise ValueError("HT_FACET_FACTORY_ADMISSION")
-        self._solver = solver
-
-    def complete(self, solver):
-        """Bind the actual solver-owned map after successful initialization."""
-        self.check_solver(solver)
-        if self._configuration_seal() != self._seal:
-            raise ValueError("HT_FACET_FACTORY_ADMISSION")
-        self._solver_materials = solver.materials
-
-    def check_solver(self, solver):
-        self._check_owner()
-        if (solver is not self._solver
-                or getattr(self._review, "_base", solver) is not solver
-                or solver.mesh is not self._mesh
-                or solver.boundary is not self._boundary
-                or (self._solver_materials is not None
-                    and solver.materials is not self._solver_materials)
-                or solver.materials.keys() != self._materials.keys()
-                or any(solver.materials[key] is not table
-                       for key, table in self._materials.items())):
-            raise ValueError("HT_EXT_DYNAMIC_AST_SCOPE")
-
-
 class ThermalSolver:
     """Backward-Euler enthalpy solver with Newton iterations and backtracking line search."""
 
@@ -114,26 +38,13 @@ class ThermalSolver:
 
     def __init__(self, mesh: ThermalMesh, materials: dict[int, MaterialTable],
                  boundary: RobinRadiation, limits_C=None, *, relative_conduction: bool = False):
-        """Opt into pairwise TRI3 temperature differences on direct section solves."""
+        """Opt into pairwise ThermalT3 temperature differences on direct section solves."""
         if type(relative_conduction) is not bool:
             raise TypeError("relative_conduction requires a boolean")
-        self._initialize(mesh, materials, boundary, limits_C, facet_admission=None)
+        self._initialize(mesh, materials, boundary, limits_C)
         self._relative_conduction = relative_conduction
 
-    @staticmethod
-    def _from_facet_preparation(mesh, materials, boundary, *, admission=None):
-        """Internal base solver of an already admitted R09 facet preparation only."""
-        if type(admission) is not _FacetFactoryAdmission:
-            raise ValueError("HT_FACET_FACTORY_ADMISSION")
-        solver = ThermalSolver.__new__(ThermalSolver)
-        admission.consume(solver, mesh, materials, boundary)
-        solver._initialize(mesh, materials, boundary, None, facet_admission=admission)
-        admission.complete(solver)
-        return solver
-
-    def _initialize(self, mesh, materials, boundary, limits_C, *, facet_admission):
-        self._facet_factory_admission = facet_admission
-        self._facet_dynamic_boundary = boundary if facet_admission is not None else None
+    def _initialize(self, mesh, materials, boundary, limits_C):
         self.mesh = mesh
         self.materials = dict(materials)
         self.boundary = boundary
@@ -153,17 +64,8 @@ class ThermalSolver:
         self.limit_high_C = float(high)
 
     def _check_dynamic_boundary_scope(self):
-        # Direct solver consumption is not R09 admission, even with FD10 tables.
-        admission = self._facet_factory_admission
-        dynamic = type(self.boundary) is _EdgeLawSet and getattr(self.boundary, "_ast_schedule", ())
-        if admission is not None or dynamic:
-            if (type(admission) is not _FacetFactoryAdmission
-                    or self.boundary is not self._facet_dynamic_boundary
-                    or any(table.kernel is None for table in self.materials.values())
-                    or any(table.kernel is None
-                           for _, table in getattr(self, "material_rows", ()))):
-                raise ValueError("HT_EXT_DYNAMIC_AST_SCOPE")
-            admission.check_solver(self)
+        if not isinstance(self.boundary, RobinRadiation):
+            raise ValueError("Basic section solver requires RobinRadiation")
 
     lo = property(lambda self: self.limit_low_C)
     hi = property(lambda self: self.limit_high_C)
@@ -265,7 +167,7 @@ class ThermalSolver:
         lumped_capacity = mesh.tri_area_m2 / (3.0 * dt_s)
         geometry = mesh.tri_conduction_geometry
         if self._relative_conduction:
-            # Fourier weak form, G = area * B.T @ B (elements.tri3.tri3_geometry).
+            # Fourier weak form, G = area * B.T @ B (elements.t3.t3_geometry).
             # Partition of unity gives G @ 1 = 0. Evaluate each Gij*(Tj-Ti)
             # once, with opposite signs at its ends. k times this term is W/m.
             t0, t1, t2 = temperature_new_elem.T
@@ -288,31 +190,24 @@ class ThermalSolver:
             + conductivity[:, None] * conduction_flux
         )
 
-        gauss3 = type(self.boundary) is _EdgeLawSet
-        if gauss3:
-            edge_residual, edge_tangent = self.boundary.evaluate(
-                mesh, temperature_new_C, time_s, with_tangent=with_tangent,
-                kelvin_offset=KELVIN_OFFSET, sigma=STEFAN_BOLTZMANN_W_m2K4,
-            )
-        else:
-            gas_temperature_C, radiation_temperature_C, h_conv, emissivity = (
-                self.boundary.arrays(mesh.n_edge, time_s)
-            )
-            edge_temperature_C = temperature_new_C[mesh.boundary_edge_nodes]
-            edge_temperature_K = edge_temperature_C.mean(axis=1) + KELVIN_OFFSET
-            radiation_temperature_K = radiation_temperature_C + KELVIN_OFFSET
-            emissivity_sigma = emissivity * STEFAN_BOLTZMANN_W_m2K4
-            h_rad = emissivity_sigma * (edge_temperature_K + radiation_temperature_K) * (
-                edge_temperature_K**2 + radiation_temperature_K**2
-            )
-            convective_difference = (edge_temperature_C - gas_temperature_C[:, None]) @ EDGE_WEIGHT
-            radiative_difference = (
-                edge_temperature_C - radiation_temperature_C[:, None]
-            ) @ EDGE_WEIGHT
-            edge_length = mesh.edge_length_m[:, None]
-            edge_residual = edge_length * (
-                h_conv[:, None] * convective_difference + h_rad[:, None] * radiative_difference
-            )
+        gas_temperature_C, radiation_temperature_C, h_conv, emissivity = (
+            self.boundary.arrays(mesh.n_edge, time_s)
+        )
+        edge_temperature_C = temperature_new_C[mesh.boundary_edge_nodes]
+        edge_temperature_K = edge_temperature_C.mean(axis=1) + KELVIN_OFFSET
+        radiation_temperature_K = radiation_temperature_C + KELVIN_OFFSET
+        emissivity_sigma = emissivity * STEFAN_BOLTZMANN_W_m2K4
+        h_rad = emissivity_sigma * (edge_temperature_K + radiation_temperature_K) * (
+            edge_temperature_K**2 + radiation_temperature_K**2
+        )
+        convective_difference = (edge_temperature_C - gas_temperature_C[:, None]) @ EDGE_WEIGHT
+        radiative_difference = (
+            edge_temperature_C - radiation_temperature_C[:, None]
+        ) @ EDGE_WEIGHT
+        edge_length = mesh.edge_length_m[:, None]
+        edge_residual = edge_length * (
+            h_conv[:, None] * convective_difference + h_rad[:, None] * radiative_difference
+        )
 
         n_node = mesh.n_node
         residual_vector = np.bincount(
@@ -343,16 +238,15 @@ class ThermalSolver:
             + np.eye(3)[None, :, :] * (lumped_capacity * secant_capacity)[:, None, None]
             + mean_row_term[:, :, None] / 3.0
         )
-        if not gauss3:
-            derivative_h_rad = emissivity_sigma * (
-                3.0 * edge_temperature_K**2
-                + 2.0 * edge_temperature_K * radiation_temperature_K
-                + radiation_temperature_K**2
-            )
-            edge_tangent = mesh.edge_length_m[:, None, None] * (
-                (h_conv + h_rad)[:, None, None] * EDGE_WEIGHT
-                + derivative_h_rad[:, None, None] * radiative_difference[:, :, None] / 2.0
-            )
+        derivative_h_rad = emissivity_sigma * (
+            3.0 * edge_temperature_K**2
+            + 2.0 * edge_temperature_K * radiation_temperature_K
+            + radiation_temperature_K**2
+        )
+        edge_tangent = mesh.edge_length_m[:, None, None] * (
+            (h_conv + h_rad)[:, None, None] * EDGE_WEIGHT
+            + derivative_h_rad[:, None, None] * radiative_difference[:, :, None] / 2.0
+        )
         tangent = coo_matrix(
             (element_tangent.ravel(), (mesh.tri_coo_row, mesh.tri_coo_col)),
             shape=(n_node, n_node),
@@ -458,4 +352,3 @@ class ThermalSolver:
                 previous_time_s = end_time_s
             frames.append(temperature_C.copy())
         return np.asarray(frames), records
-

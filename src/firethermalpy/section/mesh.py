@@ -5,7 +5,7 @@ from collections import Counter
 
 import numpy as np
 
-from .elements.tri3 import tri3_geometry
+from .elements.t3 import t3_geometry
 
 
 def _finite(*arrays: object) -> bool:
@@ -13,7 +13,7 @@ def _finite(*arrays: object) -> bool:
 
 
 class ThermalMesh:
-    """Validated section mesh.
+    """Validated section mesh for ThermalT3 (three-node triangles).
 
     ``node_loc_xy_m`` is ``(n_node, 2)``; ``tri_nodes`` is ``(n_elem, 3)``;
     ``tri_material_id`` is ``(n_elem,)``; ``boundary_edge_nodes`` is ``(n_edge, 2)``.
@@ -71,7 +71,7 @@ class ThermalMesh:
         if len({frozenset(row) for row in connectivity.tolist()}) != len(connectivity):
             raise ValueError("duplicate triangle")
 
-        tri_area_m2, tri_conduction_geometry = tri3_geometry(node_coordinates, connectivity)
+        tri_area_m2, tri_conduction_geometry = t3_geometry(node_coordinates, connectivity)
         edge_use = Counter(
             tuple(sorted(pair))
             for row in connectivity.tolist()

@@ -1,0 +1,9 @@
+{
+  "profile": "fdpy", "span": "4.5 m", "position": "2250 mm",
+  "left_x": "blocked", "left_y": "blocked", "left_rz": "free",
+  "right_x": "free", "right_y": "blocked", "right_rz": "free",
+  "fx": "0 N", "magnitude": "10 kN", "direction": "down",
+  "depth": "240 mm", "width": "120 mm", "web": "8 mm", "flange": "12 mm",
+  "heat": ["left", "right", "bottom", "recess"], "gas": "ISO834",
+  "initial": "20 degC", "duration": "2 min", "step": "5 s", "output_interval": "10 s"
+}

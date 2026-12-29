@@ -1,0 +1,1 @@
+include examples/heated.json examples/temperature.json

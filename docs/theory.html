@@ -1,157 +1,22 @@
 <!doctype html>
-<html lang="en-US">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Transient heat flow in a triangular section element | FireDesignPy Theory Guide</title>
-<link rel="stylesheet" href="manual.css">
-<link rel="stylesheet" href="theory.css">
-<link rel="alternate" hreflang="ko" href="ko/theory.html"><link rel="stylesheet" href="find.css">
-<script defer src="lookup.js"></script>
-<script defer src="find.js"></script>
-</head>
-<body id="top">
-<a class="skip" href="#main">Skip to topic</a>
-<header><a class="brand" href="theory.html"><img class="lab-mark" src="assets/structfire-lab.png" alt="StructFire Lab" width="50" height="50">FireDesignPy</a><span>Theory Guide</span>
-<a class="repo" href="https://github.com/structfire-lab/FireDesignPy">GitHub repository</a><a class="overview" href="overview.html">Program overview</a><a id="language" hreflang="ko" lang="ko" href="ko/theory.html">한국어</a></header>
-<div class="layout">
-<nav aria-label="Theory contents">
-<input type="checkbox" id="show-contents" aria-controls="topics"><label for="show-contents">Contents</label>
-<div class="caption">Theory Guide</div>
-<div id="topics"><details open><summary>1 &nbsp; Transient heat flow in a triangular section element</summary>
-<a class="topic" aria-current="page" href="theory.html">Overview</a><ol><li><a href="theory.html#field">Geometry and conduction</a></li>
-<li><a href="theory.html#storage">Storage over a time step</a></li>
-<li><a href="theory.html#edge">Convection and radiation</a></li>
-<li><a href="theory.html#check">Check a heated edge</a></li>
-<li><a href="theory.html#sources">References</a></li>
-</ol></details>
-<details><summary>2 &nbsp; From nodal temperatures to steel fibers</summary>
-<a class="topic" href="transfer.html">Overview</a><ol><li><a href="transfer.html#mean">A matching triangular fiber</a></li>
-<li><a href="transfer.html#inertia">Why a correct mean can give a softer beam</a></li>
-<li><a href="transfer.html#check">Check the ambient reference</a></li>
-<li><a href="transfer.html#sources">References</a></li>
-</ol></details>
-<details><summary>3 &nbsp; Concrete compression during heating</summary>
-<a class="topic" href="concrete.html">Overview</a><ol><li><a href="concrete.html#sign">Inputs and limits</a></li>
-<li><a href="concrete.html#rise">Ascending stress and initial tangent</a></li>
-<li><a href="concrete.html#check">Check a shared temperature</a></li>
-<li><a href="concrete.html#sources">References</a></li>
-</ol></details>
-<details><summary>4 &nbsp; An internal axial displacement</summary>
-<a class="topic" href="axial.html">Overview</a><ol><li><a href="axial.html#mode">Kinematics</a></li>
-<li><a href="axial.html#work">Local equilibrium and condensation</a></li>
-<li><a href="axial.html#check">Check the constant-stiffness limit</a></li>
-<li><a href="axial.html#sources">References</a></li>
-</ol></details>
-<details><summary>5 &nbsp; Surface heat exchange and cavity radiation</summary>
-<a class="topic" href="cavity.html">Overview</a><ol><li><a href="cavity.html#geometry">Which surfaces exchange heat?</a></li>
-<li><a href="cavity.html#walls">Closed enclosure and flux direction</a></li>
-<li><a href="cavity.html#opening">Recess exposed through a virtual opening</a></li>
-<li><a href="cavity.html#gas">A gas with negligible heat capacity</a></li>
-<li><a href="cavity.html#check">Check a square enclosure</a></li>
-<li><a href="cavity.html#sources">References</a></li>
-</ol></details>
-<details><summary>6 &nbsp; Structural steel at elevated temperature</summary>
-<a class="topic" href="heated-steel.html">Overview</a><ol><li><a href="heated-steel.html#properties">Strength and stiffness at a specified temperature</a></li>
-<li><a href="heated-steel.html#expansion">Free expansion and the mechanical strain argument</a></li>
-<li><a href="heated-steel.html#envelope">Monotonic envelope at fixed temperature</a></li>
-<li><a href="heated-steel.html#check">Check the reference state and transition tangent</a></li>
-<li><a href="heated-steel.html#sources">References</a></li>
-</ol></details>
-<details><summary>7 &nbsp; Radiation through a square opening</summary>
-<a class="topic" href="opening.html">Overview</a><ol><li><a href="opening.html#square">From geometry to view factors</a></li>
-<li><a href="opening.html#power">Independent black-wall balance</a></li>
-<li><a href="opening.html#gray">Check the assembly and both derivatives</a></li>
-<li><a href="opening.html#sources">References</a></li>
-</ol></details>
-<details><summary>8 &nbsp; A nonlinear fiber section under a thermal gradient</summary>
-<a class="topic" href="heated-section.html">Overview</a><ol><li><a href="heated-section.html#strain">Total strain and thermal history</a></li>
-<li><a href="heated-section.html#tangent">Resultants and fixed-temperature tangent</a></li>
-<li><a href="heated-section.html#check">Check free curvature and a restrained state</a></li>
-<li><a href="heated-section.html#sources">References</a></li>
-</ol></details>
-<details><summary>9 &nbsp; Unloading and reloading during first heating</summary>
-<a class="topic" href="history.html">Overview</a><ol><li><a href="history.html#state">The state at the start of an increment</a></li>
-<li><a href="history.html#steel">Steel under a strain reversal</a></li>
-<li><a href="history.html#concrete">Concrete compression, opening and return</a></li>
-<li><a href="history.html#check">Exercise two independent material points</a></li>
-<li><a href="history.html#sources">References</a></li>
-</ol></details>
-<details><summary>10 &nbsp; From a temperature field to frame equilibrium</summary>
-<a class="topic" href="equilibrium.html">Overview</a><ol><li><a href="equilibrium.html#transfer">Separate the thermal and structural steps</a></li>
-<li><a href="equilibrium.html#balance">Evaluate equilibrium at a held load</a></li>
-<li><a href="equilibrium.html#reaction">Check the moment in the current configuration</a></li>
-<li><a href="equilibrium.html#check">Run the linked example</a></li>
-<li><a href="equilibrium.html#sources">References</a></li>
-</ol></details>
-<details><summary>11 &nbsp; Free expansion and axial restraint</summary>
-<a class="topic" href="restraint.html">Overview</a><ol><li><a href="restraint.html#bar">Prescribe the thermal strain</a></li>
-<li><a href="restraint.html#balance">Check both limits</a></li>
-<li><a href="restraint.html#check">Verify with the installed wheel</a></li>
-<li><a href="restraint.html#sources">References</a></li>
-</ol></details>
-<details><summary>12 &nbsp; Thermal curvature and restrained bending</summary>
-<a class="topic" href="gradient.html">Overview</a><ol><li><a href="gradient.html#field">Match the free strain at both fibers</a></li>
-<li><a href="gradient.html#bend">Release or restrain bending</a></li>
-<li><a href="gradient.html#check">Verify with the installed wheel</a></li>
-<li><a href="gradient.html#sources">References</a></li>
-</ol></details>
-<details><summary>13 &nbsp; Thermal restraint in a beam–column subframe</summary>
-<a class="topic" href="subframe.html">Overview</a><ol><li><a href="subframe.html#model">Isolate the joint</a></li>
-<li><a href="subframe.html#reduce">Eliminate the vertical motion and rotation</a></li>
-<li><a href="subframe.html#work">Compare reactions and energy</a></li>
-<li><a href="subframe.html#check">Verify with the installed wheel</a></li>
-<li><a href="subframe.html#sources">References</a></li>
-</ol></details>
-
-<div class="references"><b>Example Manual</b><a href="index.html">Protected steel tube</a><a href="beam.html">Heated steel beam</a><b>Verification</b><a href="verification.html#ch-1">Checks for this chapter</a><b>Appendix</b>
-<a href="implementation.html#chapter-1">Source code and versions</a></div>
-</div></nav>
-<main id="main"><div class="trail"><div><a href="theory.html">Theory Guide</a> &nbsp; / &nbsp; Chapter 1</div><a href="transfer.html">Next topic ›</a></div>
-<article>
-<h1>Transient heat flow in a triangular section element</h1>
-<p>How does a nodal temperature change become heat stored per meter of member length? This topic follows a three-node triangle through one backward Euler step.</p>
-<section><h2 id="field">1 &nbsp; Geometry and conduction</h2>
-<figure><svg viewBox="0 0 250 140" role="img" aria-label="Triangle with two heated edge nodes">
-<g stroke="#34566e" stroke-width="1.6" fill="none"><path fill="#e8f0f4" d="M30 101 L211 101 69 19 Z"/>
-<path stroke="#b44b26" stroke-width="3" d="M30 101 H211"/>
-<path stroke="#b44b26" d="M80 128v-21l-4 6m4-6 4 6 M126 128v-21l-4 6m4-6 4 6 M172 128v-21l-4 6m4-6 4 6"/>
-<circle cx="103.33" cy="73.67" r="3" fill="#34566e"/><g font-size="12" fill="#2d485d" stroke="none"><text x="14" y="105">1</text><text x="219" y="105">2</text><text x="62" y="14">3</text><text x="113" y="77">mean</text></g></g></svg>
-<figcaption>Figure 1. The highlighted edge admits heat. Properties for the triangle use the mean nodal temperature.</figcaption></figure><p>Consider a plane section with no longitudinal heat flow. Let <i>A</i> be the triangle area in m², <i>Nᵢ</i> the linear shape functions, and <i>B</i> the matrix whose columns are their in-plane gradients. The conductivity <i>k</i> has units W/(m K).</p><div class="eq" id="eq-1.1"><span>T(x) = ∑ Nᵢ(x) Tᵢ, &nbsp; T̄ = (T₁ + T₂ + T₃) / 3</span><a href="#eq-1.1" aria-label="Equation 1.1">(1.1)</a></div><p class="basis" data-for="1.1">Linear interpolation &nbsp;<a href="#ref-1">[1]</a></p><details class="symbols" data-eq="1.1" open><summary>Symbols and units (1.1)</summary><dl><dt>T(x), Tᵢ, T̄</dt><dd>Interpolated, nodal and triangle mean temperatures (°C).</dd><dt>x, Nᵢ</dt><dd>Section position (m) and linear shape function of node i (dimensionless).</dd></dl></details><div class="eq" id="eq-1.2"><span>G = A BᵀB, &nbsp; r<sub>cond</sub> = k(T̄) G T</span><a href="#eq-1.2" aria-label="Equation 1.2">(1.2)</a></div><p class="basis" data-for="1.2">Weak form with element-mean conductivity &nbsp;<a href="#ref-1">[1]</a></p><details class="symbols" data-eq="1.2" open><summary>Symbols and units (1.2)</summary><dl><dt>A, B</dt><dd>Triangle area (m²) and shape function gradients (m⁻¹).</dd><dt>G, Bᵀ</dt><dd>Dimensionless geometry matrix and transpose of B.</dd><dt>k(T̄), T</dt><dd>Conductivity at mean temperature (W/(m·K)) and nodal temperature vector (°C).</dd><dt>r<sub>cond</sub></dt><dd>Conductive residual per unit member length (W/m).</dd></dl></details><p>The gradients sum to zero because ∑ Nᵢ = 1. A uniform temperature therefore produces no conduction. The optional <code>relative_conduction=True</code> path evaluates each row as k ∑<sub>j≠i</sub> Gᵢⱼ (Tⱼ − Tᵢ). Both forms represent the same operator in exact arithmetic.</p></section>
-<section><h2 id="storage">2 &nbsp; Storage over a time step</h2>
-<p>Let H be enthalpy per volume in J/m³. Subscripts o and n indicate the accepted and trial fields. For a nonzero mean increment use the secant capacity C in J/(m³ K).</p><div class="eq" id="eq-1.3"><span>C = [H(T̄<sub>n</sub>) − H(T̄<sub>o</sub>)] / (T̄<sub>n</sub> − T̄<sub>o</sub>)</span><a href="#eq-1.3" aria-label="Equation 1.3">(1.3)</a></div><p class="basis" data-for="1.3">Implemented secant · steel property references apply only to steel &nbsp;<a href="#ref-2">[2]</a> <a href="#ref-4">[4]</a> <a href="#ref-5">[5]</a></p><details class="symbols" data-eq="1.3" open><summary>Symbols and units (1.3)</summary><dl><dt>T̄ₙ, T̄ₒ</dt><dd>New and old mean temperatures (°C).</dd><dt>H, C</dt><dd>Volumetric enthalpy (J/m³) and secant heat capacity per volume (J/(m³·K)).</dd></dl></details><div class="eq" id="eq-1.4"><span>r<sub>store,i</sub> = A C (T<sub>n,i</sub> − T<sub>o,i</sub>) / (3 Δt)</span><a href="#eq-1.4" aria-label="Equation 1.4">(1.4)</a></div><p class="basis" data-for="1.4">Implementation · lumped storage &nbsp;<a href="#ref-2">[2]</a></p><details class="symbols" data-eq="1.4" open><summary>Symbols and units (1.4)</summary><dl><dt>r<sub>store,i</sub></dt><dd>Storage residual at node i (W/m), positive on heating.</dd><dt>A, C</dt><dd>Triangle area (m²) and volumetric capacity (J/(m³·K)).</dd><dt>Tₙ,ᵢ, Tₒ,ᵢ, Δt</dt><dd>New and old nodal temperatures (°C) and step length (s).</dd></dl></details><p>The capacity uses the element mean. Each node retains its own increment. Summing (1.4) and multiplying by Δt recovers A ΔH. The array table integrates segment slopes across knots. At zero mean increment it uses the slope to the right at an internal knot and the inward slope at the upper endpoint.</p>
-<p>For steel, record the lower bound and extension option. The default steel law starts at 20 °C. The property sources <a href="#ref-4">[4]</a> and <a href="#ref-5">[5]</a> apply in their respective ranges. Extending the table with constant properties or a polynomial below 20 °C is an explicit modeling choice. It does not extend a mechanical law.</p></section>
-<section><h2 id="edge">3 &nbsp; Convection and radiation</h2>
-<p>For the <code>RobinRadiation</code> path, use absolute temperatures in the radiation coefficient. Let S be the mean surface temperature of the edge in K, R the radiant temperature in K, and ε the effective emissivity.</p><div class="eq" id="eq-1.5"><span>h<sub>r</sub> = ε σ (S + R)(S² + R²)</span><a href="#eq-1.5" aria-label="Equation 1.5">(1.5)</a></div><p class="basis" data-for="1.5">Derivation · difference of fourth powers &nbsp;<a href="#ref-3">[3]</a></p><details class="symbols" data-eq="1.5" open><summary>Symbols and units (1.5)</summary><dl><dt>hᵣ, ε</dt><dd>Radiative coefficient (W/(m²·K)) and effective emissivity (dimensionless).</dd><dt>σ, S, R</dt><dd>Stefan–Boltzmann constant (W/(m²·K⁴)), mean surface and radiant temperatures (K).</dd></dl></details><div class="eq" id="eq-1.6"><span>r<sub>edge</sub> = ℓ W [h<sub>c</sub>(T − T<sub>gas</sub> 1) + h<sub>r</sub>(T − T<sub>rad</sub> 1)]</span><a href="#eq-1.6" aria-label="Equation 1.6">(1.6)</a></div><p class="basis" data-for="1.6">Implementation · edge quadrature and sign &nbsp;<a href="#ref-3">[3]</a></p><details class="symbols" data-eq="1.6" open><summary>Symbols and units (1.6)</summary><dl><dt>r<sub>edge</sub>, ℓ</dt><dd>Outward edge residual (W/m) and edge length (m).</dd><dt>W, 1</dt><dd>Normalized edge mass matrix and two-entry vector of ones.</dd><dt>h<sub>c</sub>, hᵣ</dt><dd>Convective and radiative coefficients (W/(m²·K)).</dd><dt>T, T<sub>gas</sub>, T<sub>rad</sub></dt><dd>Edge nodal vector, gas and radiant temperatures on the same scale (°C or K).</dd></dl></details><p>Here T contains the two nodal temperatures, ℓ is edge length in m, and W has diagonal entries 2/6 and off-diagonal entries 1/6. Use the same scale on both sides of a temperature difference. The residual is positive for heat leaving the section. Assemble the three contributions in W/m and solve for zero residual. Other edge integration and cavity models have separate assumptions.</p></section>
-<section><h2 id="check">4 &nbsp; Check a heated edge</h2>
-<p>For a 0.1 m edge at 20 °C facing gas at 100 °C, h<sub>c</sub> = 25 W/(m² K) and ε = 0, each endpoint contributes −100 W/m. The trial holds the old field fixed to isolate this residual.</p><pre><code class="python">import numpy as np
-from firethermalpy import MaterialTable, RobinRadiation, ThermalMesh, ThermalSolver
-
-mesh = ThermalMesh([[0, 0], [.1, 0], [0, .1]], [[0, 1, 2]], [0], [[0, 1]])
-table = MaterialTable([0., 200.], [1., 1.], [1000., 1000.], [0., 2.e5])
-edge = RobinRadiation(lambda t: 100., lambda t: 100., 25., 0.)
-solver = ThermalSolver(mesh, {0: table}, edge, relative_conduction=True)
-T = np.full(3, 20.)
-r, _, _ = solver.residual(T, T, 1., 1., True)
-np.testing.assert_allclose(r, [-100., -100., 0.])</code></pre></section>
-
-<h2 id="sources">References</h2>
-<p>Equation numbers on this page belong to this guide. Bracketed links below each equation identify its sources. Follow a guide equation link to return. Locators in the bibliography refer to the original works.</p>
-<ol class="refs"><li id="ref-1"><a href="https://doi.org/10.1002/0470014164">Lewis, Nithiarasu &amp; Seetharamu (2004).</a> <i>Fundamentals of the Finite Element Method for Heat and Fluid Flow</i>. Wiley. Linear interpolation and the thermal weak form. <span class="backlinks">Guide equations <a href="#eq-1.1">(1.1)</a> <a href="#eq-1.2">(1.2)</a></span></li>
-<li id="ref-2"><a href="https://doi.org/10.1002/nme.1620080314">Comini et al. (1974).</a> <i>Finite element solution of non-linear heat conduction problems with special reference to phase change</i>. International Journal for Numerical Methods in Engineering. Background on nonlinear storage. The implemented secant and nodal lumping are identified separately. <span class="backlinks">Guide equations <a href="#eq-1.3">(1.3)</a> <a href="#eq-1.4">(1.4)</a></span></li>
-<li id="ref-3">CEN (2002). <i>EN 1991-1-2, Actions on structures exposed to fire</i>. §3.1, Eqs. (3.1)–(3.3). Historical basis for the surface terms. The guide uses the outward residual sign and the constants of the identified implementation. <span class="backlinks">Guide equations <a href="#eq-1.5">(1.5)</a> <a href="#eq-1.6">(1.6)</a></span></li>
-<li id="ref-4"><a href="https://knowledge.bsigroup.com/products/eurocode-3-design-of-steel-structures-structural-fire-design">BSI (2024).</a> <i>BS EN 1993-1-2, Eurocode 3, Structural fire design</i>. §§5.2.1.2–5.2.1.4. Thermal inputs for ordinary structural steel in the specified range. <span class="backlinks">Guide equations <a href="#eq-1.3">(1.3)</a></span></li>
-<li id="ref-5"><a href="https://knowledge.bsigroup.com/products/eurocode-4-design-of-composite-steel-and-concrete-structures-part-1-2-structural-fire-design">BSI (2026).</a> <i>BS EN 1994-1-2, Eurocode 4, Structural fire design</i>. Eqs. (5.1)–(5.7). Comparison for conductivity, heat capacity and density. These are property references only. The extension below 20 °C is a research assumption. <span class="backlinks">Guide equations <a href="#eq-1.3">(1.3)</a></span></li></ol>
-<p><a href="implementation.html#chapter-1">Source files and example versions for Chapter 1</a></p>
-<p class="scope">These checks address the stated equations only. Experimental validation is unassigned and production use is on hold.</p>
-</article>
-<footer><a href="implementation.html">Source index</a><a href="#top">Back to top</a><a href="transfer.html">Next topic ›</a></footer>
-</main></div><script>
-(function () {
-  const link = document.getElementById("language");
-  const target = link.getAttribute("href");
-  function sync() { link.href = target + location.hash; }
-  sync();
-  window.addEventListener("hashchange", sync);
-})();
-</script></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heat balance and thermal strain | FireDesignPy</title><link rel="stylesheet" href="manual.css">
+<script defer src="lookup.js"></script><script defer src="find.js"></script><link rel="icon" type="image/svg+xml" href="fdpy.svg"></head>
+<body class="fire"><header><nav><a class="brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 40 40" data-viewer="fdpy" aria-hidden="true" focusable="false">
+  <path fill="none" stroke="#82E0D8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M6 34V6H34V34"/>
+  <path fill="none" stroke="#47C5C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M6 14 14 6M26 6 34 14"/>
+  <path d="M1.6 34.5h8.8" stroke="#F6FCFF" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M29.6 34.5h8.8" stroke="#F6FCFF" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="6" cy="6" r="2.35" fill="#F6FCFF"/>
+  <circle cx="34" cy="6" r="2.35" fill="#F6FCFF"/>
+  <path fill="#FF8041" d="M19.6 36.2C13.5 36.2 10 32.6 10 27.6c0-3.3 1.8-6 4.7-8.8-.2 2.6.3 4.1 1.4 5.1-.4-5.1 1.9-9.9 7.1-13.7-1.6 6.7 6.8 10.7 6.8 17.4 0 5-4.3 8.6-10.4 8.6Z"/>
+  <path fill="#FFE49B" d="M20 36.2c-2.8 0-4.6-1.9-4.6-4.2 0-2.2 1.7-4 3.3-5.8.1 1.6.6 2.3 1.1 2.9 1.2-1.9 1.8-4.1 1.4-6.3 2.5 2.6 4 5.6 3.7 8.4-.3 3.1-2.3 5-4.9 5Z"/>
+</svg>FireDesignPy</a><a href="index.html">User manual</a><a aria-current="page" href="theory.html">Theory</a><a href="ko/theory.html" hreflang="ko"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>한국어</a></nav></header>
+<div class="layout"><div class="tools"><label class="bar">Search<input type="search" id="query" data-none="No matches" placeholder="Search both manuals"></label><div id="results" aria-live="polite"></div>
+<b>On this page</b><a href="#s1"><i>01</i>Boundary input</a><a href="#s2"><i>02</i>Section integration</a><a href="#s3"><i>03</i>Uniform heating check</a><a href="#s4"><i>04</i>ThermalT3 conduction matrix</a><small>Version<br>0.1.0rc8</small></div>
+<main><div class="lead"><div class="tag">FDPY &nbsp; / &nbsp; Theory</div><h1>Heat balance and thermal strain</h1><aside>ThermalSolver advances the section in time. A separate linear static solve uses each temperature field.</aside></div>
+<section id="s1"><h2 data-n="01">Boundary input</h2><div class="eq">q = h (Tg − Ts) + ε σ (Tr⁴ − Ts⁴)</div><dl><dt>q, h</dt><dd>inward flux (W/m²), film coefficient (W/m²K)</dd><dt>Tg, Tr, Ts</dt><dd>gas, radiating environment and surface temperatures (K)</dd><dt>ε, σ</dt><dd>emissivity and Stefan–Boltzmann constant (W/m²K⁴)</dd></dl><p>Supply temperatures in °C. Linear T3 interpolation and backward Euler stepping use an enthalpy increment for storage. Check step size and mesh independently.</p></section>
+<section id="s2"><h2 data-n="02">Section integration</h2><div class="eq">σᵢ = Eᵢ (ε₀ − yᵢ κ − αᵢ ΔTᵢ)</div><dl><dt>σᵢ, Eᵢ</dt><dd>axial stress and elastic modulus (Pa)</dd><dt>ε₀, yᵢ, κ</dt><dd>axial strain, section coordinate (m), curvature (1/m)</dd><dt>αᵢ, ΔTᵢ</dt><dd>expansion coefficient (1/K), temperature change (K)</dd></dl><p>The beam example uses three equal-area integration points per triangle and constant elastic properties.</p></section>
+<section id="s3"><h2 data-n="03">Uniform heating check</h2><div class="eq">ΔL = α ΔT L  (free)      N = −E A α ΔT  (fixed)</div><dl><dt>ΔL, L</dt><dd>free elongation and initial length (m)</dd><dt>N, E, A</dt><dd>axial force (N), modulus (Pa), area (m²)</dd><dt>α, ΔT</dt><dd>expansion coefficient (1/K) and uniform temperature rise (K)</dd></dl><p>These limits assume no imposed axial load. Compression is negative.</p></section>
+<section id="s4"><h2 data-n="04">ThermalT3 conduction matrix</h2><div class="eq">K<sub>e</sub> = k A Bᵀ B</div><dl><dt>K<sub>e</sub></dt><dd>Element conduction per unit length (W/(m·K))</dd><dt>k, A</dt><dd>Conductivity (W/(m·K)) and triangle area (m²)</dd><dt>B, ᵀ</dt><dd>Shape function gradient matrix (1/m) and transpose</dd></dl><p>For constant isotropic conductivity within an element, t3_geometry returns the area and A Bᵀ B.</p></section>
+</main></div><footer>FireDesignPy · Synthetic examples in SI units. No design approval.</footer></body></html>

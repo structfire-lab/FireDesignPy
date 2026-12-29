@@ -398,7 +398,7 @@ class Float64ThermalPropertyKernel:
         return min(slope_candidates), max(slope_candidates)
 
     def solver_side(self, temperature_C: float) -> str | None:
-        """Deterministic TRI3 convention: right derivative at internal direct-H knots.
+        """Deterministic T3 convention: right derivative at internal direct-H knots.
 
         The lower and upper resolved endpoints use their sole inward derivative.
         """

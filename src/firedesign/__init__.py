@@ -1,1 +1,2 @@
-"""Shared FireDesignPy modeling tools."""
+"""FireDesignPy basic package."""
+__version__ = "0.1.0rc8"

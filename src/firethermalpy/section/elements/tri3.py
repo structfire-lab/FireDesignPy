@@ -1,4 +1,4 @@
-"""Geometry operators for the three-node linear triangular section element."""
+"""Geometry operators for ThermalT3, the linear three-node heat transfer triangle."""
 from __future__ import annotations
 
 import numpy as np

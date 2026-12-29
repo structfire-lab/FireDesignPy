@@ -1,0 +1,30 @@
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Segoe UI","Malgun Gothic",sans-serif;color:#183851;background:#eff4f8}
+header{display:flex;gap:24px;align-items:center;padding:15px max(4vw,calc(50vw - 560px));background:#102d47;color:white}
+header strong{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:20px}
+header svg[data-viewer]{width:28px;height:28px;min-width:0;flex:none}
+@media(max-width:540px){header{flex-wrap:wrap;row-gap:4px}header strong{font-size:17px}}
+header span{color:#9be5d6;overflow-wrap:anywhere}
+main{width:min(1120px,94%);margin:22px auto}
+input{position:absolute;opacity:0;width:1px;height:1px}
+label,a{display:inline-block;cursor:pointer;font-weight:600;border:1px solid #c5d4df;background:white;border-radius:5px;padding:6px 14px;font-size:14px}
+label{margin:0 5px 6px 0}
+#standard+label{margin-left:16px}
+input:focus-visible+label{outline:3px solid #ef871c}
+input:checked+label{background:#165e93;border-color:#165e93;color:white}
+section{display:none;margin-top:12px;border:1px solid #d3dfe8;background:white;border-radius:10px;overflow:hidden}
+#both:checked~#standard:checked~.standard.both,#ko:checked~#standard:checked~.standard.ko,#en:checked~#standard:checked~.standard.en,
+#both:checked~#alternate:checked~.alternate.both,#ko:checked~#alternate:checked~.alternate.ko,#en:checked~#alternate:checked~.alternate.en{display:block}
+.bar{display:flex;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid #dce5ec;padding:12px 18px}
+a{color:#155780;text-decoration:none}
+a:hover{background:#eff6fc}
+.canvas,.scroll{overflow:auto}
+svg{width:100%;min-width:760px;display:block;height:auto}
+summary{cursor:pointer;background:#f8fbfd;padding:13px 18px;color:#174970;font-weight:600;border-top:1px solid #dce5ec}
+.scroll{max-height:330px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}
+td,th{padding:7px 18px;border-bottom:1px solid #e4ebf0}
+th{position:sticky;top:0;background:#e9f1f7}
+tbody tr:hover{background:#e3f6f4}
+@media(max-width:640px){label,a{padding:6px;font-size:12px}#standard+label{margin-left:0}.bar{padding:9px;font-size:13px}header{gap:12px;font-size:13px}header strong{white-space:nowrap;font-size:16px}}
+@media print{header,input,label,.bar,details{display:none}body{background:white}section{border:0}svg{min-width:0}}

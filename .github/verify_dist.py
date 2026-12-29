@@ -30,6 +30,8 @@ def verify(root, folder, name, version, count):
         for p in (root / "src").rglob("*.py")
     }
     require(len(files) == count, "source count")
+    names = (root / ".github/modules.txt").read_text(encoding="utf8").splitlines()
+    require(sorted(files) == names, "approved modules")
     stem = f"{name}-{version}"
     expected = {stem + "-py3-none-any.whl", stem + ".tar.gz"}
     require({p.name for p in folder.iterdir()} == expected, "artifact roster")
@@ -102,7 +104,7 @@ def verify(root, folder, name, version, count):
             "classifier",
         )
         require(
-            "structdesignpy==0.1.0rc10"
+            "structdesignpy==0.1.0rc11"
             in meta.get_all("Requires-Dist", [])
             if name == "firedesignpy"
             else True,
@@ -115,7 +117,7 @@ def verify(root, folder, name, version, count):
 if __name__ == "__main__":
     package = os.environ["GITHUB_REPOSITORY"].split("/")[-1].lower()
     selected = {
-        "structdesignpy": ("0.1.0rc10", 92),
-        "firedesignpy": ("0.1.0rc7", 340),
+        "structdesignpy": ("0.1.0rc11", 33),
+        "firedesignpy": ("0.1.0rc8", 33),
     }
     verify(Path.cwd(), Path("dist"), package, *selected[package])

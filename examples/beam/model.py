@@ -22,7 +22,7 @@ from .ambient import AREA, CLEAR, HEIGHT, INERTIA, LOAD, SPAN, WEB, WIDTH, E, co
 ALPHA = 12e-6
 STEP, END = 5, 120
 # Three barycentric points, each with 1/3 of the triangle area. This rule
-# integrates y^2 and y*T exactly when temperature is linear on a TRI3.
+# integrates y^2 and y*T exactly when temperature is linear on a T3.
 BARY = (np.eye(3) * 3 + 1) / 6
 
 
