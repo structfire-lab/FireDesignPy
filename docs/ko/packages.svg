@@ -1,45 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" width="810" height="444" viewBox="0 0 810 444" role="img" aria-labelledby="title desc">
-<title id="title">FireDesignPy와 StructDesignPy의 패키지 구성</title><desc id="desc">FireDesignPy는 네 모듈을 포함하며 StructDesignPy를 설치 의존성으로 사용합니다.</desc>
-<defs><linearGradient id="heat" x2="0" y2="1"><stop stop-color="#ffecb3"/><stop offset="1" stop-color="#e97032"/></linearGradient></defs>
-<g font-family="Segoe UI, Arial, Malgun Gothic, sans-serif" font-size="16" fill="#112f46">
-<rect x="0" y="0" width="810" height="444" fill="white" stroke="none"/>
-<rect x="1" y="1" width="808" height="269" fill="#fffefa" stroke="#102f46"/>
-<rect x="1" y="1" width="808" height="62" fill="#102f46" stroke="none"/>
-<g transform="translate(14 9) scale(1.1)">
-  <path fill="none" stroke="#82E0D8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M6 34V6H34V34"/>
-  <path fill="none" stroke="#47C5C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M6 14 14 6M26 6 34 14"/>
-  <path d="M1.6 34.5h8.8" stroke="#F6FCFF" stroke-width="3.2" stroke-linecap="round"/>
-  <path d="M29.6 34.5h8.8" stroke="#F6FCFF" stroke-width="3.2" stroke-linecap="round"/>
-  <circle cx="6" cy="6" r="2.35" fill="#F6FCFF"/>
-  <circle cx="34" cy="6" r="2.35" fill="#F6FCFF"/>
-  <path fill="#FF8041" d="M19.6 36.2C13.5 36.2 10 32.6 10 27.6c0-3.3 1.8-6 4.7-8.8-.2 2.6.3 4.1 1.4 5.1-.4-5.1 1.9-9.9 7.1-13.7-1.6 6.7 6.8 10.7 6.8 17.4 0 5-4.3 8.6-10.4 8.6Z"/>
-  <path fill="#FFE49B" d="M20 36.2c-2.8 0-4.6-1.9-4.6-4.2 0-2.2 1.7-4 3.3-5.8.1 1.6.6 2.3 1.1 2.9 1.2-1.9 1.8-4.1 1.4-6.3 2.5 2.6 4 5.6 3.7 8.4-.3 3.1-2.3 5-4.9 5Z"/>
-</g>
-<text x="70" y="31" text-anchor="start" font-size="23" font-weight="700" fill="white">FireDesignPy</text>
-<text x="70" y="51" text-anchor="start" font-family="Consolas, monospace" fill="#f7d5b6" font-size="14">firedesignpy 0.1.0rc8</text>
-<text x="790" y="38" text-anchor="end" fill="#f6f8fc" font-size="17">화재 노출과 열·구조 해석</text>
-<path d="M405 72V260M17 166H793" stroke="#b9c9cf"/>
-<g transform="translate(19 91)" fill="none" stroke="#102f46" stroke-width="1.7" stroke-linejoin="round"><path d="M4 42h44M7 43V6"/><path d="M8 30H20V13H33V34H46" stroke="#a74311" stroke-width="2.7"/><path d="M20 13v29m13-8v8" stroke-dasharray="2 3"/><path d="M5 30h5M5 13h5"/></g>
-<text x="86" y="96" text-anchor="start" font-size="18" font-weight="700">FireExchangePy</text>
-<text x="86" y="118" text-anchor="start" fill="#a34b1b" font-family="Consolas, monospace" font-size="15">fireexchange</text>
-<text x="86" y="142" text-anchor="start" font-size="14" fill="#304e64">면별 구간 평균 열유속</text>
-<g transform="translate(422 91)" fill="none" stroke="#102f46" stroke-width="1.7" stroke-linejoin="round"><path d="M6 4h40v7H30v28h16v7H6v-7h16V11H6Z" fill="url(#heat)"/><path stroke-width="1" d="M6 4l13 7 13-7 14 7M22 11l8 14-8 14M6 39l13 7 13-7 14 7"/></g>
-<text x="489" y="96" text-anchor="start" font-size="18" font-weight="700">FireThermalPy</text>
-<text x="489" y="118" text-anchor="start" fill="#a34b1b" font-family="Consolas, monospace" font-size="15">firethermalpy</text>
-<text x="489" y="142" text-anchor="start" font-size="14" fill="#304e64">단면 열전달과 절점 온도</text>
-<g transform="translate(19 190)" fill="none" stroke="#102f46" stroke-width="1.7" stroke-linejoin="round"><path d="M5 18h42M5 18l-5 8h10zM47 18l-5 8h10zM41 30h12M26 3v11m-4-5 4 5 4-5"/><path d="M5 18Q26 57 47 18" stroke="#b34912" stroke-width="2.5"/></g>
-<text x="86" y="195" text-anchor="start" font-size="18" font-weight="700">FireStructPy</text>
-<text x="86" y="217" text-anchor="start" fill="#a34b1b" font-family="Consolas, monospace" font-size="15">firestructpy</text>
-<text x="86" y="241" text-anchor="start" font-size="14" fill="#304e64">열변형률과 보의 응답</text>
-<g transform="translate(422 190)" fill="none" stroke="#102f46" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5v38h46"/><path d="M4 10 16 19 27 15 38 32 49 36" stroke="#007069" stroke-width="2.3"/><path d="M4 14 16 15 27 24 38 28 49 41" stroke="#b34912" stroke-dasharray="4 2" stroke-width="2"/></g>
-<text x="489" y="195" text-anchor="start" font-size="18" font-weight="700">응답 비교</text>
-<text x="489" y="217" text-anchor="start" fill="#a34b1b" font-family="Consolas, monospace" font-size="15">firedesign</text>
-<text x="489" y="241" text-anchor="start" font-size="14" fill="#304e64">공통 시각의 변위와 오차</text>
-<path d="M405 270v54" stroke="#102f46" stroke-width="1.8"/><path d="M400 321l5 12 5-12z" fill="#102f46"/>
-<text x="419" y="308" text-anchor="start" fill="#3a586d" font-size="15">설치 의존성</text>
-<rect x="1" y="334" width="808" height="109" fill="#f0f9f8" stroke="#006f72"/>
-<rect x="1" y="334" width="808" height="61" fill="#0b414c" stroke="none"/>
-<g transform="translate(14 343) scale(1.1)">
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="852" viewBox="0 0 1140 852" xml:lang="ko" role="img" aria-labelledby="title desc"><title id="title">StructFire 프로그램 구성</title>
+<desc id="desc">공통 모델 조건을 바탕으로 왼쪽은 상온 구조, 오른쪽은 화재 시 열전달과 구조 응답을 나타낸다. 열유속 검산과 관측 응답 비교를 별도 모듈로 표시한다.</desc>
+<defs><linearGradient id="heat" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e88a42"/><stop offset=".5" stop-color="#ffedbe"/><stop offset="1" stop-color="#e88a42"/></linearGradient></defs>
+<rect width="1140" height="852" fill="white"/><g font-family="Segoe UI, Malgun Gothic, Arial, sans-serif">
+<text x="34" y="48" font-size="32" font-weight="650" text-anchor="start" fill="#142f46"  >StructFire 프로그램 구성</text>
+<text x="899" y="45" font-size="16" font-weight="500" text-anchor="start" fill="#41596c" font-family="Consolas, monospace" >SDPy  rc11   /   FDPy  rc8</text>
+<path d="M34 66H1106" fill="none" stroke="#142f46" stroke-width="2" />
+<rect x="221" y="86" width="698" height="68" fill="#f5f8fa" stroke="#91a5b3" stroke-width="1.4"/>
+<text x="570" y="113" font-size="21" font-weight="650" text-anchor="middle" fill="#142f46"  >공통 모델 조건</text>
+<text x="570" y="139" font-size="18" font-weight="400" text-anchor="middle" fill="#41596c"  >형상  ·  재료  ·  단면  ·  하중  ·  지점 조건</text>
+<path d="M570 154V172H208V188M570 172H760V188" fill="none" stroke="#41596c" stroke-width="1.6" />
+<path d="M203 182h10l-5 10Z" fill="#41596c" stroke="none" stroke-width="0" />
+<path d="M755 182h10l-5 10Z" fill="#41596c" stroke="none" stroke-width="0" />
+<rect x="34" y="192" width="348" height="560" fill="#ffffff" stroke="#204f7e" stroke-width="1.4"/>
+<rect x="34" y="192" width="348" height="74" fill="#204f7e" stroke="none" stroke-width="1.4"/>
+<g transform="translate(49 201) scale(1.15)">
   <path fill="none" stroke="#82E0D8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M4.8 28.8V10.8L20 3.6L35.2 10.8V28.8M4.8 10.8L20 18V36L35.2 28.8M4.8 28.8L20 36M20 18L35.2 10.8"/>
   <path fill="none" stroke="#47C5C1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4.8 10.8 20 36 35.2 10.8"/>
   <circle cx="4.8" cy="10.8" r="2.35" fill="#F6FCFF"/>
@@ -49,8 +23,94 @@
   <circle cx="4.8" cy="28.8" r="2.35" fill="#F6FCFF"/>
   <circle cx="35.2" cy="28.8" r="2.35" fill="#F6FCFF"/>
 </g>
-<text x="70" y="363" text-anchor="start" font-size="23" font-weight="700" fill="white">StructDesignPy</text>
-<text x="70" y="384" text-anchor="start" font-family="Consolas, monospace" fill="#bceae4" font-size="14">structdesignpy 0.1.0rc11</text>
-<text x="790" y="372" text-anchor="end" fill="white" font-size="17">상온 구조해석</text>
-<text x="405.0" y="425" text-anchor="middle" font-size="16">골조 · 트러스 · 스프링     |     선형 정적 해석 · 자유진동</text>
+<text x="111" y="225" font-size="26" font-weight="650" text-anchor="start" fill="white"  >StructDesignPy</text>
+<text x="111" y="250" font-size="17" font-weight="400" text-anchor="start" fill="#eefbfc"  >상온 구조해석</text>
+<rect x="414" y="192" width="692" height="560" fill="#ffffff" stroke="#006664" stroke-width="1.4"/>
+<rect x="414" y="192" width="692" height="74" fill="#006664" stroke="none" stroke-width="1.4"/>
+<g transform="translate(429 201) scale(1.15)">
+  <path fill="none" stroke="#82E0D8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M6 34V6H34V34"/>
+  <path fill="none" stroke="#47C5C1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M6 14 14 6M26 6 34 14"/>
+  <path d="M1.6 34.5h8.8" stroke="#F6FCFF" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M29.6 34.5h8.8" stroke="#F6FCFF" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="6" cy="6" r="2.35" fill="#F6FCFF"/>
+  <circle cx="34" cy="6" r="2.35" fill="#F6FCFF"/>
+  <path fill="#FF8041" d="M19.6 36.2C13.5 36.2 10 32.6 10 27.6c0-3.3 1.8-6 4.7-8.8-.2 2.6.3 4.1 1.4 5.1-.4-5.1 1.9-9.9 7.1-13.7-1.6 6.7 6.8 10.7 6.8 17.4 0 5-4.3 8.6-10.4 8.6Z"/>
+  <path fill="#FFE49B" d="M20 36.2c-2.8 0-4.6-1.9-4.6-4.2 0-2.2 1.7-4 3.3-5.8.1 1.6.6 2.3 1.1 2.9 1.2-1.9 1.8-4.1 1.4-6.3 2.5 2.6 4 5.6 3.7 8.4-.3 3.1-2.3 5-4.9 5Z"/>
+</g>
+<text x="491" y="225" font-size="26" font-weight="650" text-anchor="start" fill="white"  >FireDesignPy</text>
+<text x="491" y="250" font-size="17" font-weight="400" text-anchor="start" fill="#eefbfc"  >화재 시 열전달 및 구조해석</text>
+<text x="208" y="310" font-size="21" font-weight="600" text-anchor="middle" fill="#204f7e" font-family="Consolas, monospace" >structdesignpy</text>
+<text x="208" y="344" font-size="18" font-weight="400" text-anchor="middle" fill="#41596c"  >골조  ·  트러스  ·  스프링</text>
+<path d="M112 542V388H294V542M112 464H294" fill="none" stroke="#204f7e" stroke-width="4" />
+<rect x="108" y="384" width="8" height="8" fill="#204f7e" stroke="none" stroke-width="1.4"/>
+<rect x="290" y="384" width="8" height="8" fill="#204f7e" stroke="none" stroke-width="1.4"/>
+<rect x="108" y="460" width="8" height="8" fill="#204f7e" stroke="none" stroke-width="1.4"/>
+<rect x="290" y="460" width="8" height="8" fill="#204f7e" stroke="none" stroke-width="1.4"/>
+<path d="M92 542h40" fill="none" stroke="#142f46" stroke-width="3" />
+<path d="M98 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M105 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M112 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M119 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M126 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M274 542h40" fill="none" stroke="#142f46" stroke-width="3" />
+<path d="M280 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M287 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M294 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M301 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M308 542l-6 9" fill="none" stroke="#142f46" stroke-width="1" />
+<path d="M112 542C112 499 133 494 133 464S151 420 151 388H333C333 420 315 433 315 464S294 499 294 542M133 464H315" fill="none" stroke="#b14a22" stroke-width="2.4" stroke-dasharray="7 5"/>
+<path d="M60 388H102" fill="none" stroke="#142f46" stroke-width="2" />
+<path d="M106 388l-11 -5v10Z" fill="#142f46" stroke="none" stroke-width="0" />
+<text x="70" y="378" font-size="21" font-weight="500" text-anchor="start" fill="#142f46" font-family="Georgia, serif" font-style="italic">F</text>
+<path d="M112 377v-11m39 11v-11m-39 5h39" fill="none" stroke="#b14a22" stroke-width="1.6" />
+<text x="159" y="378" font-size="22" font-weight="500" text-anchor="start" fill="#b14a22" font-family="Georgia, serif" font-style="italic">u</text>
+<text x="208" y="577" font-size="16" font-weight="400" text-anchor="middle" fill="#41596c"  >F  수평력     u  수평변위</text>
+<path d="M60 596H356" fill="none" stroke="#becfdc" stroke-width="1" />
+<text x="208" y="630" font-size="22" font-weight="650" text-anchor="middle" fill="#204f7e"  >상온 기준 응답</text>
+<text x="208" y="669" font-size="18" font-weight="400" text-anchor="middle" fill="#142f46"  >변위  ·  지점반력</text>
+<text x="208" y="702" font-size="18" font-weight="400" text-anchor="middle" fill="#142f46"  >고유진동수  ·  모드 형상</text>
+<rect x="436" y="287" width="284" height="442" fill="#f3f7f8" stroke="none" stroke-width="1.4"/>
+<text x="456" y="320" font-size="18" font-weight="650" text-anchor="start" fill="#41596c"  >입력 및 결과 검산</text>
+<text x="456" y="362" font-size="23" font-weight="650" text-anchor="start" fill="#006664"  >FireExchangePy</text>
+<text x="456" y="386" font-size="17" font-weight="400" text-anchor="start" fill="#41596c" font-family="Consolas, monospace" >fireexchange</text>
+<text x="456" y="423" font-size="17" font-weight="400" text-anchor="start" fill="#142f46"  >면별 구간 평균 열유속</text>
+<text x="456" y="450" font-size="17" font-weight="400" text-anchor="start" fill="#142f46"  >시간 구간별 에너지 보존</text>
+<path d="M465 468v48h209" fill="none" stroke="#41596c" stroke-width="1.6" />
+<path d="M466 495h52v-19h51v31h51v-21h47" fill="none" stroke="#b14a22" stroke-width="2.6" />
+<path d="M518 495v20m51-8v8m51-8v8" fill="none" stroke="#41596c" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="465" y="536" font-size="15" font-weight="400" text-anchor="start" fill="#41596c"  >열유속</text>
+<text x="631" y="536" font-size="15" font-weight="400" text-anchor="start" fill="#41596c"  >시간</text>
+<path d="M456 544H700" fill="none" stroke="#b9cdd1" stroke-width="1.2" />
+<text x="456" y="587" font-size="23" font-weight="650" text-anchor="start" fill="#006664"  >응답 비교</text>
+<text x="456" y="611" font-size="17" font-weight="400" text-anchor="start" fill="#41596c" font-family="Consolas, monospace" >firedesign<tspan>.response</tspan></text>
+<text x="456" y="652" font-size="17" font-weight="400" text-anchor="start" fill="#142f46"  >관측값과 계산값의 공통 시각</text>
+<text x="456" y="681" font-size="17" font-weight="400" text-anchor="start" fill="#142f46"  >변위 오차  ·  한계 도달 시각</text>
+<text x="911" y="313" font-size="20" font-weight="650" text-anchor="middle" fill="#142f46"  >화재 노출 조건</text>
+<text x="911" y="341" font-size="17" font-weight="400" text-anchor="middle" fill="#41596c"  >가스 온도  ·  대류  ·  복사</text>
+<path d="M911 353V380M911 476V548M911 641V670" fill="none" stroke="#006664" stroke-width="1.8" />
+<path d="M906 371h10l-5 10Z" fill="#006664" stroke="none" stroke-width="0" />
+<path d="M906 540h10l-5 10Z" fill="#006664" stroke="none" stroke-width="0" />
+<path d="M906 662h10l-5 10Z" fill="#006664" stroke="none" stroke-width="0" />
+<rect x="742" y="381" width="338" height="95" fill="#eff9f7" stroke="#85b6b1" stroke-width="1.4"/>
+<text x="760" y="414" font-size="23" font-weight="650" text-anchor="start" fill="#006664"  >FireThermalPy</text>
+<text x="760" y="438" font-size="17" font-weight="400" text-anchor="start" fill="#41596c" font-family="Consolas, monospace" >firethermalpy</text>
+<text x="760" y="462" font-size="17" font-weight="400" text-anchor="start" fill="#142f46"  >단면 비정상 열전달</text>
+<path d="M1010 402h50v9h-20v35h20v9h-50v-9h20v-35h-20Z" fill="url(#heat)" stroke="#142f46" stroke-width="1.6" />
+<path d="M1010 402l16 9 18-9 16 9M1030 411l10 17-10 18M1010 446l16 9 18-9 16 9" fill="none" stroke="#142f46" stroke-width="1" />
+<rect x="748" y="488" width="324" height="44" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="911" y="504" font-size="18" font-weight="600" text-anchor="middle" fill="#006664"  >단면 온도장  T(x, y, t)</text>
+<text x="911" y="527" font-size="16" font-weight="400" text-anchor="middle" fill="#41596c"  >단면 적분점 온도 보간</text>
+<rect x="742" y="550" width="338" height="91" fill="#eff9f7" stroke="#85b6b1" stroke-width="1.4"/>
+<text x="760" y="581" font-size="23" font-weight="650" text-anchor="start" fill="#006664"  >FireStructPy</text>
+<text x="760" y="605" font-size="17" font-weight="400" text-anchor="start" fill="#41596c" font-family="Consolas, monospace" >firestructpy</text>
+<text x="760" y="628" font-size="17" font-weight="400" text-anchor="start" fill="#142f46"  >보의 열탄성 응답</text>
+<path d="M999 582h62m-62 0-6 9h12ZM1061 582l-6 9h12ZM1053 595h16" fill="none" stroke="#142f46" stroke-width="1.7" />
+<path d="M999 582q31 41 62 0" fill="none" stroke="#b14a22" stroke-width="2.3" />
+<text x="911" y="694" font-size="21" font-weight="650" text-anchor="middle" fill="#006664"  >화재 시 구조 응답</text>
+<text x="911" y="722" font-size="17" font-weight="400" text-anchor="middle" fill="#142f46"  >처짐  ·  축력  ·  지점반력</text>
+<path d="M34 778H1106" fill="none" stroke="#142f46" stroke-width="1.5" />
+<text x="34" y="808" font-size="17" font-weight="650" text-anchor="start" fill="#142f46"  >설치 관계</text>
+<text x="158" y="808" font-size="17" font-weight="400" text-anchor="start" fill="#41596c"  >FireDesignPy 설치 시 StructDesignPy가 함께 설치됩니다.</text>
+<text x="34" y="835" font-size="17" font-weight="650" text-anchor="start" fill="#142f46"  >그림 해설</text>
+<text x="158" y="835" font-size="17" font-weight="400" text-anchor="start" fill="#41596c"  >화살표는 입력과 온도의 전달을, 점선은 변형 형상의 예를 나타냅니다.</text>
 </g></svg>
