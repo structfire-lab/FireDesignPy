@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1140" height="852" viewBox="0 0 1140 852" xml:lang="en" role="img" aria-labelledby="title desc"><title id="title">StructFire software architecture</title>
-<desc id="desc">Shared model definitions above the ambient and fire analysis packages. Flux accounting and observations are separate from the temperature transfer.</desc>
+<desc id="desc">StructDesignPy provides the ambient reference. FireExchangePy and FireThermalPy compare boundary energy at a reference temperature. FireThermalPy supplies fiber temperatures to FireStructPy through interpolation.</desc>
 <defs><linearGradient id="heat" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e88a42"/><stop offset=".5" stop-color="#ffedbe"/><stop offset="1" stop-color="#e88a42"/></linearGradient></defs>
 <rect width="1140" height="852" fill="white"/><g font-family="Segoe UI, Malgun Gothic, Arial, sans-serif">
 <text x="34" y="48" font-size="32" font-weight="650" text-anchor="start" fill="#142f46"  >StructFire software architecture</text>
@@ -74,7 +74,7 @@
 <text x="456" y="362" font-size="23" font-weight="650" text-anchor="start" fill="#006664"  >FireExchangePy</text>
 <text x="456" y="386" font-size="17" font-weight="400" text-anchor="start" fill="#41596c" font-family="Consolas, monospace" >fireexchange</text>
 <text x="456" y="423" font-size="17" font-weight="400" text-anchor="start" fill="#142f46"  >Mean heat flux by face</text>
-<text x="456" y="450" font-size="17" font-weight="400" text-anchor="start" fill="#142f46"  >Interval energy balance</text>
+<text x="456" y="450" font-size="17" font-weight="400" text-anchor="start" fill="#142f46"  >Reference energy check</text>
 <path d="M465 468v48h209" fill="none" stroke="#41596c" stroke-width="1.6" />
 <path d="M466 495h52v-19h51v31h51v-21h47" fill="none" stroke="#b14a22" stroke-width="2.6" />
 <path d="M518 495v20m51-8v8m51-8v8" fill="none" stroke="#41596c" stroke-width="1" stroke-dasharray="3 3"/>
@@ -112,5 +112,5 @@
 <text x="34" y="808" font-size="17" font-weight="650" text-anchor="start" fill="#142f46"  >Installation</text>
 <text x="158" y="808" font-size="17" font-weight="400" text-anchor="start" fill="#41596c"  >Installing FireDesignPy also installs StructDesignPy.</text>
 <text x="34" y="835" font-size="17" font-weight="650" text-anchor="start" fill="#142f46"  >Notation</text>
-<text x="158" y="835" font-size="17" font-weight="400" text-anchor="start" fill="#41596c"  >Arrows indicate inputs and data transfer. The dashed line illustrates the deformed frame.</text>
-</g></svg>
+<text x="158" y="835" font-size="17" font-weight="400" text-anchor="start" fill="#41596c"  >Blue dots mark the energy check, green arrows show data transfer and orange dashes show deformation.</text>
+<g fill="#204f7e" stroke="#204f7e"><path stroke-width="2.7" fill="none" stroke-dasharray="3 4" d="M672 428H742"/><circle cx="672" cy="428" r="3.2"/><circle cx="742" cy="428" r="3.2"/></g></g></svg>

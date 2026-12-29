@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="380" height="966" viewBox="0 0 380 966" xml:lang="ko" role="img" aria-labelledby="title desc"><title id="title">StructFire 프로그램 구성</title>
-<desc id="desc">동일한 모델 조건에서 상온과 화재 시 구조해석에 사용하는 프로그램과 모듈을 설명한다.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="950" viewBox="0 0 380 950" xml:lang="ko" role="img" aria-labelledby="title desc"><title id="title">StructFire 프로그램 구성</title>
+<desc id="desc">StructDesignPy의 상온 구조해석. FireExchangePy와 FireThermalPy의 기준온도 입열량 대조 및 FireThermalPy에서 FireStructPy로의 적분점 온도 전달.</desc>
 <defs><linearGradient id="heat" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e88a42"/><stop offset=".5" stop-color="#ffedbe"/><stop offset="1" stop-color="#e88a42"/></linearGradient></defs>
-<rect width="380" height="966" fill="white"/><g font-family="Segoe UI, Malgun Gothic, Arial, sans-serif">
+<rect width="380" height="950" fill="white"/><g font-family="Segoe UI, Malgun Gothic, Arial, sans-serif">
 <text x="190" y="29" font-size="21" fill="#142f46" font-weight="650" text-anchor="middle">StructFire 프로그램 구성</text>
 <rect x="4" y="45" width="372" height="65" fill="#f5f8fa" stroke="#91a5b3" stroke-width="1.3"/>
 <text x="190" y="70" font-size="18" fill="#142f46" font-weight="650" text-anchor="middle">공통 모델 조건</text>
@@ -48,7 +48,7 @@
 <path d="M112 377v-11m39 11v-11m-39 5h39" fill="none" stroke="#b14a22" stroke-width="1.6" />
 <text x="159" y="378" font-size="22" font-weight="500" text-anchor="start" fill="#b14a22" font-family="Georgia, serif" font-style="italic">u</text>
 </g>
-<rect x="4" y="321" width="372" height="636" fill="white" stroke="#006664" stroke-width="1.3"/>
+<rect x="4" y="321" width="372" height="620" fill="white" stroke="#006664" stroke-width="1.3"/>
 <rect x="4" y="321" width="372" height="62" fill="#006664" stroke="none" stroke-width="1.3"/>
 <g transform="translate(16 332)">
   <path fill="none" stroke="#82E0D8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M6 34V6H34V34"/>
@@ -62,9 +62,16 @@
 </g>
 <text x="68" y="347" font-size="21" fill="white" font-weight="650" text-anchor="start">FireDesignPy</text>
 <text x="68" y="370" font-size="16" fill="white" font-weight="400" text-anchor="start">화재 시 열전달 및 구조해석</text>
-<text x="190" y="410" font-size="16" fill="#142f46" font-weight="600" text-anchor="middle">가스 온도 · 대류 · 복사</text>
-<path fill="#006664" d="M189 420h2v13h5l-6 8-6-8h5Z"/>
-<rect x="18" y="446" width="344" height="85" fill="#eff9f7" stroke="#85b6b1" stroke-width="1.3"/>
+<rect x="18" y="398" width="173" height="98" fill="#f0f5fa"/>
+<text x="104" y="421" font-size="18" text-anchor="middle" fill="#204f7e" font-weight="650">FireExchangePy</text>
+<text x="104" y="443" font-size="15" text-anchor="middle" fill="#204f7e" font-weight="400">fireexchange</text>
+<text x="104" y="466" font-size="15" text-anchor="middle" fill="#142f46" font-weight="400">면별 평균 열유속</text>
+<text x="104" y="486" font-size="15" text-anchor="middle" fill="#142f46" font-weight="400">기준온도 입열량 대조</text>
+<text x="280" y="426" font-size="18" text-anchor="middle" fill="#006664" font-weight="650">화재 노출 조건</text>
+<text x="280" y="455" font-size="15" text-anchor="middle" fill="#142f46" font-weight="400">가스 온도</text>
+<text x="280" y="480" font-size="15" text-anchor="middle" fill="#142f46" font-weight="400">대류 · 복사</text>
+<g fill="#204f7e" stroke="#204f7e"><path stroke-width="2.7" fill="none" stroke-dasharray="3 4" d="M104 496V530"/><circle cx="104" cy="496" r="3.2"/><circle cx="104" cy="530" r="3.2"/></g>
+<path fill="#006664" d="M279 496h2v24h5l-6 10-6-10h5Z"/><g transform="translate(0 84)"><rect x="18" y="446" width="344" height="85" fill="#eff9f7" stroke="#85b6b1" stroke-width="1.3"/>
 <text x="30" y="471" font-size="19" fill="#006664" font-weight="650" text-anchor="start">FireThermalPy</text>
 <text x="30" y="494" font-size="16" fill="#41596c" font-weight="400" text-anchor="start" font-family="Consolas, monospace">firethermalpy</text>
 <text x="30" y="518" font-size="16" fill="#142f46" font-weight="400" text-anchor="start">단면 비정상 열전달</text>
@@ -79,13 +86,8 @@
 <text x="190" y="580" font-size="16" fill="#41596c" font-weight="400" text-anchor="middle">단면 적분점 온도 보간</text>
 <path fill="#006664" d="M189 587h2v13h5l-6 8-6-8h5Z"/>
 <text x="190" y="729" font-size="16" fill="#142f46" font-weight="600" text-anchor="middle">처짐 · 축력 · 지점반력</text>
-<rect x="18" y="748" width="344" height="193" fill="#f3f7f8" stroke="none" stroke-width="1.3"/>
-<text x="30" y="775" font-size="16" fill="#41596c" font-weight="600" text-anchor="start">입력 및 결과 검산</text>
-<text x="30" y="804" font-size="18" fill="#006664" font-weight="650" text-anchor="start">FireExchangePy</text>
-<text x="212" y="804" font-size="15" fill="#41596c" font-weight="400" text-anchor="start" font-family="Consolas, monospace">fireexchange</text>
-<text x="30" y="829" font-size="15" fill="#142f46" font-weight="400" text-anchor="start">면별 구간 평균 열유속과 에너지 보존</text>
-<rect x="30" y="844" width="318" height="1" fill="#b9cdd1" stroke="none" stroke-width="1.3"/>
-<text x="30" y="871" font-size="17" fill="#006664" font-weight="650" text-anchor="start">응답 비교</text>
+</g>
+<rect x="18" y="832" width="344" height="100" fill="#f3f7f8"/><g transform="translate(0 -11)"><text x="30" y="871" font-size="17" fill="#006664" font-weight="650" text-anchor="start">응답 비교</text>
 <text x="30" y="896" font-size="16" fill="#41596c" font-weight="400" text-anchor="start" font-family="Consolas, monospace">firedesign<tspan>.response</tspan></text>
 <text x="30" y="922" font-size="15" fill="#142f46" font-weight="400" text-anchor="start">공통 시각의 변위 오차와 한계 도달 시각</text>
-</g></svg>
+</g></g></svg>

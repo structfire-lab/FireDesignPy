@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1140" height="852" viewBox="0 0 1140 852" xml:lang="ko" role="img" aria-labelledby="title desc"><title id="title">StructFire 프로그램 구성</title>
-<desc id="desc">공통 모델 조건을 바탕으로 왼쪽은 상온 구조, 오른쪽은 화재 시 열전달과 구조 응답을 나타낸다. 열유속 검산과 관측 응답 비교를 별도 모듈로 표시한다.</desc>
+<desc id="desc">StructDesignPy의 상온 구조해석. FireExchangePy와 FireThermalPy의 기준온도 입열량 대조 및 FireThermalPy에서 FireStructPy로의 적분점 온도 전달.</desc>
 <defs><linearGradient id="heat" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e88a42"/><stop offset=".5" stop-color="#ffedbe"/><stop offset="1" stop-color="#e88a42"/></linearGradient></defs>
 <rect width="1140" height="852" fill="white"/><g font-family="Segoe UI, Malgun Gothic, Arial, sans-serif">
 <text x="34" y="48" font-size="32" font-weight="650" text-anchor="start" fill="#142f46"  >StructFire 프로그램 구성</text>
@@ -74,7 +74,7 @@
 <text x="456" y="362" font-size="23" font-weight="650" text-anchor="start" fill="#006664"  >FireExchangePy</text>
 <text x="456" y="386" font-size="17" font-weight="400" text-anchor="start" fill="#41596c" font-family="Consolas, monospace" >fireexchange</text>
 <text x="456" y="423" font-size="17" font-weight="400" text-anchor="start" fill="#142f46"  >면별 구간 평균 열유속</text>
-<text x="456" y="450" font-size="17" font-weight="400" text-anchor="start" fill="#142f46"  >시간 구간별 에너지 보존</text>
+<text x="456" y="450" font-size="17" font-weight="400" text-anchor="start" fill="#142f46"  >기준온도 입열량 대조</text>
 <path d="M465 468v48h209" fill="none" stroke="#41596c" stroke-width="1.6" />
 <path d="M466 495h52v-19h51v31h51v-21h47" fill="none" stroke="#b14a22" stroke-width="2.6" />
 <path d="M518 495v20m51-8v8m51-8v8" fill="none" stroke="#41596c" stroke-width="1" stroke-dasharray="3 3"/>
@@ -112,5 +112,5 @@
 <text x="34" y="808" font-size="17" font-weight="650" text-anchor="start" fill="#142f46"  >설치 관계</text>
 <text x="158" y="808" font-size="17" font-weight="400" text-anchor="start" fill="#41596c"  >FireDesignPy 설치 시 StructDesignPy가 함께 설치됩니다.</text>
 <text x="34" y="835" font-size="17" font-weight="650" text-anchor="start" fill="#142f46"  >그림 해설</text>
-<text x="158" y="835" font-size="17" font-weight="400" text-anchor="start" fill="#41596c"  >화살표는 입력과 온도의 전달을, 점선은 변형 형상의 예를 나타냅니다.</text>
-</g></svg>
+<text x="158" y="835" font-size="17" font-weight="400" text-anchor="start" fill="#41596c"  >파란 점선은 입열량 대조, 녹색 화살표는 해석 입력과 온도 전달, 주황 파선은 변형 형상을 나타냅니다.</text>
+<g fill="#204f7e" stroke="#204f7e"><path stroke-width="2.7" fill="none" stroke-dasharray="3 4" d="M672 428H742"/><circle cx="672" cy="428" r="3.2"/><circle cx="742" cy="428" r="3.2"/></g></g></svg>
