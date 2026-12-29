@@ -1,10 +1,14 @@
 # FireDesignPy
 
-T3 section conduction, convection, radiation and one-way coupling to a planar elastic beam.
+Compute section temperatures from convection and radiation, then use the temperature field to calculate the linear thermoelastic response of a beam.
 
-## Install
+[Framework](https://structfire-lab.github.io/FireDesignPy/overview.html) · [User manual](https://structfire-lab.github.io/FireDesignPy/) · [Theory](https://structfire-lab.github.io/FireDesignPy/theory.html)
 
-This release requires StructDesignPy 0.1.0rc11. Use Python 3.12 in a clean virtual environment. Nonlinear members and advanced thermal boundary networks are outside this release. Keep existing projects in their original environment.
+[프로그램 구성](https://structfire-lab.github.io/FireDesignPy/ko/overview.html) · [사용 매뉴얼](https://structfire-lab.github.io/FireDesignPy/ko/) · [이론 매뉴얼](https://structfire-lab.github.io/FireDesignPy/ko/theory.html)
+
+## Install 0.1.0rc8
+
+Use Python 3.12 in a clean virtual environment. Installing FireDesignPy also installs StructDesignPy 0.1.0rc11.
 
 ~~~sh
 python -m pip install "firedesignpy==0.1.0rc8"
@@ -22,8 +26,6 @@ python -m examples.beam solve beam_run
 python -m pytest -q verification
 python -I verification/check_docs.py
 ~~~
-
-[User manual](docs/index.html) · [Theory](docs/theory.html) · [한국어 매뉴얼](docs/ko/index.html)
 
 The examples are synthetic. They provide no design or fire resistance approval.
 

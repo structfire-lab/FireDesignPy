@@ -71,3 +71,33 @@ pre{padding:14px}
 code{font-size:13px}
 }
 @media print{.tools,nav a:not(.brand){display:none}.layout{display:block;margin-top:10px}header{print-color-adjust:exact}section{break-inside:avoid}pre{color:black;background:white;padding:0}}
+
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin:22px 0;padding:0;list-style:none}
+.flow li{position:relative;min-width:0}
+.flow li+li:before{content:"";position:absolute;top:50%;left:-24px;width:22px;height:12px;background:var(--accent);clip-path:polygon(0 42%,65% 42%,65% 0,100% 50%,65% 100%,65% 58%,0 58%)}
+.flow a{display:flex;align-items:center;text-align:center;flex-direction:column;height:100%;padding:14px 6px;background:var(--tint);text-decoration:none;border-radius:9px;border:1px solid var(--rule)}
+.flow a:is(:hover,:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.flow svg{width:96px;max-width:90%;height:62px;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;fill:none}
+.flow .hl{fill:var(--accent);stroke:none}
+.flow strong{margin-top:6px;font-size:16px;line-height:1.4}
+.flow span{color:var(--text);font-size:14px;line-height:1.5;margin-top:5px}
+.metrics{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}
+.metrics th,.metrics td{padding:10px 8px;border-bottom:1px solid var(--rule);text-align:right}
+.metrics tr>:first-child{text-align:left}
+.metrics thead{background:var(--tint);color:var(--ink)}
+@media(max-width:720px){
+.flow{grid-template-columns:1fr;gap:22px}
+.flow li+li:before{top:-17px;left:calc(50% - 11px);transform:rotate(90deg) scale(.8)}
+.flow a{display:grid;grid-template-columns:32% 1fr;text-align:left;padding:9px 6px}
+.flow svg{grid-row:1/3;justify-self:center}
+.flow strong,.flow span{margin:0}
+.flow strong{align-self:end}.flow span{align-self:start}
+.metrics{font-size:13px}.metrics th,.metrics td{padding:8px 3px}
+}
+@media(max-width:380px){nav{column-gap:12px}nav a:not(.brand){font-size:12px}}
+@media print{.flow a,.metrics thead{print-color-adjust:exact}}
+.api{grid-template-columns:minmax(165px,26%) 1fr}
+@media(max-width:620px){
+.api{display:block}.api dt{border:0;padding:8px 0 0;color:var(--accent)}
+.api dd{padding:2px 0 10px}
+}

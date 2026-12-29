@@ -36,11 +36,15 @@ for f in docs.rglob("*.html"):
     page=Page()
     page.feed(f.read_text(encoding="utf-8"))
     pages[f]=page
-core = {f for f in pages if f.stem in ("index", "theory")}
-assert len(core) == 4
-assert len(pages) - len(core) == 34
+core = {f for f in pages if f.stem in ("index", "theory", "overview")}
+assert len(core) == 6
+assert len(pages) - len(core) == 32
 for path in core:
     body = path.read_text(encoding="utf8")
+    assert 'href="overview.html"' in body
+    if path.stem == "overview":
+        assert '<ol class="flow">' in body and 'http-equiv="refresh"' not in body
+        assert {"flow", "roles", "check"} <= pages[path].ids
     assert 'verification.html' not in body and 'id="grid"' not in body
     assert '</aside><svg' not in body
     assert 'class="brand"' in path.read_text(encoding="utf8")
@@ -49,7 +53,7 @@ lookup=json.loads((docs/"lookup.js").read_text(encoding="utf-8").split("=",1)[1]
 assert set(lookup)=={"en","ko"}
 for lang, rows in lookup.items():
     folder=docs/"ko" if lang=="ko" else docs
-    assert len(rows)==8
+    assert len(rows)==11
     assert {row["href"] for row in rows} == {
         f.name + "#" + i for f in core if f.parent == folder
         for i in pages[f].ids if i.startswith("s") and i[1:].isdigit()
