@@ -34,7 +34,7 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/check"
           py="$RUNNER_TEMP/check/bin/python"
-          "$py" -m pip install --only-binary=:all: rebuilt/*.whl structdesignpy==0.1.0rc11 numpy==2.3.5 scipy==1.18.1 pytest==9.0.2
+          "$py" -m pip install --only-binary=:all: rebuilt/*.whl structdesignpy==0.1.0rc12 numpy==2.3.5 scipy==1.18.1 pytest==9.0.2
           "$py" -m pip check
           "$py" -m pytest -q verification
           "$py" -I -B verification/check_docs.py
