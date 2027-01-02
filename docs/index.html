@@ -13,12 +13,12 @@
   <path fill="#FFE49B" d="M20 36.2c-2.8 0-4.6-1.9-4.6-4.2 0-2.2 1.7-4 3.3-5.8.1 1.6.6 2.3 1.1 2.9 1.2-1.9 1.8-4.1 1.4-6.3 2.5 2.6 4 5.6 3.7 8.4-.3 3.1-2.3 5-4.9 5Z"/>
 </svg>FireDesignPy</a><a href="overview.html">Examples</a><a aria-current="page" href="index.html">User manual</a><a href="theory.html">Theory</a><a href="ko/index.html" hreflang="ko"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>한국어</a></nav></header>
 <div class="layout"><div class="tools"><label class="bar">Search<input type="search" id="query" data-none="No matches" placeholder="Search the guides"></label><div id="results" aria-live="polite"></div>
-<b>On this page</b><a href="#s1"><i>01</i>Installation</a><a href="#s2"><i>02</i>One heat step</a><a href="#s3"><i>03</i>Run the heated beam</a><a href="#s4"><i>04</i>Viewer Basic</a><small>Version<br>0.1.0rc8</small></div>
+<b>On this page</b><a href="#s1"><i>01</i>Installation</a><a href="#s2"><i>02</i>One heat step</a><a href="#s3"><i>03</i>Run the heated beam</a><a href="#s4"><i>04</i>Viewer Basic</a><small>Version<br>0.1.0rc9</small></div>
 <main><div class="lead"><div class="tag">FDPY &nbsp; / &nbsp; User manual</div><h1>From section temperature to beam response</h1><aside>Use ThermalSolver to compute section temperatures for a two-node thermoelastic beam.</aside></div>
-<section id="s1"><h2 data-n="01">Installation</h2><p>Install in a Python 3.12 virtual environment. Run the example files from the matching source checkout. The installation includes StructDesignPy 0.1.0rc11.</p><pre><code>python -m pip install &quot;firedesignpy==0.1.0rc8&quot;
+<section id="s1"><h2 data-n="01">Installation</h2><p>Install in a Python 3.12 virtual environment. Run the example files from the matching source checkout. The installation includes StructDesignPy 0.1.0rc12.</p><pre><code>python -m pip install &quot;firedesignpy==0.1.0rc9&quot;
 python -m pip check</code></pre><pre><code data-run="yes">from importlib.metadata import version
-assert version(&quot;firedesignpy&quot;) == &quot;0.1.0rc8&quot;
-assert version(&quot;structdesignpy&quot;) == &quot;0.1.0rc11&quot;</code></pre></section>
+assert version(&quot;firedesignpy&quot;) == &quot;0.1.0rc9&quot;
+assert version(&quot;structdesignpy&quot;) == &quot;0.1.0rc12&quot;</code></pre></section>
 <section id="s2"><h2 data-n="02">One heat step</h2><p>ThermalT3 denotes a three-node triangular element.</p><p>Heat edge 0–1 for one second. Other edges have zero flux. Use m, s, °C, W/(m·K) and J/(m³·K).</p><pre><code data-run="yes">import numpy as np
 from firethermalpy import MaterialTable, RobinRadiation, ThermalMesh, ThermalSolver
 

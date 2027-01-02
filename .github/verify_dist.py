@@ -104,7 +104,7 @@ def verify(root, folder, name, version, count):
             "classifier",
         )
         require(
-            "structdesignpy==0.1.0rc11"
+            "structdesignpy==0.1.0rc12"
             in meta.get_all("Requires-Dist", [])
             if name == "firedesignpy"
             else True,
@@ -117,7 +117,7 @@ def verify(root, folder, name, version, count):
 if __name__ == "__main__":
     package = os.environ["GITHUB_REPOSITORY"].split("/")[-1].lower()
     selected = {
-        "structdesignpy": ("0.1.0rc11", 33),
-        "firedesignpy": ("0.1.0rc8", 33),
+        "structdesignpy": ("0.1.0rc12", 33),
+        "firedesignpy": ("0.1.0rc9", 33),
     }
     verify(Path.cwd(), Path("dist"), package, *selected[package])

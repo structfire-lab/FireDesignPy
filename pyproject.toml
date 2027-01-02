@@ -5,13 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 classifiers = ["Development Status :: 4 - Beta"]
 name = "firedesignpy"
-version = "0.1.0rc8"
+version = "0.1.0rc9"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 readme = "README.md"
 description = "Section heat transfer and planar thermoelastic frames"
 requires-python = ">=3.12"
-dependencies = ["numpy>=1.26,<3", "scipy>=1.17,<2", "structdesignpy==0.1.0rc11"]
+dependencies = ["numpy>=1.26,<3", "scipy>=1.17,<2", "structdesignpy==0.1.0rc12"]
 
 [project.urls]
 "Korean manual" = "https://structfire-lab.github.io/FireDesignPy/ko/index.html"

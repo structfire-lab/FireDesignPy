@@ -6,12 +6,12 @@ Compute section temperatures from convection and radiation, then use the tempera
 
 [해석 예제](https://structfire-lab.github.io/FireDesignPy/ko/overview.html) · [사용 매뉴얼](https://structfire-lab.github.io/FireDesignPy/ko/) · [이론 매뉴얼](https://structfire-lab.github.io/FireDesignPy/ko/theory.html)
 
-## Install 0.1.0rc8
+## Install 0.1.0rc9
 
-Use Python 3.12 in a clean virtual environment. Installing FireDesignPy also installs StructDesignPy 0.1.0rc11.
+Use Python 3.12 in a clean virtual environment. Installing FireDesignPy also installs StructDesignPy 0.1.0rc12.
 
 ~~~sh
-python -m pip install "firedesignpy==0.1.0rc8"
+python -m pip install "firedesignpy==0.1.0rc9"
 python -m pip check
 ~~~
 
