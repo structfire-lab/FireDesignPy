@@ -11,7 +11,7 @@
   <circle cx="34" cy="6" r="2.35" fill="#F6FCFF"/>
   <path fill="#FF8041" d="M19.6 36.2C13.5 36.2 10 32.6 10 27.6c0-3.3 1.8-6 4.7-8.8-.2 2.6.3 4.1 1.4 5.1-.4-5.1 1.9-9.9 7.1-13.7-1.6 6.7 6.8 10.7 6.8 17.4 0 5-4.3 8.6-10.4 8.6Z"/>
   <path fill="#FFE49B" d="M20 36.2c-2.8 0-4.6-1.9-4.6-4.2 0-2.2 1.7-4 3.3-5.8.1 1.6.6 2.3 1.1 2.9 1.2-1.9 1.8-4.1 1.4-6.3 2.5 2.6 4 5.6 3.7 8.4-.3 3.1-2.3 5-4.9 5Z"/>
-</svg>FireDesignPy</a><a href="overview.html">프로그램 구성</a><a aria-current="page" href="index.html">사용 매뉴얼</a><a href="theory.html">이론 매뉴얼</a><a href="../index.html" hreflang="en"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>English</a></nav></header>
+</svg>FireDesignPy</a><a href="overview.html">해석 예제</a><a aria-current="page" href="index.html">사용 매뉴얼</a><a href="theory.html">이론 매뉴얼</a><a href="../index.html" hreflang="en"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>English</a></nav></header>
 <div class="layout"><div class="tools"><label class="bar">문서 검색<input type="search" id="query" data-none="일치하는 항목이 없습니다" placeholder="매뉴얼 검색"></label><div id="results" aria-live="polite"></div>
 <b>이 페이지에서</b><a href="#s1"><i>01</i>설치</a><a href="#s2"><i>02</i>열전달 한 단계</a><a href="#s3"><i>03</i>가열보 실행</a><a href="#s4"><i>04</i>Viewer Basic</a><small>Version<br>0.1.0rc8</small></div>
 <main><div class="lead"><div class="tag">FDPY &nbsp; / &nbsp; 사용 매뉴얼</div><h1>단면 온도에서 보 응답까지</h1><aside>ThermalSolver로 단면 온도를 구하고, 각 온도장을 2절점 열탄성 보에 전달합니다.</aside></div>
@@ -29,10 +29,10 @@ bc = RobinRadiation(100., 100., 25., 0.)
 solver = ThermalSolver(mesh, {0: material}, bc)
 T, info = solver.advance(np.full(3, 20.), 1., 1.)
 assert 20 &lt; T.mean() &lt; 100
-print(f&quot;Mean = {T.mean():.6f} C&quot;)</code></pre><p>세 절점 온도의 평균은 20.101737 °C입니다.</p></section>
+print(f&quot;Mean = {T.mean():.6f} C&quot;)</code></pre><p>세 절점 온도의 평균은 20.101737 °C입니다.</p><h3>피복 강판</h3><p>각 층의 두께를 4등분하고 각 구간을 삼각형 두 개로 나눕니다. 시간 간격은 5초, 대류계수는 25 W/(m² K), 방사율은 0.7입니다. 강재와 피복의 열전도율은 각각 45, 0.2 W/(m K), 체적열용량은 각각 3,925,000, 500,000 J/(m³ K)입니다.</p></section>
 <section id="s3"><h2 data-n="03">가열보 실행</h2><pre><code>python -m examples.beam solve beam_run
 python -m examples.beam verify beam_run DIGEST</code></pre><p>새 폴더를 사용합니다. DIGEST를 출력된 해시로 바꿉니다. beam.html을 열고 history.csv에서 롤러와 축구속 응답을 비교합니다.</p><p>4.5 m 보 중앙에 10 kN을 재하합니다. 최상단 면을 제외한 경계를 가열합니다. 각 시점에서 경간 방향으로 동일한 단면 온도장을 적용합니다.</p><p>이 예제는 선형 열탄성 응답을 계산합니다. 파괴 시점이나 내화등급을 판정하지 않습니다.</p></section>
-<section id="s4"><h2 data-n="04">Viewer Basic</h2><p>저장소 루트에서 뷰어를 별도로 설치해 입력과 한 개의 시계열을 확인합니다. 뷰어는 해석을 실행하지 않습니다. 새 출력 파일명을 사용하세요.</p><pre><code>python -m pip install ./viewer/basic
-python -m structfire_view_basic viewer/basic/examples/heated.json input.html
-python -m structfire_view_basic --series viewer/basic/examples/temperature.json series.html</code></pre></section>
+<section id="s4"><h2 data-n="04">Viewer Basic</h2><p>저장소 루트에서 뷰어를 별도로 설치해 입력과 한 개의 시계열을 확인합니다. 뷰어는 해석을 실행하지 않습니다. 새 출력 파일명을 사용하세요.</p><pre><code>python -m pip install ./viewer
+python -m structfire_view_basic viewer/examples/heated.json input.html
+python -m structfire_view_basic --series viewer/examples/temperature.json series.html</code></pre></section>
 </main></div><footer>FireDesignPy · SI 단위의 합성 예제입니다. 설계 승인을 제공하지 않습니다.</footer></body></html>

@@ -1,7 +1,6 @@
 """Check bilingual links and run manual examples against installed code."""
 from html.parser import HTMLParser
 import json
-from xml.etree import ElementTree
 from pathlib import Path
 import subprocess
 import sys
@@ -45,14 +44,9 @@ for path in core:
     assert 'href="overview.html"' in body
     if path.stem == "overview":
         assert '<ol class="flow">' in body and 'http-equiv="refresh"' not in body
-        assert {"packages", "flow", "roles", "check"} <= pages[path].ids
-        for asset in ("packages.svg", "packages-narrow.svg"):
-            assert f'"{asset}"' in body
-            diagram = ElementTree.parse(path.parent / asset)
-            labels = set(diagram.getroot().itertext())
-            for module in ("structdesignpy", "firethermalpy", "fireexchange", "firestructpy", "firedesign"):
-                assert f"<code>{module}</code>" in body
-                assert module in labels or any(t.startswith(module + " ") for t in labels)
+        assert {"example", "flow", "roles", "check"} <= pages[path].ids
+        assert body.count('<li>') >= 4
+        assert '<figcaption>' in body
     assert 'verification.html' not in body and 'id="grid"' not in body
     assert '</aside><svg' not in body
     assert 'class="brand"' in path.read_text(encoding="utf8")

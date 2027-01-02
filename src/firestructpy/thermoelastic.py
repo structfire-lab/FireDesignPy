@@ -2,9 +2,9 @@
 from dataclasses import dataclass
 from math import hypot, sqrt
 import numpy as np
-from ..model import Node, Restraint, NodalLoad, index, node_dofs
-from ..sections import FiberSection
-from ..solve import MechanismError
+from .model import Node, Restraint, NodalLoad, index, node_dofs
+from .sections import FiberSection
+from .solve import MechanismError
 
 @dataclass(frozen=True)
 class ThermalMember:
