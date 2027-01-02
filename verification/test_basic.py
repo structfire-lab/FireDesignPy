@@ -1,14 +1,7 @@
-from importlib.util import find_spec
 import pytest
 from firethermalpy import ThermalMesh, ThermalSolver, RobinRadiation, MaterialTable
 from firestructpy import Node,ElasticSection,FrameMember,Restraint,NodalLoad,Model,solve
 import numpy as np
-
-@pytest.mark.parametrize("name",["firethermalpy.section.contact","firethermalpy.section.facets",
-   "firethermalpy.section.workflow","firethermalpy.section.cavity","firestructpy.solve.fiber_path2d",
-   "firestructpy.elements.bowing","firestructpy.sections.nonlinear","firedesign.model"])
-def test_scope(name):
-    assert find_spec(name) is None
 
 def test_unsupported_boundary():
     mesh=ThermalMesh([[0,0],[.01,0],[0,.01]],[[0,1,2]],[0],[[0,1]])

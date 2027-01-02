@@ -40,7 +40,7 @@ jobs:
           "$py" -I -B verification/check_docs.py
       - name: Check the standalone viewer in a clean environment
         run: |
-          root="$GITHUB_WORKSPACE/viewer/basic"
+          root="$GITHUB_WORKSPACE/viewer"
           cd "$RUNNER_TEMP"
           python -m venv viewer-env
           viewer-env/bin/python -I -m pip install --no-deps "$root"

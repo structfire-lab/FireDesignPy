@@ -5,12 +5,12 @@ fireexchange/intervals.py
 firestructpy/__init__.py
 firestructpy/elements/__init__.py
 firestructpy/elements/frame2d.py
-firestructpy/model/__init__.py
-firestructpy/sections/__init__.py
+firestructpy/model.py
+firestructpy/sections.py
 firestructpy/solve/__init__.py
 firestructpy/solve/assembly.py
 firestructpy/solve/static.py
-firestructpy/thermoelastic/__init__.py
+firestructpy/thermoelastic.py
 firethermalpy/__init__.py
 firethermalpy/fire.py
 firethermalpy/material_registry.py

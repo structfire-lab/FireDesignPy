@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from math import sqrt
 import numpy as np
-from ..model import real
+from .model import real
 
 @dataclass(frozen=True)
 class Fiber:
